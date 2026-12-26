@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-root="../../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strong vs. Weak References in Swift — JaneshSwift</title><meta name="description" content="Follow an object’s lifetime and see how ARC handles reference cycles.">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/iOS/MemoryManagement/MemoryManagement/"><meta property="og:title" content="Strong vs. Weak References in Swift — JaneshSwift"><meta property="og:description" content="Follow an object’s lifetime and see how ARC handles reference cycles."><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/iOS/MemoryManagement/MemoryManagement/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Strong vs. Weak References in Swift","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2025-08-27","url":"https://janeshsutharios.github.io/TechBlogs/iOS/MemoryManagement/MemoryManagement/","description":"Follow an object’s lifetime and see how ARC handles reference cycles."}</script>
+<script src="../../assets/catalog.js" defer></script><script src="../../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../../index.html#articles">Articles</a><a href="../../topics/index.html">Topics</a><a href="../../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.9 8.9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All articles</a>
+ <div class="meta"><a href="../../index.html?topic=Swift#articles"><span class="tag t-Swift">Swift</span></a><time datetime="2025-08-27">Aug 27, 2025</time><span class="sep">·</span><span>6 min read</span><button type="button" class="save" data-save="iOS/MemoryManagement/MemoryManagement" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></div>
+ <h1>Strong vs. Weak References in Swift</h1><div class="prose"><p>Swift uses <strong>Automatic Reference Counting (ARC)</strong> to manage memory.
+Every time you create a new object (class instance), ARC keeps track of how many <strong>strong references</strong> point to it.</p>
+<p>When no strong references remain → the object is automatically <strong>deallocated</strong>.</p>
+<hr>
+<h2 id="strong-references">🔒 Strong References</h2>
+<p>By default, all references in Swift are <strong>strong</strong>.
+That means they <strong>own</strong> the object and increase its reference count.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Student</span> {
+    <span class="tok-key">var</span> marks: <span class="tok-type">Int</span>
+    <span class="tok-key">init</span>(marks: <span class="tok-type">Int</span>) {
+        <span class="tok-key">self</span>.marks = marks
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Student created with marks: \(marks)&quot;</span>)
+    }
+    <span class="tok-key">deinit</span> {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Student deallocated&quot;</span>)
+    }
+}
+
+<span class="tok-key">func</span> <span class="tok-function">strongExample</span>() {
+    <span class="tok-key">var</span> student1: <span class="tok-type">Student</span>? = <span class="tok-type">Student</span>(marks: <span class="tok-number">95</span>)
+    <span class="tok-key">var</span> student2 = student1 <span class="tok-comment">// strong reference</span>
+    
+    <span class="tok-function">print</span>(<span class="tok-string">&quot;Student1:&quot;</span>, student1)
+    <span class="tok-function">print</span>(<span class="tok-string">&quot;Student2:&quot;</span>, student2)
+    
+    student1 = <span class="tok-key">nil</span> <span class="tok-comment">// reference count decreases but still 1 left</span>
+    <span class="tok-function">print</span>(<span class="tok-string">&quot;After nil student1:&quot;</span>, student2)
+    
+    student2 = <span class="tok-key">nil</span> <span class="tok-comment">// now ref count = 0 → object is deallocated</span>
+}</code></pre></div>
+<h3 id="output">Output:</h3>
+<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">Student created with marks: 95
+Student1: Optional(Student)
+Student2: Optional(Student)
+After nil student1: Optional(Student)
+Student deallocated</code></pre></div>
+<p>✅ Object stayed alive until <strong>all strong references</strong> were removed.</p>
+<hr>
+<h2 id="weak-references">🪶 Weak References</h2>
+<p>A <strong>weak</strong> reference does <strong>not</strong> increase the reference count.
+It just “points” to the object while someone else owns it.
+If the last strong reference is removed, the object is deallocated, and the weak reference is automatically set to <code>nil</code>.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> <span class="tok-function">weakExample</span>() {
+    <span class="tok-key">weak</span> <span class="tok-key">var</span> weakStudent: <span class="tok-type">Student</span>? <span class="tok-comment">// weak reference</span>
+    
+    <span class="tok-key">do</span> {
+        <span class="tok-key">let</span> newStudent = <span class="tok-type">Student</span>(marks: <span class="tok-number">50</span>)
+        weakStudent = newStudent
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Inside scope:&quot;</span>, weakStudent)
+    }
+    
+    <span class="tok-comment">// newStudent goes out of scope → last strong reference gone</span>
+    <span class="tok-function">print</span>(<span class="tok-string">&quot;After scope:&quot;</span>, weakStudent) <span class="tok-comment">// nil</span>
+}</code></pre></div>
+<h3 id="output-1">Output:</h3>
+<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">Student created with marks: 50
+Inside scope: Optional(Student)
+Student deallocated
+After scope: nil</code></pre></div>
+<p>✅ Object deallocated as soon as the strong reference was gone.
+✅ Weak reference automatically set to <code>nil</code>.</p>
+<hr>
+<h2 id="strong-vs-weak-summary">⚖️ Strong vs Weak Summary</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Strong Reference</th>
+<th>Weak Reference</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Increases reference count?</td>
+<td>✅ Yes</td>
+<td>❌ No</td>
+</tr>
+<tr>
+<td>Keeps object alive?</td>
+<td>✅ Yes</td>
+<td>❌ No</td>
+</tr>
+<tr>
+<td>Automatically becomes <code>nil</code> when object deallocates?</td>
+<td>❌ No</td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td>Use case</td>
+<td>Normal ownership</td>
+<td>Avoiding retain cycles, optional links</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="practical-usage">🚀 Practical Usage</h2>
+<ul>
+<li><p>Use <strong>strong</strong> when you want to own an object.</p>
+</li>
+<li><p>Use <strong>weak</strong> when:</p>
+<ul>
+<li>You want to avoid <strong>retain cycles</strong> (e.g., delegates).</li>
+<li>You don’t want to keep the object alive unnecessarily.</li>
+<li>You just need a temporary, optional link.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="retain-cycle-example-why-weak-matters">📌 Retain Cycle Example (Why Weak Matters)</h2>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Teacher</span> {
+    <span class="tok-key">var</span> student: <span class="tok-type">Student</span>?
+}
+
+<span class="tok-key">class</span> <span class="tok-type">Student</span> {
+    <span class="tok-key">var</span> teacher: <span class="tok-type">Teacher</span>?
+}</code></pre></div>
+<p>Both <code>Teacher</code> and <code>Student</code> strongly reference each other → retain cycle → memory leak.</p>
+<p>✅ Fix: make one side <code>weak</code> (usually the delegate or child).</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Student</span> {
+    <span class="tok-key">weak</span> <span class="tok-key">var</span> teacher: <span class="tok-type">Teacher</span>?
+}</code></pre></div>
+<hr>
+<p>💡 <strong>Rule of Thumb</strong>:
+👉 Use <strong>strong</strong> by default.
+👉 Use <strong>weak</strong> when you want a reference that does not keep the object alive (delegates, parent-child, caches).</p>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#strong-references">Strong References</a><a href="#output">Output:</a><a href="#weak-references">Weak References</a><a href="#output-1">Output:</a><a href="#strong-vs-weak-summary">Strong vs Weak Summary</a><a href="#practical-usage">Practical Usage</a><a href="#retain-cycle-example-why-weak-matters">Retain Cycle Example (Why Weak Matters)</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="iOS/Migration/swift6-migration"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/six.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 11 min read</span></div>
+<h3><a href="../../iOS/Migration/swift6-migration/index.html">Migrating to Swift 6</a></h3>
+<div class="date"><time datetime="2025-09-12">Sep 12, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/Migration/swift6-migration" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/OOPS-Concepts/OOPS-Concepts"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/boxes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 26 min read</span></div>
+<h3><a href="../../iOS/OOPS-Concepts/OOPS-Concepts/index.html">Object-Oriented Programming in Swift</a></h3>
+<div class="date"><time datetime="2025-09-05">Sep 5, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/OOPS-Concepts/OOPS-Concepts" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/OOPS-Concepts/POP-Conccepts"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/type.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 11 min read</span></div>
+<h3><a href="../../iOS/OOPS-Concepts/POP-Conccepts/index.html">Protocol-Oriented Programming in Swift</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/OOPS-Concepts/POP-Conccepts" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../about-us/index.html">About</a><a href="../../contact-us/index.html">Contact</a><a href="../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6H6m12 0v12"/></svg></a></nav></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>

@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en" data-root="../../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Structural Design Patterns — JaneshSwift</title><meta name="description" content="Combine objects and interfaces using adapters, decorators, façades, and proxies.">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/iOS/Design-Patterns-In-Swift/Structural-Patterns/"><meta property="og:title" content="Structural Design Patterns — JaneshSwift"><meta property="og:description" content="Combine objects and interfaces using adapters, decorators, façades, and proxies."><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/iOS/Design-Patterns-In-Swift/Structural-Patterns/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Structural Design Patterns","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2025-08-19","url":"https://janeshsutharios.github.io/TechBlogs/iOS/Design-Patterns-In-Swift/Structural-Patterns/","description":"Combine objects and interfaces using adapters, decorators, façades, and proxies."}</script>
+<script src="../../assets/catalog.js" defer></script><script src="../../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../../index.html#articles">Articles</a><a href="../../topics/index.html">Topics</a><a href="../../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.9 8.9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All articles</a>
+ <div class="meta"><a href="../../index.html?topic=Architecture#articles"><span class="tag t-Architecture">Architecture</span></a><time datetime="2025-08-19">Aug 19, 2025</time><span class="sep">·</span><span>36 min read</span><button type="button" class="save" data-save="iOS/Design-Patterns-In-Swift/Structural-Patterns" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></div>
+ <h1>Structural Design Patterns</h1><div class="prose"><span class="legacy-anchor" id="-adapter-structural"></span><h2 id="adapter-structural">🔌 Adapter (Structural)</h2>
+<p>The <strong>Adapter</strong> pattern allows incompatible interfaces to work together by converting the interface of one class into an interface expected by the client. It&#39;s like a power plug adapter that lets a U.S. charger work in a European socket.</p>
+<hr>
+<h3 id="when-to-use">✅ When to Use</h3>
+<ul>
+<li>You want to use an existing class but its interface doesn&#39;t match your needs.</li>
+<li>You want to create a reusable class that works with unrelated or legacy classes.</li>
+<li>You want to bridge <strong>incompatible systems</strong> without changing their code.</li>
+</ul>
+<hr>
+<h3 id="real-world-example">💡 Real-World Example</h3>
+<h4 id="audio-player-adapter">🎧 Audio Player Adapter</h4>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">MediaPlayer</span> {
+    <span class="tok-key">func</span> <span class="tok-function">play</span>(filename: <span class="tok-type">String</span>)
+}
+
+<span class="tok-key">class</span> <span class="tok-type">MP3Player</span>: <span class="tok-type">MediaPlayer</span> {
+    <span class="tok-key">func</span> <span class="tok-function">play</span>(filename: <span class="tok-type">String</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;🎵 Playing MP3 file: \(filename)&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// Existing incompatible class</span>
+<span class="tok-key">class</span> <span class="tok-type">VLCPlayer</span> {
+    <span class="tok-key">func</span> <span class="tok-function">playVLC</span>(file: <span class="tok-type">String</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;🎬 Playing VLC file: \(file)&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// Adapter that makes VLCPlayer compatible</span>
+<span class="tok-key">class</span> <span class="tok-type">VLCAdapter</span>: <span class="tok-type">MediaPlayer</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> vlcPlayer = <span class="tok-type">VLCPlayer</span>()
+    
+    <span class="tok-key">func</span> <span class="tok-function">play</span>(filename: <span class="tok-type">String</span>) {
+        vlcPlayer.<span class="tok-function">playVLC</span>(file: filename)
+    }
+}</code></pre></div>
+<h4 id="usage">🧪 Usage</h4>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> mp3 = <span class="tok-type">MP3Player</span>()
+mp3.<span class="tok-function">play</span>(filename: <span class="tok-string">&quot;song.mp3&quot;</span>)
+
+<span class="tok-key">let</span> vlcAdapter = <span class="tok-type">VLCAdapter</span>()
+vlcAdapter.<span class="tok-function">play</span>(filename: <span class="tok-string">&quot;movie.vlc&quot;</span>)</code></pre></div>
+<hr>
+<h3 id="ios-built-in-usage">🍎 iOS Built-in Usage</h3>
+<p>iOS uses the Adapter pattern in many places:</p>
+<ul>
+<li><p><strong>URLSession vs. Third-party Networking (like Alamofire)</strong>
+You may create an adapter that converts <code>URLSession</code> calls to match a common protocol.</p>
+</li>
+<li><p><strong>Bridging Swift with Objective-C classes</strong>
+Swift automatically creates adapters (known as <strong>bridging headers</strong>) to allow compatibility.</p>
+</li>
+<li><p><strong>UICollectionViewDiffableDataSource</strong> adapts legacy data source logic into modern diffable models.</p>
+</li>
+</ul>
+<hr>
+<h3 id="summary">🧩 Summary</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Target</code></td>
+<td>The interface the client expects</td>
+</tr>
+<tr>
+<td><code>Adaptee</code></td>
+<td>The existing, incompatible interface</td>
+</tr>
+<tr>
+<td><code>Adapter</code></td>
+<td>Translates <code>Adaptee</code> methods to <code>Target</code> interface</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>🔌 The Adapter pattern promotes <strong>code reusability</strong> by allowing legacy or third-party code to be reused in modern systems without modification.</p>
+</blockquote>
+<hr>
+<span class="legacy-anchor" id="-bridge-structural"></span><h2 id="bridge-structural">🌉 Bridge (Structural)</h2>
+<h3 id="intent">🧠 Intent</h3>
+<p>The <strong>Bridge Pattern</strong> decouples an abstraction from its implementation so that the two can vary independently. It&#39;s especially useful when you have multiple dimensions of variation in your system.</p>
+<hr>
+<h3 id="real-world-example-payment-gateway-integrations">💡 Real-World Example: <strong>Payment Gateway Integrations</strong></h3>
+<p>Suppose you&#39;re building an e-commerce app that needs to support:</p>
+<ul>
+<li>Multiple <strong>payment types</strong> (One-time, Subscription, Refunds, etc.)</li>
+<li>Multiple <strong>payment gateways</strong> (Stripe, PayPal, Razorpay)</li>
+</ul>
+<p>Hard-coding all combinations leads to a mess.
+With the Bridge pattern, we <strong>separate the payment logic (abstraction)</strong> from <strong>gateway implementations</strong>, keeping your system extensible and maintainable.</p>
+<hr>
+<h3 id="structure">🧱 Structure</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-comment">// MARK: - Implementation Interface</span>
+<span class="tok-key">protocol</span> <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-key">func</span> <span class="tok-function">processPayment</span>(amount: <span class="tok-type">Double</span>)
+}
+
+<span class="tok-comment">// MARK: - Concrete Implementations</span>
+<span class="tok-key">class</span> <span class="tok-type">StripeGateway</span>: <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-key">func</span> <span class="tok-function">processPayment</span>(amount: <span class="tok-type">Double</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Processing ₹\(amount) via Stripe.&quot;</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">PayPalGateway</span>: <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-key">func</span> <span class="tok-function">processPayment</span>(amount: <span class="tok-type">Double</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Processing ₹\(amount) via PayPal.&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// MARK: - Abstraction</span>
+<span class="tok-key">class</span> <span class="tok-type">Payment</span> {
+    <span class="tok-key">let</span> gateway: <span class="tok-type">PaymentGateway</span>
+
+    <span class="tok-key">init</span>(gateway: <span class="tok-type">PaymentGateway</span>) {
+        <span class="tok-key">self</span>.gateway = gateway
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">makePayment</span>(amount: <span class="tok-type">Double</span>) {
+        gateway.<span class="tok-function">processPayment</span>(amount: amount)
+    }
+}
+
+<span class="tok-comment">// MARK: - Refined Abstractions</span>
+<span class="tok-key">class</span> <span class="tok-type">SubscriptionPayment</span>: <span class="tok-type">Payment</span> {
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">makePayment</span>(amount: <span class="tok-type">Double</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Handling subscription logic...&quot;</span>)
+        <span class="tok-key">super</span>.<span class="tok-function">makePayment</span>(amount: amount)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">OneTimePayment</span>: <span class="tok-type">Payment</span> {
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">makePayment</span>(amount: <span class="tok-type">Double</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Handling one-time payment logic...&quot;</span>)
+        <span class="tok-key">super</span>.<span class="tok-function">makePayment</span>(amount: amount)
+    }
+}</code></pre></div>
+<hr>
+<h3 id="usage-1">✅ Usage</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> stripe = <span class="tok-type">StripeGateway</span>()
+<span class="tok-key">let</span> paypal = <span class="tok-type">PayPalGateway</span>()
+
+<span class="tok-key">let</span> monthlySub = <span class="tok-type">SubscriptionPayment</span>(gateway: stripe)
+monthlySub.<span class="tok-function">makePayment</span>(amount: <span class="tok-number">999.0</span>)
+
+<span class="tok-comment">// Output:</span>
+<span class="tok-comment">// Handling subscription logic...</span>
+<span class="tok-comment">// Processing ₹999.0 via Stripe.</span>
+
+<span class="tok-key">let</span> oneTime = <span class="tok-type">OneTimePayment</span>(gateway: paypal)
+oneTime.<span class="tok-function">makePayment</span>(amount: <span class="tok-number">499.0</span>)
+
+<span class="tok-comment">// Output:</span>
+<span class="tok-comment">// Handling one-time payment logic...</span>
+<span class="tok-comment">// Processing ₹499.0 via PayPal.</span></code></pre></div>
+<hr>
+<h3 id="ios-usage-analogy">🍎 iOS Usage Analogy</h3>
+<ul>
+<li><code>UIView</code> uses a <code>CALayer</code> underneath → a form of <strong>bridge</strong> between visual abstraction and rendering engine.</li>
+<li><code>NSURLSession</code> is an abstraction that can delegate network behavior to different <code>URLProtocol</code> implementations.</li>
+<li>In SwiftUI, <code>View</code> is protocol-based but rendering is handled separately by the system — another subtle bridge.</li>
+</ul>
+<hr>
+<span class="legacy-anchor" id="-composite-structural"></span><h2 id="composite-structural">🌿 Composite (Structural)</h2>
+<h3 id="definition">🧠 Definition:</h3>
+<p>The <strong>Composite Pattern</strong> lets you treat individual objects and compositions of objects uniformly. It’s perfect for representing <strong>hierarchical, tree-like structures</strong> where you want to work with both single items and groups in the same way.</p>
+<hr>
+<h3 id="real-world-example-1">🧾 Real-World Example:</h3>
+<p><strong>File System</strong></p>
+<ul>
+<li>A <strong>File</strong> is a single item.</li>
+<li>A <strong>Folder</strong> can contain files and other folders.</li>
+<li>Both <code>File</code> and <code>Folder</code> can be treated using the same operations like <code>getSize()</code>, <code>displayName()</code>, or <code>delete()</code>.</li>
+</ul>
+<hr>
+<h3 id="ios-real-example">📱 iOS Real Example:</h3>
+<ul>
+<li><p><strong>UIView hierarchy</strong> in UIKit or <strong>View</strong> hierarchy in SwiftUI.</p>
+</li>
+<li><p><code>UIView</code> can be:</p>
+<ul>
+<li>A leaf (e.g., <code>UILabel</code>, <code>UIImageView</code>)</li>
+<li>A composite (e.g., <code>UIStackView</code> containing other views)</li>
+</ul>
+</li>
+<li><p>Both respond to methods like <code>.addSubview()</code> and <code>.removeFromSuperview()</code>.</p>
+</li>
+</ul>
+<hr>
+<h3 id="swift-example">🧑‍💻 Swift Example:</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-comment">// Component Protocol</span>
+<span class="tok-key">protocol</span> <span class="tok-type">FileSystemItem</span> {
+    <span class="tok-key">var</span> name: <span class="tok-type">String</span> { <span class="tok-key">get</span> }
+    <span class="tok-key">func</span> <span class="tok-function">display</span>(indentation: <span class="tok-type">String</span>)
+}
+
+<span class="tok-comment">// Leaf</span>
+<span class="tok-key">struct</span> <span class="tok-type">File</span>: <span class="tok-type">FileSystemItem</span> {
+    <span class="tok-key">let</span> name: <span class="tok-type">String</span>
+    <span class="tok-key">func</span> <span class="tok-function">display</span>(indentation: <span class="tok-type">String</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;\(indentation)📄 \(name)&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// Composite</span>
+<span class="tok-key">class</span> <span class="tok-type">Folder</span>: <span class="tok-type">FileSystemItem</span> {
+    <span class="tok-key">let</span> name: <span class="tok-type">String</span>
+    <span class="tok-key">private</span> <span class="tok-key">var</span> items: [<span class="tok-type">FileSystemItem</span>] = []
+
+    <span class="tok-key">init</span>(name: <span class="tok-type">String</span>) {
+        <span class="tok-key">self</span>.name = name
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">add</span>(_ item: <span class="tok-type">FileSystemItem</span>) {
+        items.<span class="tok-function">append</span>(item)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">display</span>(indentation: <span class="tok-type">String</span> = <span class="tok-string">&quot;&quot;</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;\(indentation)📂 \(name)&quot;</span>)
+        items.forEach { $<span class="tok-number">0</span>.<span class="tok-function">display</span>(indentation: indentation + <span class="tok-string">&quot;  &quot;</span>) }
+    }
+}
+
+<span class="tok-comment">// Usage</span>
+<span class="tok-key">let</span> file1 = <span class="tok-type">File</span>(name: <span class="tok-string">&quot;Resume.pdf&quot;</span>)
+<span class="tok-key">let</span> file2 = <span class="tok-type">File</span>(name: <span class="tok-string">&quot;CoverLetter.pdf&quot;</span>)
+<span class="tok-key">let</span> docsFolder = <span class="tok-type">Folder</span>(name: <span class="tok-string">&quot;Documents&quot;</span>)
+docsFolder.<span class="tok-function">add</span>(file1)
+docsFolder.<span class="tok-function">add</span>(file2)
+
+<span class="tok-key">let</span> rootFolder = <span class="tok-type">Folder</span>(name: <span class="tok-string">&quot;Home&quot;</span>)
+rootFolder.<span class="tok-function">add</span>(docsFolder)
+rootFolder.<span class="tok-function">display</span>()</code></pre></div>
+<p><strong>Output:</strong></p>
+<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">📂 Home
+  📂 Documents
+    📄 Resume.pdf
+    📄 CoverLetter.pdf</code></pre></div>
+<hr>
+<h3 id="when-to-use-1">🧰 When to Use:</h3>
+<ul>
+<li>Represent part-whole hierarchies.</li>
+<li>You want to treat individual objects and groups of objects uniformly.</li>
+<li>Common in <strong>UI trees, graphics engines, DOM structures, file explorers</strong>.</li>
+</ul>
+<hr>
+<span class="legacy-anchor" id="-decorator-structural"></span><h2 id="decorator-structural">🎨 Decorator (Structural)</h2>
+<p>🧠 <strong>Definition</strong>
+The Decorator Pattern allows you to add new behavior to an object dynamically without modifying its existing code.
+It wraps the original object inside another object that adds the extra functionality — just like adding toppings to ice cream without changing the ice cream itself.
+This provides a flexible alternative to using inheritance to modify behaviour
+📱 iOS Real Example</p>
+<ul>
+<li>UIKit: NSAttributedString<ul>
+<li>Base text is wrapped with attributes like <code>.foregroundColor, .font, .underline</code>.</li>
+</ul>
+</li>
+<li>SwiftUI: <code>.padding(), .background(), .shadow()</code><ul>
+<li>These are decorators — they wrap your view and add behavior or appearance without altering the original view type.</li>
+</ul>
+</li>
+</ul>
+<p>Here are <strong>Top 5 real-world &amp; iOS relatable examples</strong> for the <strong>🍧 Decorator Pattern</strong> you can choose from:</p>
+<ol>
+<li><strong>📄 NSAttributedString Styling</strong> – Base text with dynamic attributes (color, font, underline, background, kerning).</li>
+<li><strong>☕ Coffee Ordering System</strong> – Base drink with add-ons like milk, whipped cream, syrups, extra shots.</li>
+<li><strong>🎨 SwiftUI View Modifiers</strong> – Applying <code>.padding()</code>, <code>.background()</code>, <code>.shadow()</code> as chained decorators.</li>
+<li><strong>🔒 Network Request Handling</strong> – Wrapping API calls with decorators for logging, authentication, retry logic, caching.</li>
+<li><strong>🎮 Game Character Power-ups</strong> – Base character gets temporary abilities like shields, speed boosts, invisibility.</li>
+</ol>
+<h3 id="decorator-pattern-video-streaming-player-scalable-example">🎬 Decorator Pattern — Video Streaming Player (Scalable Example)</h3>
+<p>The <strong>Decorator Pattern</strong> is perfect for a streaming player: you keep a simple base player implementation and <strong>attach features</strong> (subtitles, watermark overlays, analytics, adaptive bitrate, etc.) at runtime — without changing the player itself. This yields a highly modular and scalable architecture: add/remove features independently, compose them in any order, and test each feature in isolation.</p>
+<hr>
+<h3 id="concept">🧠 Concept</h3>
+<ul>
+<li><strong>Core idea:</strong> Wrap a <code>Player</code> with decorators that add behavior before/after (or around) the core <code>play()</code> / <code>stop()</code> / <code>seek()</code> operations.</li>
+<li><strong>Benefits:</strong>  <ul>
+<li>Add features without modifying the core player.  </li>
+<li>Compose features dynamically (e.g., analytics + subtitles).  </li>
+<li>Avoid subclass explosion (no <code>PlayerWithSubtitlesAndAnalytics</code> combinatorial problem).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="components">📦 Components</h3>
+<ul>
+<li><code>Player</code> protocol — the target interface.</li>
+<li><code>BasicPlayer</code> — the concrete core player (plays video).</li>
+<li><code>PlayerDecorator</code> — base decorator that forwards calls.</li>
+<li>Concrete decorators: <code>SubtitlesDecorator</code>, <code>WatermarkDecorator</code>, <code>AnalyticsDecorator</code>, <code>AdaptiveBitrateDecorator</code>.</li>
+</ul>
+<hr>
+<h3 id="swift-example-1">💻 Swift Example</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">Foundation</span>
+<span class="tok-key">import</span> <span class="tok-type">CoreGraphics</span>
+
+<span class="tok-comment">// MARK: - Player Protocol (Component)</span>
+<span class="tok-key">protocol</span> <span class="tok-type">Player</span> {
+    <span class="tok-key">func</span> <span class="tok-function">play</span>(url: <span class="tok-type">URL</span>)
+    <span class="tok-key">func</span> <span class="tok-function">stop</span>()
+    <span class="tok-key">func</span> <span class="tok-function">seek</span>(to seconds: <span class="tok-type">Double</span>)
+}
+
+<span class="tok-comment">// MARK: - Basic Player (Concrete Component)</span>
+<span class="tok-key">class</span> <span class="tok-type">BasicPlayer</span>: <span class="tok-type">Player</span> {
+    <span class="tok-key">func</span> <span class="tok-function">play</span>(url: <span class="tok-type">URL</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;▶️ Playing video at \(url.absoluteString)&quot;</span>)
+        <span class="tok-comment">// actual playback logic (AVPlayer, etc.) goes here</span>
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">stop</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;⏹ Stopped playback&quot;</span>)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">seek</span>(to seconds: <span class="tok-type">Double</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;⏱ Seek to \(seconds)s&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// MARK: - Decorator Base</span>
+<span class="tok-key">class</span> <span class="tok-type">PlayerDecorator</span>: <span class="tok-type">Player</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> wrapped: <span class="tok-type">Player</span>
+
+    <span class="tok-key">init</span>(wrapping player: <span class="tok-type">Player</span>) {
+        <span class="tok-key">self</span>.wrapped = player
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">play</span>(url: <span class="tok-type">URL</span>) {
+        wrapped.<span class="tok-function">play</span>(url: url)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">stop</span>() {
+        wrapped.<span class="tok-function">stop</span>()
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">seek</span>(to seconds: <span class="tok-type">Double</span>) {
+        wrapped.<span class="tok-function">seek</span>(to: seconds)
+    }
+}
+
+<span class="tok-comment">// MARK: - Subtitles Decorator</span>
+<span class="tok-key">class</span> <span class="tok-type">SubtitlesDecorator</span>: <span class="tok-type">PlayerDecorator</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> subtitleURL: <span class="tok-type">URL</span>
+
+    <span class="tok-key">init</span>(wrapping player: <span class="tok-type">Player</span>, subtitleURL: <span class="tok-type">URL</span>) {
+        <span class="tok-key">self</span>.subtitleURL = subtitleURL
+        <span class="tok-key">super</span>.<span class="tok-key">init</span>(wrapping: player)
+    }
+
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">play</span>(url: <span class="tok-type">URL</span>) {
+        <span class="tok-function">loadSubtitles</span>()
+        <span class="tok-key">super</span>.<span class="tok-function">play</span>(url: url)
+    }
+
+    <span class="tok-key">private</span> <span class="tok-key">func</span> <span class="tok-function">loadSubtitles</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;💬 Loading subtitles from \(subtitleURL.lastPathComponent)&quot;</span>)
+        <span class="tok-comment">// parse and attach subtitle rendering to player UI</span>
+    }
+}
+
+<span class="tok-comment">// MARK: - Watermark Decorator</span>
+<span class="tok-key">class</span> <span class="tok-type">WatermarkDecorator</span>: <span class="tok-type">PlayerDecorator</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> watermarkText: <span class="tok-type">String</span>
+    <span class="tok-key">private</span> <span class="tok-key">let</span> position: <span class="tok-type">CGPoint</span>
+
+    <span class="tok-key">init</span>(wrapping player: <span class="tok-type">Player</span>, text: <span class="tok-type">String</span>, position: <span class="tok-type">CGPoint</span> = .<span class="tok-key">init</span>(x: <span class="tok-number">10</span>, y: <span class="tok-number">10</span>)) {
+        <span class="tok-key">self</span>.watermarkText = text
+        <span class="tok-key">self</span>.position = position
+        <span class="tok-key">super</span>.<span class="tok-key">init</span>(wrapping: player)
+    }
+
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">play</span>(url: <span class="tok-type">URL</span>) {
+        <span class="tok-function">addWatermark</span>()
+        <span class="tok-key">super</span>.<span class="tok-function">play</span>(url: url)
+    }
+
+    <span class="tok-key">private</span> <span class="tok-key">func</span> <span class="tok-function">addWatermark</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;🔖 Adding watermark '\(watermarkText)' at \(position)&quot;</span>)
+        <span class="tok-comment">// overlay watermark view on player layer</span>
+    }
+}
+
+<span class="tok-comment">// MARK: - Analytics Decorator</span>
+<span class="tok-key">class</span> <span class="tok-type">AnalyticsDecorator</span>: <span class="tok-type">PlayerDecorator</span> {
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">play</span>(url: <span class="tok-type">URL</span>) {
+        <span class="tok-function">trackEvent</span>(<span class="tok-string">&quot;play&quot;</span>, url: url)
+        <span class="tok-key">super</span>.<span class="tok-function">play</span>(url: url)
+    }
+
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">stop</span>() {
+        <span class="tok-function">trackEvent</span>(<span class="tok-string">&quot;stop&quot;</span>, url: <span class="tok-key">nil</span>)
+        <span class="tok-key">super</span>.<span class="tok-function">stop</span>()
+    }
+
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">seek</span>(to seconds: <span class="tok-type">Double</span>) {
+        <span class="tok-function">trackEvent</span>(<span class="tok-string">&quot;seek&quot;</span>, url: <span class="tok-key">nil</span>, extra: [<span class="tok-string">&quot;position&quot;</span>: seconds])
+        <span class="tok-key">super</span>.<span class="tok-function">seek</span>(to: seconds)
+    }
+
+    <span class="tok-key">private</span> <span class="tok-key">func</span> <span class="tok-function">trackEvent</span>(_ name: <span class="tok-type">String</span>, url: <span class="tok-type">URL</span>?, extra: [<span class="tok-type">String</span>: <span class="tok-type">Any</span>]? = <span class="tok-key">nil</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;📊 Analytics - event: \(name), url: \(url?.lastPathComponent ?? &quot;</span>-<span class="tok-string">&quot;), extra: \(extra ?? [:])&quot;</span>)
+        <span class="tok-comment">// forward to analytics backend (batching, retries)</span>
+    }
+}
+
+<span class="tok-comment">// MARK: - Adaptive Bitrate Decorator</span>
+<span class="tok-key">class</span> <span class="tok-type">AdaptiveBitrateDecorator</span>: <span class="tok-type">PlayerDecorator</span> {
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">play</span>(url: <span class="tok-type">URL</span>) {
+        <span class="tok-function">selectInitialQuality</span>()
+        <span class="tok-key">super</span>.<span class="tok-function">play</span>(url: url)
+        <span class="tok-function">monitorNetworkAndAdapt</span>()
+    }
+
+    <span class="tok-key">private</span> <span class="tok-key">func</span> <span class="tok-function">selectInitialQuality</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;⚙️ Selecting initial bitrate based on current conditions&quot;</span>)
+    }
+
+    <span class="tok-key">private</span> <span class="tok-key">func</span> <span class="tok-function">monitorNetworkAndAdapt</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;⚙️ Monitoring network and adapting bitrate (simulated)&quot;</span>)
+        <span class="tok-comment">// In real app: observe bandwidth, switch streams or set AVPlayer item variants</span>
+    }
+}</code></pre></div>
+<hr>
+<h3 id="usage-example">🧪 Usage Example</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> url = <span class="tok-type">URL</span>(string: <span class="tok-string">&quot;https://cdn.example.com/movie.m3u8&quot;</span>)!
+<span class="tok-key">let</span> subtitleURL = <span class="tok-type">URL</span>(string: <span class="tok-string">&quot;https://cdn.example.com/movie.en.vtt&quot;</span>)!
+
+<span class="tok-comment">// Start with basic player</span>
+<span class="tok-key">var</span> player: <span class="tok-type">Player</span> = <span class="tok-type">BasicPlayer</span>()
+
+<span class="tok-comment">// Dynamically compose decorators (order can matter: analytics wrapped outside will see all events)</span>
+player = <span class="tok-type">SubtitlesDecorator</span>(wrapping: player, subtitleURL: subtitleURL)
+player = <span class="tok-type">WatermarkDecorator</span>(wrapping: player, text: <span class="tok-string">&quot;MyBrand&quot;</span>)
+player = <span class="tok-type">AdaptiveBitrateDecorator</span>(wrapping: player)
+player = <span class="tok-type">AnalyticsDecorator</span>(wrapping: player)
+
+<span class="tok-comment">// Use player</span>
+player.<span class="tok-function">play</span>(url: url)
+player.<span class="tok-function">seek</span>(to: <span class="tok-number">120</span>)
+player.<span class="tok-function">stop</span>()</code></pre></div>
+<p><strong>Sample Console Output:</strong></p>
+<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">💬 Loading subtitles from movie.en.vtt
+🔖 Adding watermark 'MyBrand' at (10.0, 10.0)
+⚙️ Selecting initial bitrate based on current conditions
+📊 Analytics - event: play, url: movie.m3u8, extra: [:]
+▶️ Playing video at https://cdn.example.com/movie.m3u8
+📊 Analytics - event: seek, url: -, extra: [&quot;position&quot;: 120]
+⏹ Stopped playback
+📊 Analytics - event: stop, url: -</code></pre></div>
+<hr>
+<h3 id="scaling-tips-notes">🏗️ Scaling Tips &amp; Notes</h3>
+<ul>
+<li><strong>Order matters:</strong> Decorator wrapping order affects behavior (e.g., analytics outermost captures all events).</li>
+<li><strong>Stateful decorators:</strong> Keep decorators lightweight; if they need heavy state, consider dedicated services (e.g., analytics batching).</li>
+<li><strong>Testing:</strong> Each decorator is independently testable — great for large teams &amp; CI.</li>
+<li><strong>Performance:</strong> Avoid heavy synchronous work in decorators (load subtitles asynchronously; overlay UI on main thread).</li>
+<li><strong>Integration with AVPlayer:</strong> In a production app you&#39;d wire decorators to real AVPlayer APIs, AVPlayerItem variant selection (for ABR), and UI overlays for subtitles/watermarks.</li>
+</ul>
+<hr>
+<h3 id="why-decorator-fits-video-players">✅ Why Decorator fits video players</h3>
+<ul>
+<li>New features (captions, DRM overlays, analytics, ABR) are frequently added — decorating keeps core playback untouched.</li>
+<li>Allows dynamic composition for different user tiers (e.g., premium users get watermark off, analytics on).</li>
+<li>Avoids explosion of specialized player subclasses.</li>
+</ul>
+<p>🧰 When to Use</p>
+<ul>
+<li>You need to add behavior without altering the original class.</li>
+<li>You want flexibility to combine features at runtime.</li>
+<li>Common in UI modifications, stream processing, logging, and formatting</li>
+</ul>
+<hr>
+<span class="legacy-anchor" id="-facade-structural"></span><h2 id="facade-structural">🏛️ Façade (Structural)</h2>
+<p><strong>Definition:</strong>
+The <strong>Façade pattern</strong> provides a unified, simplified interface to a set of complex subsystems, making them easier to use without exposing the underlying complexity. It acts as a “front desk” that delegates requests to the appropriate backend services.</p>
+<hr>
+<h3 id="ios-real-example-media-upload-manager">📱 <strong>iOS Real Example</strong> – Media Upload Manager</h3>
+<p>Imagine a <strong>social media app</strong> where users can upload videos with multiple processing steps:</p>
+<ul>
+<li><strong>Compression</strong> (reduce file size)</li>
+<li><strong>Encoding</strong> (convert to required format)</li>
+<li><strong>Thumbnail Generation</strong></li>
+<li><strong>Metadata Extraction</strong> (duration, resolution, codec)</li>
+<li><strong>Upload to CDN</strong></li>
+</ul>
+<p>Without Façade, the <strong>ViewModel</strong> or <strong>Controller</strong> would need to orchestrate all these steps individually, increasing complexity and making the code harder to maintain.</p>
+<p>With Façade:</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">Foundation</span>
+
+<span class="tok-comment">// MARK: - Subsystem Placeholders</span>
+<span class="tok-key">struct</span> <span class="tok-type">VideoCompressor</span> {
+    <span class="tok-key">func</span> <span class="tok-function">compress</span>(_ url: <span class="tok-type">URL</span>) -&gt; <span class="tok-type">URL</span> {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Compressing video...&quot;</span>)
+        <span class="tok-key">return</span> url <span class="tok-comment">// Placeholder</span>
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">VideoEncoder</span> {
+    <span class="tok-key">func</span> <span class="tok-function">encode</span>(_ url: <span class="tok-type">URL</span>) -&gt; <span class="tok-type">URL</span> {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Encoding video...&quot;</span>)
+        <span class="tok-key">return</span> url <span class="tok-comment">// Placeholder</span>
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">ThumbnailGenerator</span> {
+    <span class="tok-key">func</span> <span class="tok-function">generate</span>(from url: <span class="tok-type">URL</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Generating thumbnails...&quot;</span>)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">MetadataExtractor</span> {
+    <span class="tok-key">func</span> <span class="tok-function">extract</span>(from url: <span class="tok-type">URL</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Extracting metadata...&quot;</span>)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">CDNUploader</span> {
+    <span class="tok-key">func</span> <span class="tok-function">upload</span>(_ url: <span class="tok-type">URL</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Uploading to CDN...&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// MARK: - Facade</span>
+<span class="tok-key">class</span> <span class="tok-type">MediaUploadFacade</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> compressor = <span class="tok-type">VideoCompressor</span>()
+    <span class="tok-key">private</span> <span class="tok-key">let</span> encoder = <span class="tok-type">VideoEncoder</span>()
+    <span class="tok-key">private</span> <span class="tok-key">let</span> thumbnailGen = <span class="tok-type">ThumbnailGenerator</span>()
+    <span class="tok-key">private</span> <span class="tok-key">let</span> metadataExtractor = <span class="tok-type">MetadataExtractor</span>()
+    <span class="tok-key">private</span> <span class="tok-key">let</span> uploader = <span class="tok-type">CDNUploader</span>()
+
+    <span class="tok-key">func</span> <span class="tok-function">uploadVideo</span>(_ fileURL: <span class="tok-type">URL</span>) {
+        <span class="tok-key">let</span> compressed = compressor.<span class="tok-function">compress</span>(fileURL)
+        <span class="tok-key">let</span> encoded = encoder.<span class="tok-function">encode</span>(compressed)
+        thumbnailGen.<span class="tok-function">generate</span>(from: encoded)
+        metadataExtractor.<span class="tok-function">extract</span>(from: encoded)
+        uploader.<span class="tok-function">upload</span>(encoded)
+    }
+}
+
+<span class="tok-comment">// MARK: - Usage</span>
+<span class="tok-key">let</span> videoURL = <span class="tok-type">URL</span>(fileURLWithPath: <span class="tok-string">&quot;/path/to/video.mp4&quot;</span>)
+<span class="tok-key">let</span> mediaUploader = <span class="tok-type">MediaUploadFacade</span>()
+mediaUploader.<span class="tok-function">uploadVideo</span>(videoURL)</code></pre></div>
+<hr>
+<h3 id="usage-2"><strong>Usage</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> mediaUploader = <span class="tok-type">MediaUploadFacade</span>()
+mediaUploader.<span class="tok-function">uploadVideo</span>(videoURL)</code></pre></div>
+<p>✅ <strong>Benefits:</strong></p>
+<ul>
+<li>Controller/ViewModel only needs <strong>one method call</strong></li>
+<li>Hides the messy details of video processing</li>
+<li>Easier to change internal implementations without affecting UI layer</li>
+</ul>
+<hr>
+<h3 id="why-scalable"><strong>Why Scalable?</strong></h3>
+<p>In a production app like TikTok or Instagram:</p>
+<ul>
+<li>More steps can be added (AI tagging, auto-captioning, watermarking)</li>
+<li>Subsystems can evolve independently (replace <code>VideoCompressor</code> with a more advanced one)</li>
+<li>Testing becomes easier by mocking just the facade</li>
+</ul>
+<hr>
+<span class="legacy-anchor" id="-flyweightstructural"></span><h2 id="flyweight-structural">🍃 Flyweight(Structural)</h2>
+<p><strong>📖 Definition</strong> -
+<strong>The Flyweight pattern minimizes memory usage by sharing common, immutable data between multiple objects, instead of duplicating it. It’s especially useful when working with a large number of similar objects.</strong></p>
+<p>Here&#39;s a focused <strong>Flyweight Pattern</strong> implementation for <strong>E-commerce Product Options</strong> with memory impact analysis:</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift">## <span class="tok-type">Example</span>: <span class="tok-type">Text</span> <span class="tok-type">Formatting</span> <span class="tok-key">in</span> a <span class="tok-type">Document</span> <span class="tok-type">Editor</span>
+<span class="tok-key">import</span> <span class="tok-type">Foundation</span>
+
+<span class="tok-comment">// Flyweight protocol</span>
+<span class="tok-key">protocol</span> <span class="tok-type">TextFormatting</span> {
+    <span class="tok-key">func</span> <span class="tok-function">apply</span>(to character: <span class="tok-type">Character</span>)
+}
+
+<span class="tok-comment">// Concrete Flyweight</span>
+<span class="tok-key">class</span> <span class="tok-type">CharacterFormatting</span>: <span class="tok-type">TextFormatting</span>, <span class="tok-type">Hashable</span> {
+    <span class="tok-key">let</span> fontName: <span class="tok-type">String</span>
+    <span class="tok-key">let</span> fontSize: <span class="tok-type">CGFloat</span>
+    <span class="tok-key">let</span> color: <span class="tok-type">UIColor</span>
+    <span class="tok-key">let</span> isBold: <span class="tok-type">Bool</span>
+    <span class="tok-key">let</span> isItalic: <span class="tok-type">Bool</span>
+    
+    <span class="tok-key">init</span>(fontName: <span class="tok-type">String</span>, fontSize: <span class="tok-type">CGFloat</span>, color: <span class="tok-type">UIColor</span>, isBold: <span class="tok-type">Bool</span>, isItalic: <span class="tok-type">Bool</span>) {
+        <span class="tok-key">self</span>.fontName = fontName
+        <span class="tok-key">self</span>.fontSize = fontSize
+        <span class="tok-key">self</span>.color = color
+        <span class="tok-key">self</span>.isBold = isBold
+        <span class="tok-key">self</span>.isItalic = isItalic
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">apply</span>(to character: <span class="tok-type">Character</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Displaying '\(character)' with: \(fontName), \(fontSize)pt, \(color), bold: \(isBold), italic: \(isItalic)&quot;</span>)
+    }
+    
+    <span class="tok-comment">// Hashable conformance for use in a Set/Dictionary</span>
+    <span class="tok-key">func</span> <span class="tok-function">hash</span>(into hasher: <span class="tok-key">inout</span> <span class="tok-type">Hasher</span>) {
+        hasher.<span class="tok-function">combine</span>(fontName)
+        hasher.<span class="tok-function">combine</span>(fontSize)
+        hasher.<span class="tok-function">combine</span>(color)
+        hasher.<span class="tok-function">combine</span>(isBold)
+        hasher.<span class="tok-function">combine</span>(isItalic)
+    }
+    
+    <span class="tok-key">static</span> <span class="tok-key">func</span> == (lhs: <span class="tok-type">CharacterFormatting</span>, rhs: <span class="tok-type">CharacterFormatting</span>) -&gt; <span class="tok-type">Bool</span> {
+        <span class="tok-key">return</span> lhs.fontName == rhs.fontName &amp;&amp;
+               lhs.fontSize == rhs.fontSize &amp;&amp;
+               lhs.color == rhs.color &amp;&amp;
+               lhs.isBold == rhs.isBold &amp;&amp;
+               lhs.isItalic == rhs.isItalic
+    }
+}
+
+<span class="tok-comment">// Flyweight Factory</span>
+<span class="tok-key">class</span> <span class="tok-type">FormattingFactory</span> {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> formats: [<span class="tok-type">CharacterFormatting</span>] = []
+    
+    <span class="tok-key">func</span> <span class="tok-function">getFormatting</span>(fontName: <span class="tok-type">String</span>, fontSize: <span class="tok-type">CGFloat</span>, color: <span class="tok-type">UIColor</span>, isBold: <span class="tok-type">Bool</span>, isItalic: <span class="tok-type">Bool</span>) -&gt; <span class="tok-type">CharacterFormatting</span> {
+        <span class="tok-key">let</span> newFormat = <span class="tok-type">CharacterFormatting</span>(
+            fontName: fontName,
+            fontSize: fontSize,
+            color: color,
+            isBold: isBold,
+            isItalic: isItalic
+        )
+        
+        <span class="tok-key">if</span> <span class="tok-key">let</span> existingFormat = formats.<span class="tok-function">first</span>(<span class="tok-key">where</span>: { $<span class="tok-number">0</span> == newFormat }) {
+            <span class="tok-key">return</span> existingFormat
+        }
+        
+        formats.<span class="tok-function">append</span>(newFormat)
+        <span class="tok-key">return</span> newFormat
+    }
+    
+    <span class="tok-key">var</span> totalFormatsCreated: <span class="tok-type">Int</span> {
+        <span class="tok-key">return</span> formats.count
+    }
+}
+
+<span class="tok-comment">// Client code - Document that uses formatted characters</span>
+<span class="tok-key">struct</span> <span class="tok-type">FormattedCharacter</span> {
+    <span class="tok-key">let</span> character: <span class="tok-type">Character</span>
+    <span class="tok-key">let</span> formatting: <span class="tok-type">CharacterFormatting</span>
+    
+    <span class="tok-key">func</span> <span class="tok-function">display</span>() {
+        formatting.<span class="tok-function">apply</span>(to: character)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">Document</span> {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> characters: [<span class="tok-type">FormattedCharacter</span>] = []
+    <span class="tok-key">private</span> <span class="tok-key">let</span> formattingFactory = <span class="tok-type">FormattingFactory</span>()
+    
+    <span class="tok-key">func</span> <span class="tok-function">addCharacter</span>(_ char: <span class="tok-type">Character</span>, fontName: <span class="tok-type">String</span>, fontSize: <span class="tok-type">CGFloat</span>, color: <span class="tok-type">UIColor</span>, isBold: <span class="tok-type">Bool</span>, isItalic: <span class="tok-type">Bool</span>) {
+        <span class="tok-key">let</span> formatting = formattingFactory.<span class="tok-function">getFormatting</span>(
+            fontName: fontName,
+            fontSize: fontSize,
+            color: color,
+            isBold: isBold,
+            isItalic: isItalic
+        )
+        
+        <span class="tok-key">let</span> formattedChar = <span class="tok-type">FormattedCharacter</span>(character: char, formatting: formatting)
+        characters.<span class="tok-function">append</span>(formattedChar)
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">display</span>() {
+        characters.forEach { $<span class="tok-number">0</span>.<span class="tok-function">display</span>() }
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">totalUniqueFormats</span>() -&gt; <span class="tok-type">Int</span> {
+        <span class="tok-key">return</span> formattingFactory.totalFormatsCreated
+    }
+}
+
+<span class="tok-comment">// Usage Example</span>
+<span class="tok-key">let</span> document = <span class="tok-type">Document</span>()
+
+<span class="tok-comment">// Add many characters with different formatting</span>
+document.<span class="tok-function">addCharacter</span>(<span class="tok-string">&quot;H&quot;</span>, fontName: <span class="tok-string">&quot;Helvetica&quot;</span>, fontSize: <span class="tok-number">12</span>, color: .black, isBold: <span class="tok-key">true</span>, isItalic: <span class="tok-key">false</span>)
+document.<span class="tok-function">addCharacter</span>(<span class="tok-string">&quot;e&quot;</span>, fontName: <span class="tok-string">&quot;Helvetica&quot;</span>, fontSize: <span class="tok-number">12</span>, color: .black, isBold: <span class="tok-key">true</span>, isItalic: <span class="tok-key">false</span>)
+document.<span class="tok-function">addCharacter</span>(<span class="tok-string">&quot;l&quot;</span>, fontName: <span class="tok-string">&quot;Helvetica&quot;</span>, fontSize: <span class="tok-number">12</span>, color: .black, isBold: <span class="tok-key">true</span>, isItalic: <span class="tok-key">false</span>)
+document.<span class="tok-function">addCharacter</span>(<span class="tok-string">&quot;l&quot;</span>, fontName: <span class="tok-string">&quot;Helvetica&quot;</span>, fontSize: <span class="tok-number">12</span>, color: .black, isBold: <span class="tok-key">true</span>, isItalic: <span class="tok-key">false</span>)
+document.<span class="tok-function">addCharacter</span>(<span class="tok-string">&quot;o&quot;</span>, fontName: <span class="tok-string">&quot;Helvetica&quot;</span>, fontSize: <span class="tok-number">12</span>, color: .black, isBold: <span class="tok-key">true</span>, isItalic: <span class="tok-key">false</span>)
+document.<span class="tok-function">addCharacter</span>(<span class="tok-string">&quot; &quot;</span>, fontName: <span class="tok-string">&quot;Helvetica&quot;</span>, fontSize: <span class="tok-number">12</span>, color: .black, isBold: <span class="tok-key">false</span>, isItalic: <span class="tok-key">false</span>)
+document.<span class="tok-function">addCharacter</span>(<span class="tok-string">&quot;W&quot;</span>, fontName: <span class="tok-string">&quot;Times New Roman&quot;</span>, fontSize: <span class="tok-number">14</span>, color: .blue, isBold: <span class="tok-key">false</span>, isItalic: <span class="tok-key">true</span>)
+document.<span class="tok-function">addCharacter</span>(<span class="tok-string">&quot;o&quot;</span>, fontName: <span class="tok-string">&quot;Times New Roman&quot;</span>, fontSize: <span class="tok-number">14</span>, color: .blue, isBold: <span class="tok-key">false</span>, isItalic: <span class="tok-key">true</span>)
+document.<span class="tok-function">addCharacter</span>(<span class="tok-string">&quot;r&quot;</span>, fontName: <span class="tok-string">&quot;Times New Roman&quot;</span>, fontSize: <span class="tok-number">14</span>, color: .blue, isBold: <span class="tok-key">false</span>, isItalic: <span class="tok-key">true</span>)
+document.<span class="tok-function">addCharacter</span>(<span class="tok-string">&quot;l&quot;</span>, fontName: <span class="tok-string">&quot;Times New Roman&quot;</span>, fontSize: <span class="tok-number">14</span>, color: .blue, isBold: <span class="tok-key">false</span>, isItalic: <span class="tok-key">true</span>)
+document.<span class="tok-function">addCharacter</span>(<span class="tok-string">&quot;d&quot;</span>, fontName: <span class="tok-string">&quot;Times New Roman&quot;</span>, fontSize: <span class="tok-number">14</span>, color: .blue, isBold: <span class="tok-key">false</span>, isItalic: <span class="tok-key">true</span>)
+
+document.<span class="tok-function">display</span>()
+<span class="tok-function">print</span>(<span class="tok-string">&quot;Total unique formats created: \(document.totalUniqueFormats())&quot;</span>)</code></pre></div>
+<h3 id="key-points">Key Points:</h3>
+<ol>
+<li><strong>Flyweight (TextFormatting protocol)</strong>: Defines the interface for formatting objects</li>
+<li><strong>Concrete Flyweight (CharacterFormatting)</strong>: Implements the formatting and stores intrinsic state (shared data)</li>
+<li><strong>Flyweight Factory (FormattingFactory)</strong>: Manages and reuses flyweight objects</li>
+<li><strong>Client (Document)</strong>: Maintains references to flyweights and adds extrinsic state (character data)</li>
+</ol>
+<h3 id="benefits">Benefits:</h3>
+<ul>
+<li>Reduces memory usage by sharing common formatting data</li>
+<li>Even though we added 11 characters, we only created 3 unique formats (Helvetica bold, Helvetica regular, Times New Roman italic)</li>
+<li>Easy to maintain consistent formatting across the document</li>
+</ul>
+<p>This pattern is especially useful in iOS/macOS apps where you might have many UI elements with similar styling.</p>
+<hr>
+<span class="legacy-anchor" id="-protection-proxy-structural"></span><h2 id="protection-proxy-structural">🔒 Protection Proxy (Structural)</h2>
+<h3 id="definition-1">📖 Definition</h3>
+<p>A <strong>Protection Proxy</strong> controls access to an object by checking permissions, authentication, or other access rules before allowing operations on it.
+It acts like a <strong>gatekeeper</strong> — requests pass through it, and it decides whether to forward them to the real object.</p>
+<hr>
+<h2 id="real-world-analogy">🎯 Real-World Analogy</h2>
+<p>Think of a <strong>nightclub bouncer</strong>.</p>
+<ul>
+<li>The <strong>bouncer (proxy)</strong> checks your ID and dress code before letting you in.</li>
+<li>The <strong>club (real object)</strong> is only accessible if you meet the rules.</li>
+</ul>
+<hr>
+<h3 id="ios-real-example-1">📱 iOS Real Example</h3>
+<p>Imagine an <strong>admin settings screen</strong> in an iOS app:</p>
+<ul>
+<li>Without the right <strong>user role</strong>, you can’t modify sensitive data.</li>
+<li>The <strong>Protection Proxy</strong> sits between the UI and the actual settings logic, ensuring only authorized users can make changes.</li>
+</ul>
+<hr>
+<h3 id="usage-example-compiling-swift-demo">🛠 Usage Example (Compiling Swift Demo)</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">AdminSettings</span> {
+    <span class="tok-key">func</span> <span class="tok-function">updateSystemConfig</span>()
+}
+
+<span class="tok-comment">// Real object</span>
+<span class="tok-key">class</span> <span class="tok-type">RealAdminSettings</span>: <span class="tok-type">AdminSettings</span> {
+    <span class="tok-key">func</span> <span class="tok-function">updateSystemConfig</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;✅ System configuration updated successfully!&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// Protection Proxy</span>
+<span class="tok-key">class</span> <span class="tok-type">AdminSettingsProxy</span>: <span class="tok-type">AdminSettings</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> realSettings = <span class="tok-type">RealAdminSettings</span>()
+    <span class="tok-key">private</span> <span class="tok-key">let</span> currentUserRole: <span class="tok-type">String</span>
+    
+    <span class="tok-key">init</span>(userRole: <span class="tok-type">String</span>) {
+        <span class="tok-key">self</span>.currentUserRole = userRole
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">updateSystemConfig</span>() {
+        <span class="tok-key">guard</span> currentUserRole == <span class="tok-string">&quot;admin&quot;</span> <span class="tok-key">else</span> {
+            <span class="tok-function">print</span>(<span class="tok-string">&quot;❌ Access Denied: You are not authorized to update system configuration.&quot;</span>)
+            <span class="tok-key">return</span>
+        }
+        realSettings.<span class="tok-function">updateSystemConfig</span>()
+    }
+}
+
+<span class="tok-comment">// Usage</span>
+<span class="tok-key">let</span> adminUser = <span class="tok-type">AdminSettingsProxy</span>(userRole: <span class="tok-string">&quot;admin&quot;</span>)
+adminUser.<span class="tok-function">updateSystemConfig</span>()  <span class="tok-comment">// ✅ Allowed</span>
+
+<span class="tok-key">let</span> guestUser = <span class="tok-type">AdminSettingsProxy</span>(userRole: <span class="tok-string">&quot;guest&quot;</span>)
+guestUser.<span class="tok-function">updateSystemConfig</span>()  <span class="tok-comment">// ❌ Denied</span></code></pre></div>
+<hr>
+<h3 id="why-use-it-in-ios">💡 Why Use It in iOS?</h3>
+<ul>
+<li>Restrict certain features based on <strong>user roles</strong> (admin, premium, guest).</li>
+<li>Prevent <strong>unauthorized API calls</strong> from the client side.</li>
+<li>Control access to <strong>sensitive resources</strong> (keychain, files, settings).</li>
+</ul>
+<hr>
+<span class="legacy-anchor" id="-virtual-proxy-structural"></span><h2 id="virtual-proxy-structural">👻 Virtual Proxy (Structural)</h2>
+<h3 id="definition-2">📖 Definition</h3>
+<p>A <strong>Virtual Proxy</strong> acts as a placeholder for a <strong>resource-heavy object</strong>, creating it <strong>only when it’s actually needed</strong>.
+It’s like saying: <em>&quot;Don’t make the expensive thing until someone actually asks for it.&quot;</em></p>
+<hr>
+<h2 id="real-world-analogy-1">🎯 Real-World Analogy</h2>
+<p>Think of a <strong>restaurant menu picture</strong>:</p>
+<ul>
+<li>You don’t cook the dish (real object) until the customer orders it.</li>
+<li>The <strong>menu image</strong> (proxy) represents the dish without incurring the cost of preparing it upfront.</li>
+</ul>
+<hr>
+<h3 id="ios-real-example-2">📱 iOS Real Example</h3>
+<p>In an iOS photo gallery app:</p>
+<ul>
+<li>Instead of loading <strong>high-resolution images</strong> immediately (which consumes memory and network),
+you load <strong>thumbnails</strong> first.</li>
+<li>When the user taps on a photo, the <strong>Virtual Proxy</strong> loads the full-resolution image <strong>on demand</strong>.</li>
+</ul>
+<hr>
+<h3 id="usage-example-compiling-swift-demo-1">🛠 Usage Example (Compiling Swift Demo)</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">HighResImage</span> {
+    <span class="tok-key">func</span> <span class="tok-function">display</span>()
+}
+
+<span class="tok-comment">// Real heavy object</span>
+<span class="tok-key">class</span> <span class="tok-type">RealHighResImage</span>: <span class="tok-type">HighResImage</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> filename: <span class="tok-type">String</span>
+    
+    <span class="tok-key">init</span>(filename: <span class="tok-type">String</span>) {
+        <span class="tok-key">self</span>.filename = filename
+        <span class="tok-function">loadFromDisk</span>()
+    }
+    
+    <span class="tok-key">private</span> <span class="tok-key">func</span> <span class="tok-function">loadFromDisk</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;📂 Loading high-res image from disk: \(filename)&quot;</span>)
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">display</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;🖼 Displaying high-res image: \(filename)&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// Virtual Proxy</span>
+<span class="tok-key">class</span> <span class="tok-type">ImageProxy</span>: <span class="tok-type">HighResImage</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> filename: <span class="tok-type">String</span>
+    <span class="tok-key">private</span> <span class="tok-key">var</span> realImage: <span class="tok-type">RealHighResImage</span>?
+    
+    <span class="tok-key">init</span>(filename: <span class="tok-type">String</span>) {
+        <span class="tok-key">self</span>.filename = filename
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">display</span>() {
+        <span class="tok-key">if</span> realImage == <span class="tok-key">nil</span> {
+            realImage = <span class="tok-type">RealHighResImage</span>(filename: filename)
+        }
+        realImage?.<span class="tok-function">display</span>()
+    }
+}
+
+<span class="tok-comment">// Usage</span>
+<span class="tok-key">let</span> image = <span class="tok-type">ImageProxy</span>(filename: <span class="tok-string">&quot;big_photo.png&quot;</span>)
+<span class="tok-function">print</span>(<span class="tok-string">&quot;📱 App loaded, image not yet displayed.&quot;</span>)
+image.<span class="tok-function">display</span>()  <span class="tok-comment">// Loads on demand</span></code></pre></div>
+<hr>
+<h3 id="why-use-it-in-ios-1">💡 Why Use It in iOS?</h3>
+<ul>
+<li>Lazy load <strong>media files</strong> (images, videos, PDFs) for better performance.</li>
+<li>Delay initialization of <strong>heavy Core Data fetches</strong> until required.</li>
+<li>Reduce <strong>startup time</strong> by loading only essential objects at launch.</li>
+</ul>
+<hr>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#adapter-structural">Adapter (Structural)</a><a href="#bridge-structural">Bridge (Structural)</a><a href="#composite-structural">Composite (Structural)</a><a href="#decorator-structural">Decorator (Structural)</a><a href="#facade-structural">Façade (Structural)</a><a href="#flyweight-structural">Flyweight(Structural)</a><a href="#protection-proxy-structural">Protection Proxy (Structural)</a><a href="#real-world-analogy">Real-World Analogy</a><a href="#virtual-proxy-structural">Virtual Proxy (Structural)</a><a href="#real-world-analogy-1">Real-World Analogy</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="iOS/Design-Patterns-In-Swift"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/layers.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 2 min read</span></div>
+<h3><a href="../../iOS/Design-Patterns-In-Swift/index.html">Design Patterns in Swift</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/Design-Patterns-In-Swift" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/Design-Patterns-In-Swift/Creational-Patterns"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/boxes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 26 min read</span></div>
+<h3><a href="../../iOS/Design-Patterns-In-Swift/Creational-Patterns/index.html">Creational Design Patterns</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/Design-Patterns-In-Swift/Creational-Patterns" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/Design-Patterns-In-Swift/Behavioral-Patterns"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/flow.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 49 min read</span></div>
+<h3><a href="../../iOS/Design-Patterns-In-Swift/Behavioral-Patterns/index.html">Behavioral Design Patterns</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/Design-Patterns-In-Swift/Behavioral-Patterns" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../about-us/index.html">About</a><a href="../../contact-us/index.html">Contact</a><a href="../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6H6m12 0v12"/></svg></a></nav></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>

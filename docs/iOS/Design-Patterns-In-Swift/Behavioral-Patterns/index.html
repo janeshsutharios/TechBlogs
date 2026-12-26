@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="en" data-root="../../../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behavioral Design Patterns — JaneshSwift</title><meta name="description" content="See how objects exchange messages and responsibilities, from commands to visitors.">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/iOS/Design-Patterns-In-Swift/Behavioral-Patterns/"><meta property="og:title" content="Behavioral Design Patterns — JaneshSwift"><meta property="og:description" content="See how objects exchange messages and responsibilities, from commands to visitors."><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/iOS/Design-Patterns-In-Swift/Behavioral-Patterns/">
+<link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Behavioral Design Patterns","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2025-08-19","url":"https://janeshsutharios.github.io/TechBlogs/iOS/Design-Patterns-In-Swift/Behavioral-Patterns/","description":"See how objects exchange messages and responsibilities, from commands to visitors."}</script>
+<script src="../../../assets/catalog.js" defer></script><script src="../../../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../../../index.html#articles">Articles</a><a href="../../../topics/index.html">Topics</a><a href="../../../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../../../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.9 8.9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All articles</a>
+ <div class="meta"><a href="../../../index.html?topic=Architecture#articles"><span class="tag t-Architecture">Architecture</span></a><time datetime="2025-08-19">Aug 19, 2025</time><span class="sep">·</span><span>49 min read</span><button type="button" class="save" data-save="iOS/Design-Patterns-In-Swift/Behavioral-Patterns" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></div>
+ <h1>Behavioral Design Patterns</h1><div class="prose"><span class="legacy-anchor" id="-chain-of-responsibility-behavioral"></span><h2 id="chain-of-responsibility-behavioral">⛓️ Chain Of Responsibility(Behavioral)</h2>
+<p>Decouples request senders from receivers by allowing multiple handlers to process a request sequentially. Each handler decides to act or pass it down the chain.</p>
+<p><strong>Example - Expense Approval System</strong> 
+A Swift implementation of the <strong>Chain of Responsibility</strong> behavioral design pattern for handling multi-level expense approvals in a corporate workflow.
+Define Expenses -&gt; Build the Chain -&gt; Submit for Approval
+<strong>Features</strong></p>
+<ul>
+<li><strong>Dynamic Chain</strong>: Approvers (Manager → Director → CFO) forward requests they can&#39;t handle.</li>
+<li><strong>Scalable</strong>: Add new approvers (e.g., <code>VP</code>) without changing existing code.</li>
+<li><strong>Clear Policies</strong>: Each handler enforces its own business rules.</li>
+</ul>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-comment">// MARK: - Expense Report Model</span>
+<span class="tok-comment">/// Represents an expense request submitted for approval.</span>
+<span class="tok-key">struct</span> <span class="tok-type">ExpenseReport</span> {
+    <span class="tok-key">let</span> id: <span class="tok-type">UUID</span>
+    <span class="tok-key">let</span> amount: <span class="tok-type">Double</span>
+    <span class="tok-key">let</span> description: <span class="tok-type">String</span>
+    <span class="tok-key">let</span> category: <span class="tok-type">String</span> <span class="tok-comment">// e.g., &quot;Travel&quot;, &quot;Equipment&quot;</span>
+}
+
+<span class="tok-comment">// MARK: - Handler Protocol</span>
+<span class="tok-comment">/// Defines the interface for all approval handlers in the chain.</span>
+<span class="tok-key">protocol</span> <span class="tok-type">ExpenseApprover</span>: <span class="tok-type">AnyObject</span> {
+    <span class="tok-key">var</span> nextApprover: <span class="tok-type">ExpenseApprover</span>? { <span class="tok-key">get</span> <span class="tok-key">set</span> }
+    <span class="tok-key">func</span> <span class="tok-function">approve</span>(_ expense: <span class="tok-type">ExpenseReport</span>) -&gt; <span class="tok-type">String</span>
+}
+
+<span class="tok-comment">// MARK: - Concrete Handlers</span>
+
+<span class="tok-comment">/// Manager can approve expenses up to $1,000.</span>
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">Manager</span>: <span class="tok-type">ExpenseApprover</span> {
+    <span class="tok-key">var</span> nextApprover: <span class="tok-type">ExpenseApprover</span>?
+    <span class="tok-key">private</span> <span class="tok-key">let</span> approvalLimit: <span class="tok-type">Double</span> = 1_000
+    
+    <span class="tok-key">func</span> <span class="tok-function">approve</span>(_ expense: <span class="tok-type">ExpenseReport</span>) -&gt; <span class="tok-type">String</span> {
+        <span class="tok-key">if</span> expense.amount &lt;= approvalLimit {
+            <span class="tok-key">return</span> <span class="tok-string">&quot;✅ Manager approved expense #\(expense.id) (\(expense.description))&quot;</span>
+        } <span class="tok-key">else</span> {
+            <span class="tok-key">return</span> nextApprover?.<span class="tok-function">approve</span>(expense) ?? <span class="tok-string">&quot;❌ Rejected: No higher authority!&quot;</span>
+        }
+    }
+}
+
+<span class="tok-comment">/// Director can approve expenses up to $5,000.</span>
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">Director</span>: <span class="tok-type">ExpenseApprover</span> {
+    <span class="tok-key">var</span> nextApprover: <span class="tok-type">ExpenseApprover</span>?
+    <span class="tok-key">private</span> <span class="tok-key">let</span> approvalLimit: <span class="tok-type">Double</span> = 5_000
+    
+    <span class="tok-key">func</span> <span class="tok-function">approve</span>(_ expense: <span class="tok-type">ExpenseReport</span>) -&gt; <span class="tok-type">String</span> {
+        <span class="tok-key">if</span> expense.amount &lt;= approvalLimit {
+            <span class="tok-key">return</span> <span class="tok-string">&quot;✅ Director approved expense #\(expense.id) (\(expense.description))&quot;</span>
+        } <span class="tok-key">else</span> {
+            <span class="tok-key">return</span> nextApprover?.<span class="tok-function">approve</span>(expense) ?? <span class="tok-string">&quot;❌ Rejected: Requires CFO review!&quot;</span>
+        }
+    }
+}
+
+<span class="tok-comment">/// CFO is the final authority with special rules for travel expenses.</span>
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">CFO</span>: <span class="tok-type">ExpenseApprover</span> {
+    <span class="tok-key">var</span> nextApprover: <span class="tok-type">ExpenseApprover</span>? = <span class="tok-key">nil</span>
+    
+    <span class="tok-key">func</span> <span class="tok-function">approve</span>(_ expense: <span class="tok-type">ExpenseReport</span>) -&gt; <span class="tok-type">String</span> {
+        <span class="tok-key">if</span> expense.category == <span class="tok-string">&quot;Travel&quot;</span> &amp;&amp; expense.amount &gt; 10_000 {
+            <span class="tok-key">return</span> <span class="tok-string">&quot;❌ Rejected: Travel expenses cannot exceed $10,000&quot;</span>
+        } <span class="tok-key">else</span> {
+            <span class="tok-key">return</span> <span class="tok-string">&quot;✅ CFO approved expense #\(expense.id)&quot;</span>
+        }
+    }
+}
+
+<span class="tok-comment">// MARK: - Chain Setup &amp; Demo</span>
+<span class="tok-key">func</span> <span class="tok-function">buildApprovalChain</span>() -&gt; <span class="tok-type">ExpenseApprover</span> {
+    <span class="tok-key">let</span> manager = <span class="tok-type">Manager</span>()
+    <span class="tok-key">let</span> director = <span class="tok-type">Director</span>()
+    <span class="tok-key">let</span> cfo = <span class="tok-type">CFO</span>()
+    
+    manager.nextApprover = director
+    director.nextApprover = cfo
+    
+    <span class="tok-key">return</span> manager
+}
+
+<span class="tok-comment">// Example Usage</span>
+<span class="tok-key">let</span> chain = <span class="tok-function">buildApprovalChain</span>()
+
+<span class="tok-key">let</span> expenses = [
+    <span class="tok-type">ExpenseReport</span>(id: <span class="tok-type">UUID</span>(), amount: <span class="tok-number">800</span>, description: <span class="tok-string">&quot;Team lunch&quot;</span>, category: <span class="tok-string">&quot;Food&quot;</span>),
+    <span class="tok-type">ExpenseReport</span>(id: <span class="tok-type">UUID</span>(), amount: 4_500, description: <span class="tok-string">&quot;Conference tickets&quot;</span>, category: <span class="tok-string">&quot;Travel&quot;</span>),
+    <span class="tok-type">ExpenseReport</span>(id: <span class="tok-type">UUID</span>(), amount: 12_000, description: <span class="tok-string">&quot;Business class flight&quot;</span>, category: <span class="tok-string">&quot;Travel&quot;</span>)
+]
+
+<span class="tok-key">for</span> expense <span class="tok-key">in</span> expenses {
+    <span class="tok-function">print</span>(chain.<span class="tok-function">approve</span>(expense))
+}
+
+<span class="tok-comment">/* Output:
+✅ Manager approved expense #... (Team lunch)
+✅ Director approved expense #... (Conference tickets)
+❌ Rejected: Travel expenses cannot exceed $10,000
+*/</span></code></pre></div>
+<span class="legacy-anchor" id="️-command-behavioral"></span><h2 id="command-behavioral">🖥️ Command (Behavioral)</h2>
+<p>Example 
+Scenario:
+A food delivery app (like Uber Eats) needs to handle orders, undo operations (cancel items), queue requests, and remote kitchen workflows. The Command Pattern encapsulates each order as an object, making it easy to execute, queue, or undo operations.
+Swift Implementation: Restaurant Order System</p>
+<p>(Single-file, scalable, with clear comments)</p>
+<ol>
+<li><p>Key Components</p>
+<p> Command Protocol: Defines execute() and undo().</p>
+<p> Concrete Commands: Encapsulate actions like AddToCartCommand, CancelOrderCommand.</p>
+<p> Invoker (OrderManager): Manages command execution, history (for undo), and queuing.</p>
+<p> Receiver (KitchenSystem): Actually performs the actions (e.g., cooks food).</p>
+</li>
+</ol>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">Foundation</span>
+
+<span class="tok-comment">// MARK: - 🍽️ Receiver</span>
+<span class="tok-comment">// The Receiver is the object that knows how to perform the actual work.</span>
+<span class="tok-comment">// It contains the business logic for the actions requested by the commands.</span>
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">KitchenSystem</span> {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> preparedDishes: [<span class="tok-type">String</span>] = []
+
+    <span class="tok-key">func</span> <span class="tok-function">prepareOrder</span>(_ dish: <span class="tok-type">String</span>) {
+        preparedDishes.<span class="tok-function">append</span>(dish)
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;🧑‍🍳 Cooking: \(dish).&quot;</span>)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">cancelOrder</span>(_ dish: <span class="tok-type">String</span>) {
+        <span class="tok-key">if</span> <span class="tok-key">let</span> index = preparedDishes.<span class="tok-function">firstIndex</span>(of: dish) {
+            preparedDishes.<span class="tok-function">remove</span>(at: index)
+            <span class="tok-function">print</span>(<span class="tok-string">&quot;🚫 Cancelled: \(dish).&quot;</span>)
+        } <span class="tok-key">else</span> {
+            <span class="tok-function">print</span>(<span class="tok-string">&quot;❌ Error: \(dish) was not in the prepared list.&quot;</span>)
+        }
+    }
+}
+
+<span class="tok-comment">// MARK: - 📜 Command Protocol</span>
+<span class="tok-comment">// This protocol defines the common interface for all commands.</span>
+<span class="tok-comment">// It requires an `execute` method to perform an action and an `undo` method to reverse it.</span>
+<span class="tok-key">protocol</span> <span class="tok-type">Command</span> {
+    <span class="tok-key">func</span> <span class="tok-function">execute</span>()
+    <span class="tok-key">func</span> <span class="tok-function">undo</span>()
+}
+
+<span class="tok-comment">// MARK: - ➕ AddToCartCommand</span>
+<span class="tok-comment">// This concrete command encapsulates the request to add an item to the cart.</span>
+<span class="tok-comment">// It holds a reference to the Receiver (`KitchenSystem`) and the necessary parameters (`dish`).</span>
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">AddToCartCommand</span>: <span class="tok-type">Command</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> kitchen: <span class="tok-type">KitchenSystem</span>
+    <span class="tok-key">private</span> <span class="tok-key">let</span> dish: <span class="tok-type">String</span>
+
+    <span class="tok-key">init</span>(kitchen: <span class="tok-type">KitchenSystem</span>, dish: <span class="tok-type">String</span>) {
+        <span class="tok-key">self</span>.kitchen = kitchen
+        <span class="tok-key">self</span>.dish = dish
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">execute</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;➡️ Executing AddToCartCommand.&quot;</span>)
+        kitchen.<span class="tok-function">prepareOrder</span>(dish)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">undo</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;⬅️ Undoing AddToCartCommand.&quot;</span>)
+        kitchen.<span class="tok-function">cancelOrder</span>(dish)
+    }
+}
+
+<span class="tok-comment">// MARK: - ❌ CancelOrderCommand</span>
+<span class="tok-comment">// This concrete command encapsulates the request to cancel an order.</span>
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">CancelOrderCommand</span>: <span class="tok-type">Command</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> kitchen: <span class="tok-type">KitchenSystem</span>
+    <span class="tok-key">private</span> <span class="tok-key">let</span> dish: <span class="tok-type">String</span>
+
+    <span class="tok-key">init</span>(kitchen: <span class="tok-type">KitchenSystem</span>, dish: <span class="tok-type">String</span>) {
+        <span class="tok-key">self</span>.kitchen = kitchen
+        <span class="tok-key">self</span>.dish = dish
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">execute</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;➡️ Executing CancelOrderCommand.&quot;</span>)
+        kitchen.<span class="tok-function">cancelOrder</span>(dish)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">undo</span>() {
+        <span class="tok-comment">// Undoing a cancellation is complex and context-dependent.</span>
+        <span class="tok-comment">// In this simple example, we'll log a message. In a real app,</span>
+        <span class="tok-comment">// this might involve creating a new 'prepare' command.</span>
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;⬅️ Undoing CancelOrderCommand is not supported in this implementation.&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// MARK: - 🗃️ Invoker</span>
+<span class="tok-comment">// The Invoker holds and manages the commands. It doesn't know about the</span>
+<span class="tok-comment">// details of the commands or the Receiver. Its job is to execute and manage</span>
+<span class="tok-comment">// a history of commands, enabling features like undo/redo.</span>
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">CommandInvoker</span> {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> history = [<span class="tok-type">Command</span>]()
+
+    <span class="tok-key">func</span> <span class="tok-function">executeCommand</span>(_ command: <span class="tok-type">Command</span>) {
+        command.<span class="tok-function">execute</span>()
+        history.<span class="tok-function">append</span>(command)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">undoLastCommand</span>() {
+        <span class="tok-key">guard</span> !history.isEmpty <span class="tok-key">else</span> {
+            <span class="tok-function">print</span>(<span class="tok-string">&quot;⚠️ No commands to undo.&quot;</span>)
+            <span class="tok-key">return</span>
+        }
+        <span class="tok-key">let</span> lastCommand = history.<span class="tok-function">removeLast</span>()
+        lastCommand.<span class="tok-function">undo</span>()
+    }
+}
+
+<span class="tok-comment">// MARK: - 🚀 Usage</span>
+<span class="tok-comment">// The client code creates the commands and hands them off to the Invoker.</span>
+<span class="tok-comment">// It interacts with the Invoker, not the commands or the Receiver directly,</span>
+<span class="tok-comment">// demonstrating a clean separation of concerns.</span>
+
+<span class="tok-key">let</span> kitchen = <span class="tok-type">KitchenSystem</span>()
+<span class="tok-key">let</span> invoker = <span class="tok-type">CommandInvoker</span>()
+
+<span class="tok-comment">// User adds items to the cart, the invoker executes the commands</span>
+invoker.<span class="tok-function">executeCommand</span>(<span class="tok-type">AddToCartCommand</span>(kitchen: kitchen, dish: <span class="tok-string">&quot;Burger&quot;</span>))
+invoker.<span class="tok-function">executeCommand</span>(<span class="tok-type">AddToCartCommand</span>(kitchen: kitchen, dish: <span class="tok-string">&quot;Pizza&quot;</span>))
+
+<span class="tok-comment">// User decides to undo the last action</span>
+<span class="tok-function">print</span>(<span class="tok-string">&quot;\nUser decides to undo the last action...\n&quot;</span>)
+invoker.<span class="tok-function">undoLastCommand</span>()
+
+<span class="tok-comment">// User undoes another action</span>
+<span class="tok-function">print</span>(<span class="tok-string">&quot;\nUser decides to undo another action...\n&quot;</span>)
+invoker.<span class="tok-function">undoLastCommand</span>()</code></pre></div>
+<span class="legacy-anchor" id="-interpreter-behavioral"></span><h2 id="interpreter-behavioral">📜 Interpreter (Behavioral)</h2>
+<p>This one’s a bit rarer in day-to-day iOS code, but it’s perfect for situations where you need to <strong>define a grammar and evaluate sentences</strong> in that grammar — like a mini language, filter system, or search query parser</p>
+<ul>
+<li>Defines a <strong>grammar</strong> for a simple language.</li>
+<li>Each <strong>expression</strong> is represented by a class.</li>
+<li>Expressions can be <strong>terminal</strong> (numbers, words) or <strong>non-terminal</strong> (rules, operators).</li>
+<li>The <strong>interpret()</strong> method evaluates the expression in a given context.</li>
+</ul>
+<h3 id="example-simple-math-expression-interpreter"><strong>Example: Simple Math Expression Interpreter</strong></h3>
+<p>We’ll make a very small interpreter that can evaluate
+expressions like:</p>
+<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">&quot;5 + 3 - 2&quot; → 6</code></pre></div>
+<hr>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">Foundation</span>
+
+<span class="tok-comment">// MARK: - Expression Protocol</span>
+<span class="tok-key">protocol</span> <span class="tok-type">Expression</span> {
+    <span class="tok-key">func</span> <span class="tok-function">interpret</span>() -&gt; <span class="tok-type">Int</span>
+}
+
+<span class="tok-comment">// MARK: - Terminal Expression</span>
+<span class="tok-key">struct</span> <span class="tok-type">NumberExpression</span>: <span class="tok-type">Expression</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> number: <span class="tok-type">Int</span>
+    <span class="tok-key">init</span>(_ number: <span class="tok-type">Int</span>) {
+        <span class="tok-key">self</span>.number = number
+    }
+    <span class="tok-key">func</span> <span class="tok-function">interpret</span>() -&gt; <span class="tok-type">Int</span> {
+        <span class="tok-key">return</span> number
+    }
+}
+
+<span class="tok-comment">// MARK: - Non-Terminal Expressions</span>
+<span class="tok-key">struct</span> <span class="tok-type">AddExpression</span>: <span class="tok-type">Expression</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> left: <span class="tok-type">Expression</span>
+    <span class="tok-key">private</span> <span class="tok-key">let</span> right: <span class="tok-type">Expression</span>
+    
+    <span class="tok-key">init</span>(_ left: <span class="tok-type">Expression</span>, _ right: <span class="tok-type">Expression</span>) {
+        <span class="tok-key">self</span>.left = left
+        <span class="tok-key">self</span>.right = right
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">interpret</span>() -&gt; <span class="tok-type">Int</span> {
+        <span class="tok-key">return</span> left.<span class="tok-function">interpret</span>() + right.<span class="tok-function">interpret</span>()
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">SubtractExpression</span>: <span class="tok-type">Expression</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> left: <span class="tok-type">Expression</span>
+    <span class="tok-key">private</span> <span class="tok-key">let</span> right: <span class="tok-type">Expression</span>
+    
+    <span class="tok-key">init</span>(_ left: <span class="tok-type">Expression</span>, _ right: <span class="tok-type">Expression</span>) {
+        <span class="tok-key">self</span>.left = left
+        <span class="tok-key">self</span>.right = right
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">interpret</span>() -&gt; <span class="tok-type">Int</span> {
+        <span class="tok-key">return</span> left.<span class="tok-function">interpret</span>() - right.<span class="tok-function">interpret</span>()
+    }
+}
+
+<span class="tok-comment">// MARK: - Client Code: Parsing a simple space-separated expression</span>
+<span class="tok-key">func</span> <span class="tok-function">parseExpression</span>(_ input: <span class="tok-type">String</span>) -&gt; <span class="tok-type">Expression</span> {
+    <span class="tok-key">let</span> tokens = input.<span class="tok-function">split</span>(separator: <span class="tok-string">&quot; &quot;</span>).map { <span class="tok-type">String</span>($<span class="tok-number">0</span>) }
+    
+    <span class="tok-key">var</span> currentExpression: <span class="tok-type">Expression</span> = <span class="tok-type">NumberExpression</span>(<span class="tok-type">Int</span>(tokens[<span class="tok-number">0</span>])!)
+    
+    <span class="tok-key">var</span> index = <span class="tok-number">1</span>
+    <span class="tok-key">while</span> index &lt; tokens.count {
+        <span class="tok-key">let</span> op = tokens[index]
+        <span class="tok-key">let</span> number = <span class="tok-type">NumberExpression</span>(<span class="tok-type">Int</span>(tokens[index + <span class="tok-number">1</span>])!)
+        
+        <span class="tok-key">if</span> op == <span class="tok-string">&quot;+&quot;</span> {
+            currentExpression = <span class="tok-type">AddExpression</span>(currentExpression, number)
+        } <span class="tok-key">else</span> <span class="tok-key">if</span> op == <span class="tok-string">&quot;-&quot;</span> {
+            currentExpression = <span class="tok-type">SubtractExpression</span>(currentExpression, number)
+        }
+        
+        index += <span class="tok-number">2</span>
+    }
+    <span class="tok-key">return</span> currentExpression
+}
+
+<span class="tok-comment">// MARK: - Usage</span>
+<span class="tok-key">let</span> expression = <span class="tok-function">parseExpression</span>(<span class="tok-string">&quot;5 + 3 - 2&quot;</span>)
+<span class="tok-function">print</span>(<span class="tok-string">&quot;Result: \(expression.interpret())&quot;</span>) <span class="tok-comment">// Result: 6</span></code></pre></div>
+<hr>
+<h3 id="why-this-is-interpreter"><strong>💡 Why This Is Interpreter</strong></h3>
+<ul>
+<li><strong>Grammar</strong>: <code>&quot;number (+ number | - number)*&quot;</code></li>
+<li><strong>Terminal expressions</strong>: <code>NumberExpression</code></li>
+<li><strong>Non-terminal expressions</strong>: <code>AddExpression</code>, <code>SubtractExpression</code></li>
+<li><strong>Interpretation context</strong>: The parse function builds an expression tree that can be evaluated.</li>
+</ul>
+<hr>
+<h3 id="ios-real-world-analogy"><strong>iOS Real-World Analogy</strong></h3>
+<ul>
+<li>Parsing and executing <strong>NSPredicate</strong> filters.</li>
+<li>Evaluating <strong>format strings</strong> or custom scripting inside your app.</li>
+<li>Parsing command inputs in a chatbot or developer console.</li>
+</ul>
+<span class="legacy-anchor" id="-iteratorbehavioral"></span><h3 id="iterator-behavioral">🔁 Iterator(Behavioral)</h3>
+<p>The Iterator is a behavioral design pattern that provides a way to access elements of a collection sequentially without exposing its underlying representation. It&#39;s one of the most fundamental and frequently used patterns in iOS development.
+Core Concept</p>
+<p>Problem: You need to traverse different collections (arrays, trees, graphs) in a standardized way without coupling your code to their specific implementations.</p>
+<p>Solution: The Iterator pattern:</p>
+<ul>
+<li><p>Extracts the traversal behavior into a separate object</p>
+</li>
+<li><p>Provides a common interface for accessing elements</p>
+</li>
+<li><p>Keeps track of the current position</p>
+</li>
+</ul>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">struct</span> <span class="tok-type">FoodItem</span>: <span class="tok-type">CustomStringConvertible</span> {
+    <span class="tok-key">let</span> name: <span class="tok-type">String</span>
+    <span class="tok-key">let</span> isVegetarian: <span class="tok-type">Bool</span>
+    <span class="tok-key">let</span> price: <span class="tok-type">Double</span>
+    
+    <span class="tok-key">var</span> description: <span class="tok-type">String</span> {
+        <span class="tok-key">return</span> name
+    }
+}
+
+<span class="tok-comment">// ---------------------------------------------------------------------------------------------------------------------</span>
+
+<span class="tok-key">struct</span> <span class="tok-type">Menu</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> items: [<span class="tok-type">FoodItem</span>]
+    
+    <span class="tok-key">init</span>(items: [<span class="tok-type">FoodItem</span>]) {
+        <span class="tok-key">self</span>.items = items
+    }
+}
+
+<span class="tok-key">extension</span> <span class="tok-type">Menu</span>: <span class="tok-type">Sequence</span> {
+    <span class="tok-comment">// The makeIterator() method needs to return an iterator</span>
+    <span class="tok-comment">// that knows how to filter for vegetarian items.</span>
+    <span class="tok-key">func</span> <span class="tok-function">makeIterator</span>() -&gt; <span class="tok-type">VegetarianIterator</span> {
+        <span class="tok-key">return</span> <span class="tok-type">VegetarianIterator</span>(items: <span class="tok-key">self</span>.items)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">VegetarianIterator</span>: <span class="tok-type">IteratorProtocol</span> {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> internalIterator: <span class="tok-type">IndexingIterator</span>&lt;[<span class="tok-type">FoodItem</span>]&gt;
+
+    <span class="tok-key">init</span>(items: [<span class="tok-type">FoodItem</span>]) {
+        <span class="tok-key">self</span>.internalIterator = items.<span class="tok-function">makeIterator</span>()
+    }
+    
+    <span class="tok-key">mutating</span> <span class="tok-key">func</span> <span class="tok-function">next</span>() -&gt; <span class="tok-type">FoodItem</span>? {
+        <span class="tok-key">while</span> <span class="tok-key">let</span> item = internalIterator.<span class="tok-function">next</span>() {
+            <span class="tok-key">if</span> item.isVegetarian {
+                <span class="tok-key">return</span> item
+            }
+        }
+        <span class="tok-key">return</span> <span class="tok-key">nil</span>
+    }
+}
+
+<span class="tok-comment">// ---------------------------------------------------------------------------------------------------------------------</span>
+
+<span class="tok-comment">// Usage:</span>
+<span class="tok-key">let</span> menu = <span class="tok-type">Menu</span>(items: [
+    <span class="tok-type">FoodItem</span>(name: <span class="tok-string">&quot;Pizza&quot;</span>, isVegetarian: <span class="tok-key">true</span>, price: <span class="tok-number">12.99</span>),
+    <span class="tok-type">FoodItem</span>(name: <span class="tok-string">&quot;Steak&quot;</span>, isVegetarian: <span class="tok-key">false</span>, price: <span class="tok-number">24.99</span>),
+    <span class="tok-type">FoodItem</span>(name: <span class="tok-string">&quot;Salad&quot;</span>, isVegetarian: <span class="tok-key">true</span>, price: <span class="tok-number">8.99</span>)
+])
+
+<span class="tok-function">print</span>(<span class="tok-string">&quot;Vegetarian options:&quot;</span>)
+<span class="tok-key">for</span> item <span class="tok-key">in</span> menu {
+    <span class="tok-function">print</span>(<span class="tok-string">&quot;- \(item.name) at $\(item.price)&quot;</span>)
+}
+<span class="tok-comment">// Prints</span>
+<span class="tok-comment">//Vegetarian options:</span>
+<span class="tok-comment">//- Pizza at $12.99</span>
+<span class="tok-comment">//- Salad at $8.99</span></code></pre></div>
+<p><strong>Real-World iOS Examples</strong></p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"> <span class="tok-comment">// Core Data NSFetchedResultsController:</span>
+<span class="tok-key">let</span> controller: <span class="tok-type">NSFetchedResultsController</span>&lt;<span class="tok-type">FoodItem</span>&gt; = ...
+<span class="tok-key">for</span> item <span class="tok-key">in</span> controller.fetchedObjects ?? [] {
+    <span class="tok-comment">// Iterates through managed objects</span>
+}
+
+<span class="tok-comment">// File System Enumeration:</span>
+<span class="tok-key">let</span> files = <span class="tok-type">FileManager</span>.<span class="tok-key">default</span>.<span class="tok-function">enumerator</span>(atPath: <span class="tok-string">&quot;/path&quot;</span>)
+<span class="tok-key">while</span> <span class="tok-key">let</span> file = files?.<span class="tok-function">nextObject</span>() <span class="tok-key">as</span>? <span class="tok-type">String</span> {
+    <span class="tok-function">print</span>(file)
+}
+
+<span class="tok-comment">// Combine Publishers:</span>
+[<span class="tok-number">1</span>, <span class="tok-number">2</span>, <span class="tok-number">3</span>]
+    .publisher
+    .sink { value <span class="tok-key">in</span>
+        <span class="tok-function">print</span>(value) <span class="tok-comment">// Implicit iterator</span>
+    }</code></pre></div>
+<p>Key Benefits in iOS Development</p>
+<ul>
+<li>Uniform Access: Traverse arrays, dictionaries, trees, and custom collections the same way</li>
+<li>Algorithm Separation: Keep traversal logic separate from business logic
+<strong>When to Use</strong></li>
+<li>Your collection has complex traversal logic</li>
+<li>You need different ways to traverse the same collection</li>
+<li>You want to hide your collection&#39;s implementation details</li>
+<li>You&#39;re working with tree/graph structures</li>
+</ul>
+<span class="legacy-anchor" id="-mediator-behavioral"></span><h2 id="mediator-behavioral">📡 Mediator (Behavioral):</h2>
+<p>The Mediator pattern centralizes complex communication between related objects, making them communicate through a single mediator instead of directly. This reduces tight coupling and simplifies maintenance, especially useful in UI frameworks like chat apps or Stock trading app</p>
+<p>Example: </p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-comment">// Mediator Protocol</span>
+<span class="tok-key">protocol</span> <span class="tok-type">AirTrafficControl</span> {
+    <span class="tok-key">func</span> <span class="tok-function">register</span>(aircraft: <span class="tok-type">Aircraft</span>)
+    <span class="tok-key">func</span> <span class="tok-function">send</span>(message: <span class="tok-type">String</span>, from sender: <span class="tok-type">Aircraft</span>)
+}
+
+<span class="tok-comment">// Concrete Mediator</span>
+<span class="tok-key">class</span> <span class="tok-type">ControlTower</span>: <span class="tok-type">AirTrafficControl</span> {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> aircrafts: [<span class="tok-type">Aircraft</span>] = []
+    
+    <span class="tok-key">func</span> <span class="tok-function">register</span>(aircraft: <span class="tok-type">Aircraft</span>) {
+        aircrafts.<span class="tok-function">append</span>(aircraft)
+        aircraft.controlTower = <span class="tok-key">self</span>
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">send</span>(message: <span class="tok-type">String</span>, from sender: <span class="tok-type">Aircraft</span>) {
+        <span class="tok-key">for</span> aircraft <span class="tok-key">in</span> aircrafts {
+            <span class="tok-comment">// Don't send the message back to the sender</span>
+            <span class="tok-key">if</span> aircraft !== sender {
+                aircraft.<span class="tok-function">receive</span>(message: message)
+            }
+        }
+    }
+}
+
+<span class="tok-comment">// Colleague Protocol</span>
+<span class="tok-key">protocol</span> <span class="tok-type">Aircraft</span>: <span class="tok-type">AnyObject</span> {
+    <span class="tok-key">var</span> name: <span class="tok-type">String</span> { <span class="tok-key">get</span> }
+    <span class="tok-key">var</span> controlTower: <span class="tok-type">AirTrafficControl</span>? { <span class="tok-key">get</span> <span class="tok-key">set</span> }
+    <span class="tok-key">func</span> <span class="tok-function">send</span>(message: <span class="tok-type">String</span>)
+    <span class="tok-key">func</span> <span class="tok-function">receive</span>(message: <span class="tok-type">String</span>)
+}
+
+<span class="tok-comment">// Concrete Colleagues</span>
+<span class="tok-key">class</span> <span class="tok-type">Airplane</span>: <span class="tok-type">Aircraft</span> {
+    <span class="tok-key">let</span> name: <span class="tok-type">String</span>
+    <span class="tok-key">weak</span> <span class="tok-key">var</span> controlTower: <span class="tok-type">AirTrafficControl</span>?
+    
+    <span class="tok-key">init</span>(name: <span class="tok-type">String</span>) {
+        <span class="tok-key">self</span>.name = name
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">send</span>(message: <span class="tok-type">String</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;\(name) sends: \(message)&quot;</span>)
+        controlTower?.<span class="tok-function">send</span>(message: message, from: <span class="tok-key">self</span>)
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">receive</span>(message: <span class="tok-type">String</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;\(name) receives: \(message)&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// Usage</span>
+<span class="tok-key">let</span> tower = <span class="tok-type">ControlTower</span>()
+
+<span class="tok-key">let</span> boeing747 = <span class="tok-type">Airplane</span>(name: <span class="tok-string">&quot;Boeing 747&quot;</span>)
+<span class="tok-key">let</span> airbusA380 = <span class="tok-type">Airplane</span>(name: <span class="tok-string">&quot;Airbus A380&quot;</span>)
+<span class="tok-key">let</span> cessna172 = <span class="tok-type">Airplane</span>(name: <span class="tok-string">&quot;Cessna 172&quot;</span>)
+
+tower.<span class="tok-function">register</span>(aircraft: boeing747)
+tower.<span class="tok-function">register</span>(aircraft: airbusA380)
+tower.<span class="tok-function">register</span>(aircraft: cessna172)
+
+boeing747.<span class="tok-function">send</span>(message: <span class="tok-string">&quot;Requesting permission to land&quot;</span>)
+airbusA380.<span class="tok-function">send</span>(message: <span class="tok-string">&quot;Maintaining current altitude&quot;</span>)
+cessna172.<span class="tok-function">send</span>(message: <span class="tok-string">&quot;Beginning approach to runway&quot;</span>)
+
+---- <span class="tok-type">Output</span> ----
+<span class="tok-type">Boeing</span> <span class="tok-number">747</span> sends: <span class="tok-type">Requesting</span> permission to land
+<span class="tok-type">Airbus</span> <span class="tok-type">A380</span> receives: <span class="tok-type">Requesting</span> permission to land
+<span class="tok-type">Cessna</span> <span class="tok-number">172</span> receives: <span class="tok-type">Requesting</span> permission to land
+
+<span class="tok-type">Airbus</span> <span class="tok-type">A380</span> sends: <span class="tok-type">Maintaining</span> current altitude
+<span class="tok-type">Boeing</span> <span class="tok-number">747</span> receives: <span class="tok-type">Maintaining</span> current altitude
+<span class="tok-type">Cessna</span> <span class="tok-number">172</span> receives: <span class="tok-type">Maintaining</span> current altitude
+
+<span class="tok-type">Cessna</span> <span class="tok-number">172</span> sends: <span class="tok-type">Beginning</span> approach to runway
+<span class="tok-type">Boeing</span> <span class="tok-number">747</span> receives: <span class="tok-type">Beginning</span> approach to runway
+<span class="tok-type">Airbus</span> <span class="tok-type">A380</span> receives: <span class="tok-type">Beginning</span> approach to runway</code></pre></div>
+<h2 id="key-points">Key Points:</h2>
+<ol>
+<li><strong>Mediator (ControlTower)</strong>: Centralizes communication between Aircraft objects</li>
+<li><strong>Colleagues (Airplanes)</strong>: Communicate only through the mediator, not directly with each other</li>
+<li><strong>Benefits</strong>:<ul>
+<li>Reduces direct connections between objects</li>
+<li>Centralizes control logic</li>
+<li>Makes the system easier to maintain and extend</li>
+</ul>
+</li>
+<li><strong>Swift-specific implementation</strong>:<ul>
+<li>Using <code>AnyObject</code> constraint for reference types</li>
+<li><code>weak</code> reference to mediator to avoid retain cycles</li>
+</ul>
+</li>
+</ol>
+<p>This pattern is particularly useful in scenarios where many objects need to communicate in complex ways, such as chat rooms, GUI components, or as shown here, air traffic control systems.</p>
+<span class="legacy-anchor" id="-memento-behavioral"></span><h2 id="memento-behavioral">💾 Memento (Behavioral)</h2>
+<p><em>Captures and externalizes an object&#39;s state for later restoration without breaking encapsulation. Enables undo/redo functionality and snapshots.</em><br><strong>Example:</strong> <em>Text editor undo stack, game save points, or database transactions.</em>  </p>
+<p>iOS System Examples</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> undoManager = <span class="tok-type">UndoManager</span>()
+undoManager.<span class="tok-function">registerUndo</span>(withTarget: <span class="tok-key">self</span>) { 
+    $<span class="tok-number">0</span>.<span class="tok-function">restore</span>(from: memento) 
+}
+
+<span class="tok-comment">// Core Data's Rollback</span>
+context.<span class="tok-function">rollback</span>() <span class="tok-comment">// Reverts to last persisted state</span></code></pre></div>
+<p><strong>Let&#39;s understand with an example - Memento Pattern: State Snapshot System</strong></p>
+<p><strong>Overview</strong>
+Captures and externalizes an object&#39;s state for later restoration while maintaining encapsulation.</p>
+<p><strong>Key Components</strong></p>
+<ol>
+<li><code>Originator</code> - The object that produces state snapshots</li>
+<li><code>Memento</code> - Immutable state container  </li>
+<li><code>Caretaker</code> - Manages memento history</li>
+</ol>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">Foundation</span>
+
+<span class="tok-comment">// MARK: - Originator (Text Editor)</span>
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">TextEditor</span> {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> text: <span class="tok-type">String</span>
+    <span class="tok-key">private</span> <span class="tok-key">var</span> cursorPosition: <span class="tok-type">Int</span>
+    
+    <span class="tok-key">init</span>(text: <span class="tok-type">String</span> = <span class="tok-string">&quot;&quot;</span>) {
+        <span class="tok-key">self</span>.text = text
+        <span class="tok-key">self</span>.cursorPosition = text.count
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">type</span>(_ char: <span class="tok-type">Character</span>) {
+        text.<span class="tok-function">insert</span>(char, at: text.<span class="tok-function">index</span>(text.startIndex, offsetBy: cursorPosition))
+        cursorPosition += <span class="tok-number">1</span>
+        <span class="tok-function">printState</span>()
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">delete</span>() {
+        <span class="tok-key">guard</span> cursorPosition &gt; <span class="tok-number">0</span> <span class="tok-key">else</span> { <span class="tok-key">return</span> }
+        text.<span class="tok-function">remove</span>(at: text.<span class="tok-function">index</span>(text.startIndex, offsetBy: cursorPosition-<span class="tok-number">1</span>))
+        cursorPosition -= <span class="tok-number">1</span>
+        <span class="tok-function">printState</span>()
+    }
+    
+    <span class="tok-key">private</span> <span class="tok-key">func</span> <span class="tok-function">printState</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;📝 [\(cursorPosition)] \(text)&quot;</span>)
+    }
+    
+    <span class="tok-comment">// MARK: Memento Creation</span>
+    <span class="tok-key">func</span> <span class="tok-function">save</span>() -&gt; <span class="tok-type">EditorMemento</span> {
+        <span class="tok-key">return</span> <span class="tok-type">EditorMemento</span>(
+            text: text,
+            cursor: cursorPosition,
+            date: <span class="tok-type">Date</span>()
+        )
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">restore</span>(from memento: <span class="tok-type">EditorMemento</span>) {
+        <span class="tok-key">self</span>.text = memento.text
+        <span class="tok-key">self</span>.cursorPosition = memento.cursorPosition
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;⎌ Restored to \(memento.date.formatted()):&quot;</span>)
+        <span class="tok-function">printState</span>()
+    }
+}
+
+<span class="tok-comment">// MARK: - Memento (State Snapshot)</span>
+<span class="tok-key">struct</span> <span class="tok-type">EditorMemento</span> {
+    <span class="tok-key">let</span> text: <span class="tok-type">String</span>
+    <span class="tok-key">let</span> cursorPosition: <span class="tok-type">Int</span>
+    <span class="tok-key">let</span> date: <span class="tok-type">Date</span>
+    
+    <span class="tok-key">fileprivate</span> <span class="tok-key">init</span>(text: <span class="tok-type">String</span>, cursor: <span class="tok-type">Int</span>, date: <span class="tok-type">Date</span>) {
+        <span class="tok-key">self</span>.text = text
+        <span class="tok-key">self</span>.cursorPosition = cursor
+        <span class="tok-key">self</span>.date = date
+    }
+}
+
+<span class="tok-comment">// MARK: - Caretaker (Undo Manager)</span>
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">UndoHistory</span> {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> stack: [<span class="tok-type">EditorMemento</span>] = []
+    
+    <span class="tok-key">func</span> <span class="tok-function">save</span>(_ memento: <span class="tok-type">EditorMemento</span>) {
+        stack.<span class="tok-function">append</span>(memento)
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;💾 Saved state (\(stack.count) total)&quot;</span>)
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">undo</span>() -&gt; <span class="tok-type">EditorMemento</span>? {
+        <span class="tok-key">guard</span> stack.count &gt; <span class="tok-number">1</span> <span class="tok-key">else</span> { <span class="tok-key">return</span> <span class="tok-key">nil</span> }
+        _ = stack.<span class="tok-function">popLast</span>()
+        <span class="tok-key">return</span> stack.last
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">clear</span>() {
+        stack.<span class="tok-function">removeAll</span>()
+    }
+}
+
+<span class="tok-comment">// MARK: - Usage Example</span>
+<span class="tok-key">func</span> <span class="tok-function">demonstrateTextEditor</span>() {
+    <span class="tok-key">let</span> editor = <span class="tok-type">TextEditor</span>()
+    <span class="tok-key">let</span> history = <span class="tok-type">UndoHistory</span>()
+    
+    <span class="tok-comment">// Initial save</span>
+    history.<span class="tok-function">save</span>(editor.<span class="tok-function">save</span>())
+    
+    <span class="tok-comment">// Edit document</span>
+    <span class="tok-string">&quot;Hello&quot;</span>.forEach { editor.<span class="tok-function">type</span>($<span class="tok-number">0</span>) }
+    history.<span class="tok-function">save</span>(editor.<span class="tok-function">save</span>())
+    
+    editor.<span class="tok-function">type</span>(<span class="tok-string">&quot; &quot;</span>)
+    editor.<span class="tok-function">type</span>(<span class="tok-string">&quot;W&quot;</span>)
+    editor.<span class="tok-function">type</span>(<span class="tok-string">&quot;o&quot;</span>)
+    editor.<span class="tok-function">delete</span>() <span class="tok-comment">// Deletes 'o'</span>
+    editor.<span class="tok-function">type</span>(<span class="tok-string">&quot;r&quot;</span>)
+    history.<span class="tok-function">save</span>(editor.<span class="tok-function">save</span>())
+    
+    <span class="tok-comment">// Undo last 2 actions</span>
+    <span class="tok-function">print</span>(<span class="tok-string">&quot;\n--- Undo ---&quot;</span>)
+    <span class="tok-key">if</span> <span class="tok-key">let</span> memento = history.<span class="tok-function">undo</span>() {
+        editor.<span class="tok-function">restore</span>(from: memento)
+    }
+    
+    <span class="tok-comment">// Undo again</span>
+    <span class="tok-key">if</span> <span class="tok-key">let</span> memento = history.<span class="tok-function">undo</span>() {
+        editor.<span class="tok-function">restore</span>(from: memento)
+    }
+}
+
+<span class="tok-comment">// Run the demo</span>
+<span class="tok-function">demonstrateTextEditor</span>()
+
+<span class="tok-comment">/* Expected Output:
+📝 [1] H
+📝 [2] He
+📝 [3] Hel
+📝 [4] Hell
+📝 [5] Hello
+💾 Saved state (2 total)
+📝 [6] Hello 
+📝 [7] Hello W
+📝 [8] Hello Wo
+📝 [7] Hello W
+📝 [8] Hello Wr
+💾 Saved state (3 total)
+
+--- Undo ---
+⎌ Restored to 6/9/24, 3:30 PM:
+📝 [6] Hello 
+
+⎌ Restored to 6/9/24, 3:30 PM:
+📝 [5] Hello
+*/</span></code></pre></div>
+<span class="legacy-anchor" id="-observer-behavioral"></span><h2 id="observer-behavioral">👀 Observer (Behavioral):</h2>
+<p>Establishes a one-to-many dependency between objects so that when one object changes state, all its dependents are notified automatically.</p>
+<h3 id="comparison-with-similar-patterns">Comparison with Similar Patterns</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Relation Direction</th>
+<th>Communication Style</th>
+<th>Use Case Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Observer</strong></td>
+<td>One-to-many (push)</td>
+<td>Automatic broadcasts</td>
+<td>Weather updates to multiple displays</td>
+</tr>
+<tr>
+<td><strong>Mediator</strong></td>
+<td>Many-to-many</td>
+<td>Centralized routing</td>
+<td>Chat room message distribution</td>
+</tr>
+<tr>
+<td><strong>Delegate</strong></td>
+<td>One-to-one</td>
+<td>Direct callbacks</td>
+<td>UITableView cell configuration</td>
+</tr>
+</tbody></table></div>
+<h3 id="key-differences">Key Differences:</h3>
+<ul>
+<li><strong>Observer</strong>: Subjects don&#39;t know their observers (<code>@Published</code> in SwiftUI)</li>
+<li><strong>Mediator</strong>: All communication goes through middleman (e.g., <code>UINavigationController</code>)</li>
+<li><strong>Delegate</strong>: Tightly coupled 1:1 relationship (<code>UITableViewDelegate</code>)</li>
+</ul>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">Combine</span>
+
+<span class="tok-comment">// Observable (Subject)</span>
+<span class="tok-key">class</span> <span class="tok-type">WeatherStation</span> {
+    <span class="tok-attribute">@Published</span> <span class="tok-key">var</span> temperature: <span class="tok-type">Double</span> = <span class="tok-number">20.0</span> <span class="tok-comment">// Auto-publishes changes</span>
+}
+
+<span class="tok-comment">// Observer</span>
+<span class="tok-key">let</span> station = <span class="tok-type">WeatherStation</span>()
+<span class="tok-key">var</span> cancellable: <span class="tok-type">AnyCancellable</span>?
+
+<span class="tok-comment">// Subscribe to changes</span>
+cancellable = station.$temperature
+    .sink { newTemp <span class="tok-key">in</span>
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;🌡️ Temperature now: \(newTemp)°C&quot;</span>) 
+    }
+
+<span class="tok-comment">// Trigger change</span>
+station.temperature = <span class="tok-number">25.0</span> <span class="tok-comment">// Observer prints automatically</span>
+
+<span class="tok-comment">/* Output:
+🌡️ Temperature now: 25.0°C
+*/</span></code></pre></div>
+<p>Key Components:</p>
+<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">@Published property - The observable subject
+
+$ prefix access - Creates a publisher
+
+.sink - The observer's subscription
+
+AnyCancellable - Manages observation lifecycle</code></pre></div>
+<p>This is the modern Swift (Combine) way to implement Observer pattern with:</p>
+<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">Less boilerplate
+
+Type safety
+
+Built-in memory management</code></pre></div>
+<span class="legacy-anchor" id="-state-behavioral"></span><h2 id="state-behavioral">🔄 State (Behavioral)</h2>
+<p>The <strong>State pattern</strong> allows an object to alter its behavior when its internal state changes — it appears as if the object changed its class. It&#39;s useful when an object must change behavior at runtime depending on its current state.</p>
+<h3 id="swift-code-example">🧑‍💻 Swift Code Example</h3>
+<p>The State pattern is excellent for managing complex logic by encapsulating state-specific behavior into separate objects. This approach makes your code more scalable and easier to maintain than using large <code>switch</code> statements or conditional <code>if/else</code> logic. A classic example for a scalable app is a <strong>document editor</strong>, which can exist in various states like <code>Draft</code>, <code>Moderation</code>, and <code>Published</code>.</p>
+<h3 id="context-and-states">Context and States</h3>
+<p>First, we need to define the <strong>context</strong>—the object whose behavior changes based on its state. We also need to define the <strong>state protocol</strong> and the <strong>concrete states</strong>.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-comment">// State Protocol</span>
+<span class="tok-comment">// This defines the behavior that all concrete states must implement.</span>
+<span class="tok-key">protocol</span> <span class="tok-type">DocumentState</span>: <span class="tok-type">AnyObject</span> {
+    <span class="tok-key">func</span> <span class="tok-function">publish</span>(<span class="tok-key">in</span> context: <span class="tok-type">Document</span>)
+    <span class="tok-key">func</span> <span class="tok-function">approve</span>(<span class="tok-key">in</span> context: <span class="tok-type">Document</span>)
+    <span class="tok-key">func</span> <span class="tok-function">reject</span>(<span class="tok-key">in</span> context: <span class="tok-type">Document</span>)
+}</code></pre></div>
+<hr>
+<h3 id="concrete-states">Concrete States</h3>
+<p>Each state class encapsulates the logic for a specific state. The <code>publish</code>, <code>approve</code>, and <code>reject</code> methods behave differently depending on the current state. The <code>context</code> (the <code>Document</code> instance) is passed so that the state object can change the document&#39;s state.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-comment">// Draft State</span>
+<span class="tok-key">class</span> <span class="tok-type">DraftState</span>: <span class="tok-type">DocumentState</span> {
+    <span class="tok-key">func</span> <span class="tok-function">publish</span>(<span class="tok-key">in</span> context: <span class="tok-type">Document</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Draft is submitted for moderation.&quot;</span>)
+        context.state = <span class="tok-type">ModerationState</span>()
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">approve</span>(<span class="tok-key">in</span> context: <span class="tok-type">Document</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Cannot approve a draft. It must be published first.&quot;</span>)
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">reject</span>(<span class="tok-key">in</span> context: <span class="tok-type">Document</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Cannot reject a draft. It is not yet in moderation.&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// Moderation State</span>
+<span class="tok-key">class</span> <span class="tok-type">ModerationState</span>: <span class="tok-type">DocumentState</span> {
+    <span class="tok-key">func</span> <span class="tok-function">publish</span>(<span class="tok-key">in</span> context: <span class="tok-type">Document</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Cannot publish while in moderation. You must approve it first.&quot;</span>)
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">approve</span>(<span class="tok-key">in</span> context: <span class="tok-type">Document</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Document is approved and published.&quot;</span>)
+        context.state = <span class="tok-type">PublishedState</span>()
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">reject</span>(<span class="tok-key">in</span> context: <span class="tok-type">Document</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Document is rejected and sent back to draft.&quot;</span>)
+        context.state = <span class="tok-type">DraftState</span>()
+    }
+}
+
+<span class="tok-comment">// Published State</span>
+<span class="tok-key">class</span> <span class="tok-type">PublishedState</span>: <span class="tok-type">DocumentState</span> {
+    <span class="tok-key">func</span> <span class="tok-function">publish</span>(<span class="tok-key">in</span> context: <span class="tok-type">Document</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Document is already published.&quot;</span>)
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">approve</span>(<span class="tok-key">in</span> context: <span class="tok-type">Document</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Document is already published and does not need approval.&quot;</span>)
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">reject</span>(<span class="tok-key">in</span> context: <span class="tok-type">Document</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Cannot reject a published document.&quot;</span>)
+    }
+}</code></pre></div>
+<hr>
+<h3 id="the-context-object">The Context Object</h3>
+<p>The <code>Document</code> class is the <strong>context</strong>. It holds a reference to the current state and delegates all actions to it. This decouples the document&#39;s main logic from the state-specific behavior.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Document</span> {
+    <span class="tok-key">var</span> state: <span class="tok-type">DocumentState</span>
+    
+    <span class="tok-key">init</span>() {
+        <span class="tok-key">self</span>.state = <span class="tok-type">DraftState</span>() <span class="tok-comment">// Initial state</span>
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">publish</span>() {
+        state.<span class="tok-function">publish</span>(<span class="tok-key">in</span>: <span class="tok-key">self</span>)
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">approve</span>() {
+        state.<span class="tok-function">approve</span>(<span class="tok-key">in</span>: <span class="tok-key">self</span>)
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">reject</span>() {
+        state.<span class="tok-function">reject</span>(<span class="tok-key">in</span>: <span class="tok-key">self</span>)
+    }
+}</code></pre></div>
+<h3 id="usage">Usage</h3>
+<p>The client code interacts with the <code>Document</code> object without knowing or caring about its internal state machine. The behavior changes automatically based on the current state.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> myDocument = <span class="tok-type">Document</span>()
+
+<span class="tok-comment">// Initial state: Draft</span>
+<span class="tok-function">print</span>(<span class="tok-string">&quot;Current State: \(type(of: myDocument.state))&quot;</span>) <span class="tok-comment">// Prints &quot;DraftState&quot;</span>
+myDocument.<span class="tok-function">approve</span>() <span class="tok-comment">// &quot;Cannot approve a draft...&quot;</span>
+myDocument.<span class="tok-function">publish</span>() <span class="tok-comment">// &quot;Draft is submitted for moderation.&quot;</span>
+
+<span class="tok-comment">// State changed to Moderation</span>
+<span class="tok-function">print</span>(<span class="tok-string">&quot;Current State: \(type(of: myDocument.state))&quot;</span>) <span class="tok-comment">// Prints &quot;ModerationState&quot;</span>
+myDocument.<span class="tok-function">reject</span>() <span class="tok-comment">// &quot;Document is rejected...&quot;</span>
+
+<span class="tok-comment">// State changed back to Draft</span>
+<span class="tok-function">print</span>(<span class="tok-string">&quot;Current State: \(type(of: myDocument.state))&quot;</span>) <span class="tok-comment">// Prints &quot;DraftState&quot;</span>
+myDocument.<span class="tok-function">publish</span>() <span class="tok-comment">// &quot;Draft is submitted for moderation.&quot;</span>
+
+<span class="tok-comment">// State changed to Moderation</span>
+<span class="tok-function">print</span>(<span class="tok-string">&quot;Current State: \(type(of: myDocument.state))&quot;</span>) <span class="tok-comment">// Prints &quot;ModerationState&quot;</span>
+myDocument.<span class="tok-function">approve</span>() <span class="tok-comment">// &quot;Document is approved and published.&quot;</span>
+
+<span class="tok-comment">// Final State: Published</span>
+<span class="tok-function">print</span>(<span class="tok-string">&quot;Current State: \(type(of: myDocument.state))&quot;</span>) <span class="tok-comment">// Prints &quot;PublishedState&quot;</span>
+myDocument.<span class="tok-function">publish</span>() <span class="tok-comment">// &quot;Document is already published.&quot;</span></code></pre></div>
+<p><strong>iOS and Apple frameworks internally use the State pattern</strong>, especially in scenarios where <strong>an object’s behavior changes based on its current state</strong>. Below are real-world examples:</p>
+<hr>
+<h3 id="1-urlsessiontask-state-management">✅ 1. <code>URLSessionTask</code> State Management</h3>
+<p>Each task (<code>dataTask</code>, <code>uploadTask</code>, etc.) has a <code>state</code>:</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">public</span> <span class="tok-key">enum</span> <span class="tok-type">URLSessionTask</span>.<span class="tok-type">State</span> {
+    <span class="tok-key">case</span> running
+    <span class="tok-key">case</span> suspended
+    <span class="tok-key">case</span> canceling
+    <span class="tok-key">case</span> completed
+}</code></pre></div>
+<ul>
+<li>The behavior of the task changes based on this state.</li>
+<li>You cannot resume a completed task or cancel a suspended one — only allowed transitions are handled.</li>
+</ul>
+<p>🧠 <strong>State Pattern:</strong> Each state governs what next action is valid — mimicking the classic pattern.</p>
+<hr>
+<h3 id="2-uiviewcontroller-lifecycle">✅ 2. <code>UIViewController</code> Lifecycle</h3>
+<p>A <code>UIViewController</code> transitions through multiple internal states:</p>
+<ul>
+<li><code>viewDidLoad</code></li>
+<li><code>viewWillAppear</code></li>
+<li><code>viewDidAppear</code></li>
+<li><code>viewWillDisappear</code></li>
+<li><code>viewDidDisappear</code></li>
+</ul>
+<p>Each of these corresponds to different internal &quot;states&quot; and determines what setup or teardown logic runs.</p>
+<p>🧠 <strong>State Pattern:</strong> The controller behaves differently depending on its current stage in the lifecycle.</p>
+<hr>
+<h3 id="3-uibutton-states">✅ 3. <code>UIButton</code> States</h3>
+<p>A <code>UIButton</code> can be in:</p>
+<ul>
+<li><code>.normal</code></li>
+<li><code>.highlighted</code></li>
+<li><code>.disabled</code></li>
+<li><code>.selected</code></li>
+</ul>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift">button.<span class="tok-function">setTitle</span>(<span class="tok-string">&quot;Submit&quot;</span>, <span class="tok-key">for</span>: .normal)
+button.<span class="tok-function">setTitle</span>(<span class="tok-string">&quot;Submitting...&quot;</span>, <span class="tok-key">for</span>: .disabled)</code></pre></div>
+<p>Each state defines different behavior and visuals.</p>
+<p>🧠 <strong>State Pattern:</strong> UIButton modifies appearance and behavior based on state automatically — internal implementation leverages State-like behavior.</p>
+<hr>
+<h3 id="4-avplayer">✅ 4. <code>AVPlayer</code></h3>
+<p>An <code>AVPlayer</code> can be:</p>
+<ul>
+<li>Playing</li>
+<li>Paused</li>
+<li>Stopped</li>
+<li>Buffering</li>
+</ul>
+<p>Each of these internal states modifies what actions are allowed (e.g., can&#39;t pause a stopped player).</p>
+<hr>
+<h3 id="summary">📋 Summary</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>iOS API</th>
+<th>Pattern Used</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Networking</td>
+<td><code>URLSessionTask.State</code></td>
+<td>✅ State</td>
+</tr>
+<tr>
+<td>UI Lifecycle</td>
+<td><code>UIViewController</code></td>
+<td>✅ State</td>
+</tr>
+<tr>
+<td>UI Controls</td>
+<td><code>UIButton</code>, <code>UISwitch</code>, etc.</td>
+<td>✅ State</td>
+</tr>
+<tr>
+<td>Media</td>
+<td><code>AVPlayer</code></td>
+<td>✅ State</td>
+</tr>
+</tbody></table></div>
+<hr>
+<span class="legacy-anchor" id="-strategy-behavioral"></span><h2 id="strategy-behavioral">🎯 Strategy (Behavioral)</h2>
+<p>The <strong>Strategy Pattern</strong> is used to define a family of algorithms, encapsulate each one, and make them interchangeable. It allows the algorithm to vary independently from clients that use it.</p>
+<hr>
+<h3 id="real-world-analogy">✅ Real-World Analogy</h3>
+<p>Imagine a <strong>Navigation App</strong> (like Google Maps or Apple Maps). You can choose how you want to reach your destination:</p>
+<ul>
+<li>🚗 <strong>Fastest Route</strong></li>
+<li>🚦 <strong>Least Traffic</strong></li>
+<li>🚌 <strong>Public Transport</strong></li>
+<li>🚶 <strong>Walking</strong></li>
+</ul>
+<p>Each of these is a <em>strategy</em> for navigation. The app lets you switch strategies at runtime without rewriting the logic of the app itself.</p>
+<hr>
+<h3 id="swift-example">💻 Swift Example</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-comment">// MARK: - Strategy Protocol</span>
+<span class="tok-key">protocol</span> <span class="tok-type">RouteStrategy</span> {
+    <span class="tok-key">func</span> <span class="tok-function">buildRoute</span>(from: <span class="tok-type">String</span>, to: <span class="tok-type">String</span>)
+}
+
+<span class="tok-comment">// MARK: - Concrete Strategies</span>
+<span class="tok-key">struct</span> <span class="tok-type">FastestRoute</span>: <span class="tok-type">RouteStrategy</span> {
+    <span class="tok-key">func</span> <span class="tok-function">buildRoute</span>(from: <span class="tok-type">String</span>, to: <span class="tok-type">String</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;🚗 Fastest route from \(from) to \(to)&quot;</span>)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">LeastTrafficRoute</span>: <span class="tok-type">RouteStrategy</span> {
+    <span class="tok-key">func</span> <span class="tok-function">buildRoute</span>(from: <span class="tok-type">String</span>, to: <span class="tok-type">String</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;🚙 Least traffic route from \(from) to \(to)&quot;</span>)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">PublicTransportRoute</span>: <span class="tok-type">RouteStrategy</span> {
+    <span class="tok-key">func</span> <span class="tok-function">buildRoute</span>(from: <span class="tok-type">String</span>, to: <span class="tok-type">String</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;🚌 Public transport route from \(from) to \(to)&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// MARK: - Context</span>
+<span class="tok-key">class</span> <span class="tok-type">NavigationContext</span> {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> strategy: <span class="tok-type">RouteStrategy</span>
+
+    <span class="tok-key">init</span>(strategy: <span class="tok-type">RouteStrategy</span>) {
+        <span class="tok-key">self</span>.strategy = strategy
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">updateStrategy</span>(_ strategy: <span class="tok-type">RouteStrategy</span>) {
+        <span class="tok-key">self</span>.strategy = strategy
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">navigate</span>(from: <span class="tok-type">String</span>, to: <span class="tok-type">String</span>) {
+        strategy.<span class="tok-function">buildRoute</span>(from: from, to: to)
+    }
+}</code></pre></div>
+<hr>
+<h3 id="usage-1">🧪 Usage</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> nav = <span class="tok-type">NavigationContext</span>(strategy: <span class="tok-type">FastestRoute</span>())
+nav.<span class="tok-function">navigate</span>(from: <span class="tok-string">&quot;Home&quot;</span>, to: <span class="tok-string">&quot;Work&quot;</span>)
+
+nav.<span class="tok-function">updateStrategy</span>(<span class="tok-type">LeastTrafficRoute</span>())
+nav.<span class="tok-function">navigate</span>(from: <span class="tok-string">&quot;Home&quot;</span>, to: <span class="tok-string">&quot;Work&quot;</span>)
+
+nav.<span class="tok-function">updateStrategy</span>(<span class="tok-type">PublicTransportRoute</span>())
+nav.<span class="tok-function">navigate</span>(from: <span class="tok-string">&quot;Home&quot;</span>, to: <span class="tok-string">&quot;Work&quot;</span>)</code></pre></div>
+<hr>
+<h3 id="benefits">📦 Benefits</h3>
+<ul>
+<li>Promotes <strong>Open/Closed Principle</strong> — add new strategies without modifying existing code.</li>
+<li>Helps separate concerns — algorithm logic is decoupled from usage.</li>
+<li>Easily testable and extendable.</li>
+</ul>
+<hr>
+<h3 id="where-it-s-used-in-ios">📱 Where It&#39;s Used in iOS</h3>
+<ul>
+<li><code>UICollectionView</code> / <code>UITableView</code> uses different <em>layout strategies</em> (<code>UICollectionViewFlowLayout</code>, <code>UICollectionViewCompositionalLayout</code>)</li>
+<li><code>UIViewControllerTransitioningDelegate</code> allows different transition <em>animation strategies</em></li>
+</ul>
+<hr>
+<p><span class="legacy-anchor" id="template-method"></span></p>
+<span class="legacy-anchor" id="-template-method-behavioral"></span><h2 id="template-method-behavioral">📝 Template-Method-(Behavioral)</h2>
+<p>The <strong>Template Method</strong> pattern defines the <em>skeleton</em> of an algorithm in a base class, while allowing subclasses to redefine specific steps without changing the algorithm&#39;s overall structure.</p>
+<p>This promotes <strong>code reuse</strong>, enforces <strong>consistent workflows</strong>, and allows flexibility in extending behavior where needed.</p>
+<hr>
+<h3 id="when-to-use">✅ When to Use</h3>
+<ul>
+<li>When multiple classes share the same algorithm structure but differ in specific steps.</li>
+<li>When you want to avoid code duplication while allowing extensions.</li>
+</ul>
+<hr>
+<h3 id="real-world-example">🚀 Real-World Example</h3>
+<h4 id="online-order-processing-test">📦 Online Order Processing(test)</h4>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">OrderProcessTemplate</span> {
+    <span class="tok-key">func</span> <span class="tok-function">processOrder</span>() {
+        <span class="tok-function">selectItems</span>()
+        <span class="tok-function">makePayment</span>()
+        <span class="tok-function">shipItems</span>()
+        <span class="tok-function">sendReceipt</span>()
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">selectItems</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Items selected&quot;</span>)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">makePayment</span>() {
+        <span class="tok-function">fatalError</span>(<span class="tok-string">&quot;Subclass must override makePayment()&quot;</span>)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">shipItems</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Items shipped&quot;</span>)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">sendReceipt</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Receipt sent&quot;</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">OnlineOrder</span>: <span class="tok-type">OrderProcessTemplate</span> {
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">makePayment</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Paid using UPI&quot;</span>)
+    }
+}
+
+<span class="tok-key">let</span> order = <span class="tok-type">OnlineOrder</span>()
+order.<span class="tok-function">processOrder</span>()</code></pre></div>
+<hr>
+<h3 id="ios-built-in-example">🍎 iOS Built-in Example</h3>
+<p>UIKit uses the Template Method pattern extensively. For example:</p>
+<h4 id="uitableview">🧱 <code>UITableView</code></h4>
+<p>Apple defines the <em>structure</em> of rendering a table, but developers customize <em>specific steps</em> via delegate methods:</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> <span class="tok-function">tableView</span>(_ tableView: <span class="tok-type">UITableView</span>, numberOfRowsInSection section: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Int</span>
+
+<span class="tok-key">func</span> <span class="tok-function">tableView</span>(_ tableView: <span class="tok-type">UITableView</span>, cellForRowAt indexPath: <span class="tok-type">IndexPath</span>) -&gt; <span class="tok-type">UITableViewCell</span></code></pre></div>
+<p>Apple calls the template lifecycle internally, but gives you hooks to override critical steps.</p>
+<hr>
+<h3 id="summary-1">🧩 Summary</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Abstract Class</td>
+<td>Defines the template method and default steps</td>
+</tr>
+<tr>
+<td>Subclass</td>
+<td>Overrides one or more steps to provide specific behavior</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>✅ Helps maintain algorithm consistency while offering flexibility for customization.</p>
+</blockquote>
+<hr>
+<span class="legacy-anchor" id="-visitor-behavioral"></span><h2 id="visitor-behavioral">👣 Visitor (Behavioral)</h2>
+<p>The <strong>Visitor</strong> pattern allows you to add new operations to a group of objects without changing their classes. Instead of adding logic to the objects, you create a separate visitor that implements the operation.</p>
+<hr>
+<h3 id="when-to-use-1">✅ When to Use</h3>
+<ul>
+<li>You want to <strong>add new behaviors</strong> to a structure of objects <strong>without modifying</strong> the objects.</li>
+<li>You have a <strong>class hierarchy</strong> and need to perform operations across multiple types <strong>in a uniform way</strong>.</li>
+<li>The object structure is <strong>stable</strong>, but new operations are added frequently.</li>
+</ul>
+<hr>
+<h3 id="real-world-example-1">💡 Real-World Example</h3>
+<h4 id="document-exporter">📄 Document Exporter</h4>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Document</span> {
+    <span class="tok-key">func</span> <span class="tok-function">accept</span>(visitor: <span class="tok-type">DocumentVisitor</span>)
+}
+
+<span class="tok-key">class</span> <span class="tok-type">PDFDocument</span>: <span class="tok-type">Document</span> {
+    <span class="tok-key">func</span> <span class="tok-function">accept</span>(visitor: <span class="tok-type">DocumentVisitor</span>) {
+        visitor.<span class="tok-function">visit</span>(pdf: <span class="tok-key">self</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">WordDocument</span>: <span class="tok-type">Document</span> {
+    <span class="tok-key">func</span> <span class="tok-function">accept</span>(visitor: <span class="tok-type">DocumentVisitor</span>) {
+        visitor.<span class="tok-function">visit</span>(word: <span class="tok-key">self</span>)
+    }
+}
+
+<span class="tok-key">protocol</span> <span class="tok-type">DocumentVisitor</span> {
+    <span class="tok-key">func</span> <span class="tok-function">visit</span>(pdf: <span class="tok-type">PDFDocument</span>)
+    <span class="tok-key">func</span> <span class="tok-function">visit</span>(word: <span class="tok-type">WordDocument</span>)
+}
+
+<span class="tok-key">class</span> <span class="tok-type">PrintVisitor</span>: <span class="tok-type">DocumentVisitor</span> {
+    <span class="tok-key">func</span> <span class="tok-function">visit</span>(pdf: <span class="tok-type">PDFDocument</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;🖨️ Printing PDF Document&quot;</span>)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">visit</span>(word: <span class="tok-type">WordDocument</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;🖨️ Printing Word Document&quot;</span>)
+    }
+}</code></pre></div>
+<h4 id="usage-2">🧪 Usage:</h4>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> documents: [<span class="tok-type">Document</span>] = [<span class="tok-type">PDFDocument</span>(), <span class="tok-type">WordDocument</span>()]
+<span class="tok-key">let</span> printer = <span class="tok-type">PrintVisitor</span>()
+
+<span class="tok-key">for</span> doc <span class="tok-key">in</span> documents {
+    doc.<span class="tok-function">accept</span>(visitor: printer)
+}</code></pre></div>
+<hr>
+<h3 id="ios-built-in-usage">🍎 iOS Built-in Usage</h3>
+<p>While iOS doesn&#39;t explicitly use the Visitor pattern, similar behavior can be seen in:</p>
+<ul>
+<li><strong>File system traversal</strong> using <code>FileManager.delegate</code> for performing actions on files/folders.</li>
+<li><strong>Core Animation</strong> (<code>CALayer</code>, <code>CATextLayer</code>, <code>CAShapeLayer</code>) — traversing view layers and applying logic.</li>
+<li><strong>UIKit Accessibility</strong> API or Responder Chain — where different UI elements are &quot;visited&quot; and acted upon based on type.</li>
+</ul>
+<hr>
+<h3 id="summary-2">🧩 Summary</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Visitor</code></td>
+<td>Declares <code>visit()</code> methods for each concrete type</td>
+</tr>
+<tr>
+<td><code>Element</code></td>
+<td>Has an <code>accept(visitor:)</code> method</td>
+</tr>
+<tr>
+<td><code>ConcreteVisitor</code></td>
+<td>Implements actions to be taken on each element</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>✅ The Visitor pattern promotes <strong>open/closed principle</strong> by letting you add new operations without modifying existing classes.</p>
+</blockquote>
+<hr>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#chain-of-responsibility-behavioral">Chain Of Responsibility(Behavioral)</a><a href="#command-behavioral">Command (Behavioral)</a><a href="#interpreter-behavioral">Interpreter (Behavioral)</a><a href="#mediator-behavioral">Mediator (Behavioral):</a><a href="#key-points">Key Points:</a><a href="#memento-behavioral">Memento (Behavioral)</a><a href="#observer-behavioral">Observer (Behavioral):</a><a href="#state-behavioral">State (Behavioral)</a><a href="#strategy-behavioral">Strategy (Behavioral)</a><a href="#template-method-behavioral">Template-Method-(Behavioral)</a><a href="#visitor-behavioral">Visitor (Behavioral)</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="iOS/Design-Patterns-In-Swift"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../../assets/layers.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 2 min read</span></div>
+<h3><a href="../../../iOS/Design-Patterns-In-Swift/index.html">Design Patterns in Swift</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/Design-Patterns-In-Swift" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/Design-Patterns-In-Swift/Creational-Patterns"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../../assets/boxes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 26 min read</span></div>
+<h3><a href="../../../iOS/Design-Patterns-In-Swift/Creational-Patterns/index.html">Creational Design Patterns</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/Design-Patterns-In-Swift/Creational-Patterns" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/Design-Patterns-In-Swift/Structural-Patterns"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../../assets/graph.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 36 min read</span></div>
+<h3><a href="../../../iOS/Design-Patterns-In-Swift/Structural-Patterns/index.html">Structural Design Patterns</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/Design-Patterns-In-Swift/Structural-Patterns" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../../about-us/index.html">About</a><a href="../../../contact-us/index.html">Contact</a><a href="../../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6H6m12 0v12"/></svg></a></nav></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>

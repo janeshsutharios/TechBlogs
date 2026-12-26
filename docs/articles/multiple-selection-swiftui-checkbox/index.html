@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-root="../../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to create CheckBox in SwiftUI — JaneshSwift</title><meta name="description" content="Here we gonna create a List In SwiftUI with checkboxes in row items, where user can select Multiple checkboxes And the data is managed through…">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/articles/multiple-selection-swiftui-checkbox/"><meta property="og:title" content="How to create CheckBox in SwiftUI — JaneshSwift"><meta property="og:description" content="Here we gonna create a List In SwiftUI with checkboxes in row items, where user can select Multiple checkboxes And the data is managed through…"><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/articles/multiple-selection-swiftui-checkbox/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to create CheckBox in SwiftUI","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2022-09-02","url":"https://janeshsutharios.github.io/TechBlogs/articles/multiple-selection-swiftui-checkbox/","description":"Here we gonna create a List In SwiftUI with checkboxes in row items, where user can select Multiple checkboxes And the data is managed through…"}</script>
+<script src="../../assets/catalog.js" defer></script><script src="../../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../../index.html#articles">Articles</a><a href="../../topics/index.html">Topics</a><a href="../../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.9 8.9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All articles</a>
+ <div class="meta"><a href="../../index.html?topic=SwiftUI#articles"><span class="tag t-SwiftUI">SwiftUI</span></a><time datetime="2022-09-02">Sep 2, 2022</time><span class="sep">·</span><span>7 min read</span><button type="button" class="save" data-save="articles/multiple-selection-swiftui-checkbox" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></div>
+ <h1>How to create CheckBox in SwiftUI</h1><div class="prose"><p><img loading="lazy" src="../../assets/media/2022/09/CheckBox-List-SwiftUI-153x300.png" alt="SwiftUI Multiple CheckBox"></p>
+<ol>
+<li>Here we gonna create a List In SwiftUI with checkboxes in row items, where user can select Multiple checkboxes And the data is managed through <code>ObservedObject</code></li>
+<li>There is a <code>Button</code> Called &quot;Get Selected Values&quot; on click of it, it will fetch the selected row of the list &amp; print it on debugger</li>
+<li>In this example we will be using Mock data for dataSets, In your case you can use RealDatasets from WebServer</li>
+</ol>
+<p>Let&#39;s start with code -</p>
+<ul>
+<li></li>
+</ul>
+<h2 id="1-create-a-json-file-for-mock-data">1. Create a Json File for Mock Data</h2>
+<p><code>Xcode-&gt;New-&gt;File-&gt;Strings.</code> Rename it to <code>Movies.json</code></p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift">[
+    {
+        <span class="tok-string">&quot;title&quot;</span>: <span class="tok-string">&quot;Bajrangi Bhaijaan&quot;</span>,
+    },
+    {
+        <span class="tok-string">&quot;title&quot;</span>: <span class="tok-string">&quot;Kuch Kuch Hota he&quot;</span>,
+    },
+    {
+        <span class="tok-string">&quot;title&quot;</span>: <span class="tok-string">&quot;Americal PIE&quot;</span>,
+    },
+    {
+        <span class="tok-string">&quot;title&quot;</span>: <span class="tok-string">&quot;Hang over Part 3&quot;</span>,
+    },
+    {
+        <span class="tok-string">&quot;title&quot;</span>: <span class="tok-string">&quot;Edge of Tomorrow&quot;</span>,
+    },
+    {
+        <span class="tok-string">&quot;title&quot;</span>: <span class="tok-string">&quot;Blade Runner 2049&quot;</span>,
+    },
+    {
+        <span class="tok-string">&quot;title&quot;</span>: <span class="tok-string">&quot;Inception&quot;</span>,
+    },
+    {
+        <span class="tok-string">&quot;title&quot;</span>: <span class="tok-string">&quot;The Matrix&quot;</span>,
+    }
+]</code></pre></div>
+<h2 id="2-add-movieentity-swift-for-model">2. Add MovieEntity.swift for Model</h2>
+<p>Create a struct which conforms to codable &amp; holds dataSets of JSON file</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">struct</span> <span class="tok-type">MovieEntity</span> {
+    <span class="tok-key">let</span> title: <span class="tok-type">String</span>
+    <span class="tok-key">var</span> isFavorite = <span class="tok-key">false</span>
+}
+
+<span class="tok-key">extension</span> <span class="tok-type">MovieEntity</span>: <span class="tok-type">Decodable</span> {
+    <span class="tok-key">enum</span> <span class="tok-type">CodingKeys</span>: <span class="tok-type">String</span>, <span class="tok-type">CodingKey</span> {
+        <span class="tok-key">case</span> title
+    }
+}</code></pre></div>
+<p>We will be using <code>ObservableObject</code> which can be used as dataSource for the List</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">MoviesModel</span>: <span class="tok-type">ObservableObject</span> {
+    <span class="tok-attribute">@Published</span> <span class="tok-key">var</span> data: [<span class="tok-type">MovieEntity</span>] = []
+    <span class="tok-key">init</span>() {
+        <span class="tok-key">self</span>.data = <span class="tok-type">MockDataJSON</span>.movies
+    }
+}</code></pre></div>
+<h2 id="3-create-swift-file-mockdatajson-swift">3. Create .swift file MockDataJSON.swift</h2>
+<p>We will be reading the data from Json &amp; feed into the <code>MovieEntity</code> with use of <code>JSONDecoder</code></p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">Foundation</span>
+<span class="tok-key">struct</span> <span class="tok-type">MockDataJSON</span> {
+    <span class="tok-key">static</span> <span class="tok-key">var</span> movies: [<span class="tok-type">MovieEntity</span>] = {
+        <span class="tok-key">let</span> url = <span class="tok-type">Bundle</span>.main.<span class="tok-function">url</span>(forResource: <span class="tok-string">&quot;Movies&quot;</span>, withExtension: <span class="tok-string">&quot;json&quot;</span>)!
+        <span class="tok-key">let</span> data = <span class="tok-key">try</span>! <span class="tok-type">Data</span>(contentsOf: url)
+        <span class="tok-key">let</span> decoder = <span class="tok-type">JSONDecoder</span>()
+        <span class="tok-key">return</span> <span class="tok-key">try</span>! decoder.<span class="tok-function">decode</span>([<span class="tok-type">MovieEntity</span>].<span class="tok-key">self</span>, from: data)
+    }()
+}</code></pre></div>
+<h2 id="4-checkbox-class-creation">4. CheckBox class creation</h2>
+<p>Create a checkbox class which has Image <code>Image(systemName: isChecked ? &quot;checkmark.square.fill&quot; : &quot;square&quot;)</code> So based on <code>isChecked</code> we are selected Checkbox image.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">SwiftUI</span>
+
+<span class="tok-key">struct</span> <span class="tok-type">CheckBoxView</span>: <span class="tok-type">View</span> {
+    
+    <span class="tok-key">let</span> isChecked: <span class="tok-type">Bool</span>;
+    
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">Image</span>(systemName: isChecked ? <span class="tok-string">&quot;checkmark.square.fill&quot;</span> : <span class="tok-string">&quot;square&quot;</span>)
+            .<span class="tok-function">foregroundColor</span>(isChecked ? <span class="tok-type">Color</span>(<span class="tok-type">UIColor</span>.systemBlue) : <span class="tok-type">Color</span>.secondary)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">CheckBoxView_Previews</span>: <span class="tok-type">PreviewProvider</span> {
+    <span class="tok-key">static</span> <span class="tok-key">var</span> previews: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">Group</span> {
+            <span class="tok-type">CheckBoxView</span>(isChecked: <span class="tok-key">true</span>)
+            <span class="tok-type">CheckBoxView</span>(isChecked: <span class="tok-key">false</span>)
+        }
+        .<span class="tok-function">padding</span>()
+        .<span class="tok-function">previewLayout</span>(.sizeThatFits)
+    }
+}</code></pre></div>
+<h2 id="5-set-up-the-cell-of-list">5.Set up the cell of List</h2>
+<p>Create a file named ListItemCell.swift which contains the row item of List. It contains the CheckBox &amp; title</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">SwiftUI</span>
+
+<span class="tok-key">struct</span> <span class="tok-type">ListItemCell</span>: <span class="tok-type">View</span> {
+    
+    <span class="tok-attribute">@ObservedObject</span> <span class="tok-key">var</span> movie:<span class="tok-type">MoviesModel</span>
+    <span class="tok-key">var</span> currentIndex:<span class="tok-type">Int</span> = <span class="tok-number">0</span>
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">HStack</span> {
+            <span class="tok-type">Button</span>(action: { <span class="tok-key">self</span>.movie.data[currentIndex].isFavorite.<span class="tok-function">toggle</span>() }) {
+                <span class="tok-type">CheckBoxView</span>(isFilled: movie.data[currentIndex].isFavorite)
+            }
+            <span class="tok-type">Text</span>(movie.data[currentIndex].title)
+            <span class="tok-type">Spacer</span>()
+        }
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">ListItemCell_Previews</span>: <span class="tok-type">PreviewProvider</span> {
+    <span class="tok-key">static</span> <span class="tok-key">var</span> previews: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">ListItemCell</span>(movie: <span class="tok-type">MoviesModel</span>())
+            .<span class="tok-function">padding</span>()
+            .<span class="tok-function">previewLayout</span>(.sizeThatFits)
+    }
+}</code></pre></div>
+<h2 id="6-create-movieslistview-swift-which-contains-listview">6. Create MoviesListView.swift which contains ListView</h2>
+<p>Use <code>VStack</code> where we about to place <code>List</code> &amp; <code>Button</code> &amp; use of StateObject so we can listen the <code>@published</code> values, Here we have used <code>enumerated()</code> on Array type because we required <code>index</code> of array</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">SwiftUI</span>
+
+<span class="tok-key">struct</span> <span class="tok-type">MoviesListView</span>: <span class="tok-type">View</span> {
+    <span class="tok-attribute">@StateObject</span> <span class="tok-key">var</span> movies = <span class="tok-type">MoviesModel</span>()
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">VStack</span> {
+            <span class="tok-type">List</span> {
+                <span class="tok-type">ForEach</span>(<span class="tok-type">Array</span>(movies.data.<span class="tok-function">enumerated</span>()), id: \.offset) { index, element <span class="tok-key">in</span>
+                    <span class="tok-type">ListItemCell</span>(movie: movies, currentIndex: index)
+                }
+            }
+            <span class="tok-type">Button</span> {
+                <span class="tok-function">print</span>(<span class="tok-string">&quot;Selected values -----&gt;&quot;</span>, movies.data.filter{$<span class="tok-number">0</span>.isFavorite})
+            } label: {
+                <span class="tok-type">Text</span>(<span class="tok-string">&quot;Get Selected Values&quot;</span>)
+            }
+        }
+        .<span class="tok-function">navigationBarTitle</span>(<span class="tok-string">&quot;All Movies&quot;</span>)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">MoviesView_Previews</span>: <span class="tok-type">PreviewProvider</span> {
+    <span class="tok-key">static</span> <span class="tok-key">var</span> previews: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">NavigationView</span> {
+            <span class="tok-type">MoviesListView</span>()
+        }
+    }
+}
+<span class="tok-comment">// Note: Pass data as --@State var movies: [MovieEntity] = MockDataJSON.movies</span></code></pre></div>
+<p>Final <a href="https://github.com/janeshsutharios/iOS_Tutorials/tree/main/Checkbox-SwiftUI">code is here</a></p>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#1-create-a-json-file-for-mock-data">1. Create a Json File for Mock Data</a><a href="#2-add-movieentity-swift-for-model">2. Add MovieEntity.swift for Model</a><a href="#3-create-swift-file-mockdatajson-swift">3. Create .swift file MockDataJSON.swift</a><a href="#4-checkbox-class-creation">4. CheckBox class creation</a><a href="#5-set-up-the-cell-of-list">5.Set up the cell of List</a><a href="#6-create-movieslistview-swift-which-contains-listview">6. Create MoviesListView.swift which contains ListView</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="articles/async-await-with-swiftui"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/app.svg"></div>
+<div class="info"><div class="row"><span class="tag t-SwiftUI">SwiftUI</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 8 min read</span></div>
+<h3><a href="../../articles/async-await-with-swiftui/index.html">Async Await with SwiftUI</a></h3>
+<div class="date"><time datetime="2024-07-13">Jul 13, 2024</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="articles/async-await-with-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="articles/how-to-set-two-line-text-in-swiftui"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/cubes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-SwiftUI">SwiftUI</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 1 min read</span></div>
+<h3><a href="../../articles/how-to-set-two-line-text-in-swiftui/index.html">How to set two line text in SwiftUI ?</a></h3>
+<div class="date"><time datetime="2022-11-09">Nov 9, 2022</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="articles/how-to-set-two-line-text-in-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="articles/how-to-detect-device-orientation-in-swiftui"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/boxes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-SwiftUI">SwiftUI</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 2 min read</span></div>
+<h3><a href="../../articles/how-to-detect-device-orientation-in-swiftui/index.html">How to detect device orientation in swiftUI ?</a></h3>
+<div class="date"><time datetime="2022-10-11">Oct 11, 2022</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="articles/how-to-detect-device-orientation-in-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../about-us/index.html">About</a><a href="../../contact-us/index.html">Contact</a><a href="../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6H6m12 0v12"/></svg></a></nav></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>

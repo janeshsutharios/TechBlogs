@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" data-root="../../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance Testing in iOS — JaneshSwift</title><meta name="description" content="Measure time, memory, and resource use with XCTest to catch regressions.">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/iOS/UnitUITesting/UnitUITesting-Understanding/"><meta property="og:title" content="Performance Testing in iOS — JaneshSwift"><meta property="og:description" content="Measure time, memory, and resource use with XCTest to catch regressions."><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/iOS/UnitUITesting/UnitUITesting-Understanding/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Performance Testing in iOS","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2025-08-27","url":"https://janeshsutharios.github.io/TechBlogs/iOS/UnitUITesting/UnitUITesting-Understanding/","description":"Measure time, memory, and resource use with XCTest to catch regressions."}</script>
+<script src="../../assets/catalog.js" defer></script><script src="../../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../../index.html#articles">Articles</a><a href="../../topics/index.html">Topics</a><a href="../../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.9 8.9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All articles</a>
+ <div class="meta"><a href="../../index.html?topic=Testing#articles"><span class="tag t-Testing">Testing</span></a><time datetime="2025-08-27">Aug 27, 2025</time><span class="sep">·</span><span>10 min read</span><button type="button" class="save" data-save="iOS/UnitUITesting/UnitUITesting-Understanding" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></div>
+ <h1>Performance Testing in iOS</h1><div class="prose"><h3 id="what-is-performance-testing">What is Performance Testing?</h3>
+<p>Performance testing is a type of non-functional software testing that ensures an application performs <strong>well under its expected workload</strong>. It&#39;s not about <em>if</em> the software works (that&#39;s functional testing), but <em>how well</em> it works.</p>
+<p>The goal is to identify and eliminate performance bottlenecks (e.g., slow code, memory leaks, database inefficiencies) <strong>before</strong> users encounter them.</p>
+<hr>
+<h3 id="the-core-attributes-of-performance-the-what-we-measure">The Core Attributes of Performance (The &quot;What&quot; We Measure)</h3>
+<ol>
+<li><strong>Speed (Response Time/Latency):</strong> How fast does the application respond to a user&#39;s action? (e.g., &quot;The login request should complete in under 2 seconds.&quot;)</li>
+<li><strong>Scalability:</strong> How does the application behave as the number of concurrent users increases? Can it handle the load?</li>
+<li><strong>Stability/Reliability:</strong> Does the application remain stable under heavy load, or does it crash?</li>
+<li><strong>Resource Usage:</strong><ul>
+<li><strong>Memory:</strong> Does the app use memory efficiently, or does it have leaks that cause it to consume more and more RAM over time?</li>
+<li><strong>CPU:</strong> How much processing power does the app consume? Spikes are normal, but sustained high CPU usage indicates inefficient code.</li>
+<li><strong>Battery &amp; Energy:</strong> Crucial for mobile apps. Does your app drain the user&#39;s battery?</li>
+<li><strong>Disk I/O:</strong> How much reading/writing to the storage is happening?</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="real-world-example-an-e-commerce-app-shopfast">Real-World Example: An E-Commerce App (&quot;ShopFast&quot;)</h3>
+<p>Let&#39;s imagine we have an app called &quot;ShopFast.&quot; The marketing team is planning a <strong>24-hour flash sale</strong> for a popular new product. They expect a massive surge in traffic.</p>
+<p><strong>The Business Question:</strong> &quot;Will our app and servers survive the flash sale, or will they crash, leading to lost sales and a damaged reputation?&quot;</p>
+<p>This is a classic performance testing scenario.</p>
+<h4 id="step-1-define-performance-goals-metrics-the-acceptance-criteria">Step 1: Define Performance Goals &amp; Metrics (The &quot;Acceptance Criteria&quot;)</h4>
+<p>First, we work with business and product teams to define what &quot;good performance&quot; means in numbers:</p>
+<ul>
+<li><strong>Response Time:</strong><ul>
+<li>Product listing page must load in <strong>under 3 seconds</strong> for 95% of users.</li>
+<li>&quot;Add to Cart&quot; API call must complete in <strong>under 1 second</strong>.</li>
+<li>Checkout process must complete in <strong>under 5 seconds</strong>.</li>
+</ul>
+</li>
+<li><strong>Concurrent Users:</strong><ul>
+<li>The system must support <strong>5,000 concurrent users</strong> browsing products.</li>
+<li>It must handle <strong>500 concurrent checkout sessions</strong>.</li>
+</ul>
+</li>
+<li><strong>Error Rate:</strong><ul>
+<li>Less than <strong>0.1%</strong> of all requests can result in an HTTP 5xx error (server errors).</li>
+</ul>
+</li>
+<li><strong>Resource Usage:</strong><ul>
+<li>App memory footprint should not grow indefinitely (no leaks).</li>
+<li>CPU usage on the backend should stay below <strong>70%</strong> on all servers to allow for a safety buffer.</li>
+</ul>
+</li>
+</ul>
+<h4 id="step-2-design-the-performance-tests">Step 2: Design the Performance Tests</h4>
+<p>We script the key user journeys that will be under stress:</p>
+<ol>
+<li><strong>Load Test:</strong> Simulate 5,000 users browsing products, searching, and filtering. This is the &quot;normal&quot; peak load.</li>
+<li><strong>Stress Test:</strong> Push beyond the limits. What happens with 8,000 users? 10,000? At what point does the server start throwing errors or become very slow? This finds the breaking point.</li>
+<li><strong>Spike Test:</strong> Suddenly send a huge spike of traffic (e.g., 7,000 users at once) to simulate the moment the flash sale goes live. Does the system recover gracefully?</li>
+<li><strong>Soak Test (Endurance Test):</strong> Run a moderate load (e.g., 3,000 users) continuously for 12-24 hours. The goal is to find problems that only appear over time, like <strong>memory leaks</strong> or database connection pool exhaustion.</li>
+</ol>
+<h4 id="step-3-execute-the-tests-monitor-everything">Step 3: Execute the Tests &amp; Monitor Everything</h4>
+<p>We use tools (e.g., <strong>JMeter</strong>, <strong>k6</strong>, <strong>Gatling</strong> for backend; <strong>XCTest Metrics</strong>/<strong>Instruments</strong> for mobile) to run the simulated user load.</p>
+<p>Crucially, we don&#39;t just look at the response times from the test tool. We monitor everything:</p>
+<ul>
+<li><strong>Application Logs:</strong> For errors and warnings.</li>
+<li><strong>Server Metrics:</strong> CPU, Memory, Disk I/O, Network usage.</li>
+<li><strong>Database Metrics:</strong> Query times, number of connections, slow query logs.</li>
+<li><strong>Application Performance Monitoring (APM) Tools:</strong> Like New Relic or DataDog, which give deep insights into which specific function or database call is slow.</li>
+</ul>
+<h4 id="step-4-analyze-results-identify-bottlenecks">Step 4: Analyze Results &amp; Identify Bottlenecks</h4>
+<p>This is where the real work begins. Let&#39;s say our tests for &quot;ShopFast&quot; revealed:</p>
+<ul>
+<li><strong>Finding:</strong> The &quot;Add to Cart&quot; API is slow under load, taking 4 seconds instead of the target 1.</li>
+<li><strong>Investigation:</strong> Using an APM tool, we trace the request. The breakdown shows:<ul>
+<li>The API itself is fast.</li>
+<li>It calls the database to check inventory.</li>
+<li><strong>The database query is taking 3.5 seconds.</strong></li>
+</ul>
+</li>
+<li><strong>Root Cause:</strong> The <code>Inventory</code> table has grown massive, and the query to check stock (<code>SELECT stock FROM inventory WHERE product_id = ?</code>) is doing a full table scan because there&#39;s no index on <code>product_id</code>.</li>
+</ul>
+<h4 id="step-5-fix-retest-and-report">Step 5: Fix, Retest, and Report</h4>
+<ol>
+<li><strong>Fix:</strong> A database administrator adds an index on the <code>product_id</code> column.</li>
+<li><strong>Retest:</strong> We run the exact same performance test again.</li>
+<li><strong>Result:</strong> The &quot;Add to Cart&quot; API now responds in 0.2 seconds, well under the 1-second target. The bottleneck is eliminated!</li>
+<li><strong>Report:</strong> We can now confidently tell the business: &quot;After resolving a database indexing issue, our tests confirm the system can handle the flash sale load within all performance targets.&quot;</li>
+</ol>
+<p>Without performance testing, the flash sale would have likely crashed the site, and developers would have been scrambling to find the problem live, under extreme pressure, while losing money every second.</p>
+<hr>
+<h3 id="how-to-get-started-in-your-ios-macos-projects">How to Get Started in Your iOS/macOS Projects</h3>
+<p>You don&#39;t need a huge setup to start. Apple provides powerful tools built into Xcode.</p>
+<p><strong>1. XCTest Metrics:</strong>
+The <code>XCTest</code> framework allows you to measure performance directly in your unit tests.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> <span class="tok-function">testProductDecodingPerformance</span>() <span class="tok-key">throws</span> {
+    <span class="tok-comment">// 1. Get the JSON data</span>
+    <span class="tok-key">let</span> bundle = <span class="tok-type">Bundle</span>(<span class="tok-key">for</span>: <span class="tok-function">type</span>(of: <span class="tok-key">self</span>))
+    <span class="tok-key">let</span> path = bundle.<span class="tok-function">url</span>(forResource: <span class="tok-string">&quot;1000_products&quot;</span>, withExtension: <span class="tok-string">&quot;json&quot;</span>)!
+    <span class="tok-key">let</span> data = <span class="tok-key">try</span> <span class="tok-type">Data</span>(contentsOf: path)
+    
+    <span class="tok-comment">// 2. Measure the performance of the decoding operation</span>
+    <span class="tok-function">measure</span>(metrics: [<span class="tok-type">XCTClockMetric</span>(), <span class="tok-type">XCTMemoryMetric</span>()]) {
+        <span class="tok-comment">// This block is run multiple time to get an average measurement</span>
+        <span class="tok-key">let</span> decoder = <span class="tok-type">JSONDecoder</span>()
+        _ = <span class="tok-key">try</span>! decoder.<span class="tok-function">decode</span>([<span class="tok-type">Product</span>].<span class="tok-key">self</span>, from: data)
+    }
+    
+    <span class="tok-comment">// After the test, Xcode shows:</span>
+    <span class="tok-comment">// - Average Time (e.g., &quot;0.45 sec&quot;)</span>
+    <span class="tok-comment">// - Memory Usage (e.g., &quot;+ 5.56 MB&quot;)</span>
+}</code></pre></div>
+<p><em>This test ensures that parsing a large list of products remains efficient.</em></p>
+<p><strong>2. Instruments:</strong>
+This is Apple&#39;s powerhouse profiler. It&#39;s essential for deep analysis.</p>
+<ul>
+<li><strong>Time Profiler:</strong> Finds slow functions (&quot;what&#39;s using all the CPU?&quot;).</li>
+<li><strong>Allocations:</strong> Tracks all memory allocations. Essential for finding <strong>memory leaks</strong> (objects that are never freed) and <strong>abandoned memory</strong> (objects that are allocated but no longer used).</li>
+<li><strong>Energy Log:</strong> Measures the app&#39;s impact on battery life.</li>
+<li><strong>Swift Concurrency:</strong> Visualizes your async tasks, actors, and threads to find concurrency bugs.</li>
+</ul>
+<p><strong>How to use it:</strong></p>
+<ol>
+<li>In Xcode, <strong>Product &gt; Profile</strong> (or <code>Cmd + I</code>).</li>
+<li>Choose the &quot;Time Profiler&quot; or &quot;Allocations&quot; instrument.</li>
+<li>Use your app while Instruments records data.</li>
+<li>Analyze the results to find bottlenecks.</li>
+</ol>
+<p><strong>Example:</strong> If your app feels sluggish, run the Time Profiler, and it will show you a &quot;weight&quot; percentage for each function, immediately pointing you to the code that&#39;s consuming the most CPU time.</p>
+<h3 id="summary">Summary</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Test Type</th>
+<th>Simulates...</th>
+<th>Goal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Load Test</strong></td>
+<td>Expected peak number of users</td>
+<td>Verify performance under expected load.</td>
+</tr>
+<tr>
+<td><strong>Stress Test</strong></td>
+<td>More than the expected number of users</td>
+<td>Find the breaking point of the application.</td>
+</tr>
+<tr>
+<td><strong>Spike Test</strong></td>
+<td>A sudden, massive increase in users</td>
+<td>See if the system can handle viral traffic or news mentions.</td>
+</tr>
+<tr>
+<td><strong>Soak Test</strong></td>
+<td>A sustained load over many hours</td>
+<td>Find memory leaks or failures that only happen over time (e.g., a DB connection pool being exhausted).</td>
+</tr>
+</tbody></table></div>
+<p>Performance testing transforms the question &quot;Is it fast enough?&quot; from a subjective guess into an objective, data-driven answer. It&#39;s a critical practice for building professional, scalable, and reliable applications.</p>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#what-is-performance-testing">What is Performance Testing?</a><a href="#the-core-attributes-of-performance-the-what-we-measure">The Core Attributes of Performance (The &quot;What&quot; We Measure)</a><a href="#real-world-example-an-e-commerce-app-shopfast">Real-World Example: An E-Commerce App (&quot;ShopFast&quot;)</a><a href="#step-1-define-performance-goals-metrics-the-acceptance-criteria">Step 1: Define Performance Goals &amp; Metrics (The &quot;Acceptance Criteria&quot;)</a><a href="#step-2-design-the-performance-tests">Step 2: Design the Performance Tests</a><a href="#step-3-execute-the-tests-monitor-everything">Step 3: Execute the Tests &amp; Monitor Everything</a><a href="#step-4-analyze-results-identify-bottlenecks">Step 4: Analyze Results &amp; Identify Bottlenecks</a><a href="#step-5-fix-retest-and-report">Step 5: Fix, Retest, and Report</a><a href="#how-to-get-started-in-your-ios-macos-projects">How to Get Started in Your iOS/macOS Projects</a><a href="#summary">Summary</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="iOS/Concurrency/ClassActorStruct"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/cubes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Concurrency">Concurrency</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 4 min read</span></div>
+<h3><a href="../../iOS/Concurrency/ClassActorStruct/index.html">Actor vs Class vs Struct in Swift</a></h3>
+<div class="date"><time datetime="2026-09-30">Sep 30, 2026</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/Concurrency/ClassActorStruct" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/Concurrency/Concurrency"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/flow.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Concurrency">Concurrency</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 6 min read</span></div>
+<h3><a href="../../iOS/Concurrency/Concurrency/index.html">Swift Concurrency: From Callbacks to Async/Await</a></h3>
+<div class="date"><time datetime="2026-01-24">Jan 24, 2026</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/Concurrency/Concurrency" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/Migration/swift6-migration"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/six.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 11 min read</span></div>
+<h3><a href="../../iOS/Migration/swift6-migration/index.html">Migrating to Swift 6</a></h3>
+<div class="date"><time datetime="2025-09-12">Sep 12, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/Migration/swift6-migration" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../about-us/index.html">About</a><a href="../../contact-us/index.html">Contact</a><a href="../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6H6m12 0v12"/></svg></a></nav></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>

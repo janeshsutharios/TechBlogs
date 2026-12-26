@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-root="../../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to add Radio Buttons in SwiftUI — JaneshSwift</title><meta name="description" content="Let's create a List with Radio Buttons in SwiftUI for iOS Application. We will use Image with SFSymbol for radio buttons &amp; based on the user selection…">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/articles/how-to-add-radio-buttons-in-swiftui/"><meta property="og:title" content="How to add Radio Buttons in SwiftUI — JaneshSwift"><meta property="og:description" content="Let's create a List with Radio Buttons in SwiftUI for iOS Application. We will use Image with SFSymbol for radio buttons &amp; based on the user selection…"><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/articles/how-to-add-radio-buttons-in-swiftui/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to add Radio Buttons in SwiftUI","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2022-09-05","url":"https://janeshsutharios.github.io/TechBlogs/articles/how-to-add-radio-buttons-in-swiftui/","description":"Let's create a List with Radio Buttons in SwiftUI for iOS Application. We will use Image with SFSymbol for radio buttons & based on the user selection…"}</script>
+<script src="../../assets/catalog.js" defer></script><script src="../../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../../index.html#articles">Articles</a><a href="../../topics/index.html">Topics</a><a href="../../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.9 8.9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All articles</a>
+ <div class="meta"><a href="../../index.html?topic=SwiftUI#articles"><span class="tag t-SwiftUI">SwiftUI</span></a><time datetime="2022-09-05">Sep 5, 2022</time><span class="sep">·</span><span>4 min read</span><button type="button" class="save" data-save="articles/how-to-add-radio-buttons-in-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></div>
+ <h1>How to add Radio Buttons in SwiftUI</h1><div class="prose"><p><img loading="lazy" src="../../assets/media/2022/09/SwiftUI-RadioButtton-1.png" alt="How to add Radio Buttons in SwiftUI"></p>
+<p>Let&#39;s create a List with Radio Buttons in SwiftUI for iOS Application. We will use Image with SFSymbol for radio buttons &amp; based on the user selection image will change dynamically. So by use of closure we will get the selected values.</p>
+<h2 id="1-create-radio-button-view">1. Create Radio Button View</h2>
+<p>We are picking up Button &amp; contents of button taken in <code>HStack</code>. The last element inside is <code>Spacer()</code> for filling up the area.<br><code>callbackForSelection</code> is used for getting selected values which invokes on button click. And we are passing data through <code>init(</code> function. I kept it simple, but you can use your custom modifiers</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">struct</span> <span class="tok-type">RadioButtonView</span>: <span class="tok-type">View</span> {
+    
+    <span class="tok-key">let</span> currentRadioValue: <span class="tok-type">String</span>
+    <span class="tok-key">let</span> callbackForSelection: (<span class="tok-type">String</span>)-&gt;()
+    <span class="tok-key">let</span> prevselectedValue : <span class="tok-type">String</span>
+    
+    <span class="tok-key">init</span>(
+        _ id: <span class="tok-type">String</span>,
+        callback: <span class="tok-attribute">@escaping</span> (<span class="tok-type">String</span>)-&gt;(),
+        selectedID: <span class="tok-type">String</span>
+    ) {
+        <span class="tok-key">self</span>.currentRadioValue = id
+        <span class="tok-key">self</span>.prevselectedValue = selectedID
+        <span class="tok-key">self</span>.callbackForSelection = callback
+    }
+    
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">Button</span>(action:{
+            <span class="tok-key">self</span>.<span class="tok-function">callbackForSelection</span>(<span class="tok-key">self</span>.currentRadioValue)
+        }) {
+            <span class="tok-type">HStack</span>(alignment: .center, spacing: <span class="tok-number">10</span>) {
+                <span class="tok-type">Image</span>(systemName: <span class="tok-key">self</span>.prevselectedValue == <span class="tok-key">self</span>.currentRadioValue ? <span class="tok-string">&quot;largecircle.fill.circle&quot;</span> : <span class="tok-string">&quot;circle&quot;</span>)
+                    .<span class="tok-function">renderingMode</span>(.original)
+                    .<span class="tok-function">resizable</span>()
+                    .<span class="tok-function">aspectRatio</span>(contentMode: .fit)
+                    .<span class="tok-function">frame</span>(width: <span class="tok-number">18</span>, height: <span class="tok-number">18</span>)
+                <span class="tok-type">Text</span>(currentRadioValue)
+                <span class="tok-type">Spacer</span>()
+            }
+        }
+    }
+}</code></pre></div>
+<h2 id="2-create-a-list-for-radio-buttons">2. Create a List for Radio Buttons</h2>
+<p>Embedding the Radio button is SwiftUI&#39;s <code>List</code>, Here <code>items</code> represents the radio button list &amp; <code>selectedId</code> is current selected Radio button String and callbackForSelection for getting selected radio button value. The example code is below-</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">struct</span> <span class="tok-type">RadioButtons</span>: <span class="tok-type">View</span> {
+    
+    <span class="tok-key">let</span> items : [<span class="tok-type">String</span>]
+    <span class="tok-key">let</span> callbackForSelection: (<span class="tok-type">String</span>) -&gt; ()
+    <span class="tok-attribute">@State</span> <span class="tok-key">var</span> selectedId: <span class="tok-type">String</span> = <span class="tok-string">&quot;&quot;</span>
+    
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">List</span> {
+            <span class="tok-type">ForEach</span>(<span class="tok-number">0</span>..&lt;items.count, id: \.<span class="tok-key">self</span>) { index <span class="tok-key">in</span>
+                <span class="tok-type">RadioButtonView</span>(<span class="tok-key">self</span>.items[index],
+                                callback: <span class="tok-key">self</span>.radioGroupCallback,
+                                selectedID: <span class="tok-key">self</span>.selectedId)
+            }
+
+        }.<span class="tok-function">listStyle</span>(<span class="tok-type">PlainListStyle</span>())
+        
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">radioGroupCallback</span>(id: <span class="tok-type">String</span>) {
+        selectedId = id
+        <span class="tok-function">callbackForSelection</span>(id)
+    }
+}</code></pre></div>
+<h2 id="3-create-content-view">3. Create Content View</h2>
+<p><code>objectsArray</code> is example array which used for radio item listing and you can use default selection by using <code>selectedRadioButton</code> &amp; VStack contains Text with Radio button listing. The example code is below -</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">struct</span> <span class="tok-type">ContentView</span>: <span class="tok-type">View</span> {
+    
+    <span class="tok-attribute">@State</span> <span class="tok-key">var</span> objectsArray = [<span class="tok-string">&quot;India&quot;</span>, <span class="tok-string">&quot;USA&quot;</span>, <span class="tok-string">&quot;China&quot;</span>,<span class="tok-string">&quot;Brazil&quot;</span>]
+    <span class="tok-attribute">@State</span> <span class="tok-key">var</span> selectedRadioButton = <span class="tok-string">&quot;India&quot;</span>
+    
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">VStack</span> {
+            <span class="tok-type">Text</span>(<span class="tok-string">&quot;Select Country&quot;</span>)
+                .<span class="tok-function">font</span>(<span class="tok-type">Font</span>.largeTitle)
+                .<span class="tok-function">foregroundColor</span>(.red)
+            <span class="tok-type">RadioButtons</span>(items: objectsArray,
+                         callbackForSelection:  { selectedVal <span class="tok-key">in</span>
+                <span class="tok-function">print</span>(<span class="tok-string">&quot;Selected Value  -- : \(selectedVal)&quot;</span>)
+                selectedRadioButton = selectedVal
+            },selectedId: selectedRadioButton)
+            <span class="tok-type">Text</span>(<span class="tok-string">&quot;Selected --:  \(selectedRadioButton)&quot;</span>)
+            <span class="tok-type">Spacer</span>()
+        }
+    }
+}</code></pre></div>
+<p>That&#39;s it : )<br> <a href="https://github.com/janeshsutharios/iOS_Tutorials/tree/main/RadioButton_SwiftUI">Source code is here</a></p>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#1-create-radio-button-view">1. Create Radio Button View</a><a href="#2-create-a-list-for-radio-buttons">2. Create a List for Radio Buttons</a><a href="#3-create-content-view">3. Create Content View</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="articles/async-await-with-swiftui"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/app.svg"></div>
+<div class="info"><div class="row"><span class="tag t-SwiftUI">SwiftUI</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 8 min read</span></div>
+<h3><a href="../../articles/async-await-with-swiftui/index.html">Async Await with SwiftUI</a></h3>
+<div class="date"><time datetime="2024-07-13">Jul 13, 2024</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="articles/async-await-with-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="articles/how-to-set-two-line-text-in-swiftui"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/cubes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-SwiftUI">SwiftUI</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 1 min read</span></div>
+<h3><a href="../../articles/how-to-set-two-line-text-in-swiftui/index.html">How to set two line text in SwiftUI ?</a></h3>
+<div class="date"><time datetime="2022-11-09">Nov 9, 2022</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="articles/how-to-set-two-line-text-in-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="articles/how-to-detect-device-orientation-in-swiftui"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/boxes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-SwiftUI">SwiftUI</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 2 min read</span></div>
+<h3><a href="../../articles/how-to-detect-device-orientation-in-swiftui/index.html">How to detect device orientation in swiftUI ?</a></h3>
+<div class="date"><time datetime="2022-10-11">Oct 11, 2022</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="articles/how-to-detect-device-orientation-in-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../about-us/index.html">About</a><a href="../../contact-us/index.html">Contact</a><a href="../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6H6m12 0v12"/></svg></a></nav></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>

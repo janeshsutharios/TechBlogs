@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-root="../../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migrating to Swift 6 — JaneshSwift</title><meta name="description" content="A practical guide to strict concurrency, typed throws, ownership, and the compiler errors to look out for.">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/iOS/Migration/swift6-migration/"><meta property="og:title" content="Migrating to Swift 6 — JaneshSwift"><meta property="og:description" content="A practical guide to strict concurrency, typed throws, ownership, and the compiler errors to look out for."><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/iOS/Migration/swift6-migration/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Migrating to Swift 6","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2025-09-12","url":"https://janeshsutharios.github.io/TechBlogs/iOS/Migration/swift6-migration/","description":"A practical guide to strict concurrency, typed throws, ownership, and the compiler errors to look out for."}</script>
+<script src="../../assets/catalog.js" defer></script><script src="../../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../../index.html#articles">Articles</a><a href="../../topics/index.html">Topics</a><a href="../../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.9 8.9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All articles</a>
+ <div class="meta"><a href="../../index.html?topic=Swift#articles"><span class="tag t-Swift">Swift</span></a><time datetime="2025-09-12">Sep 12, 2025</time><span class="sep">·</span><span>11 min read</span><button type="button" class="save" data-save="iOS/Migration/swift6-migration" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></div>
+ <h1>Migrating to Swift 6</h1><div class="prose"><p>Swift 6 marks a turning point in the evolution of Apple’s language. It brings stricter concurrency rules, typed error handling, new ownership models, and refined import controls — all designed to make your code safer, faster, and more maintainable.</p>
+<p>But with great features comes… great compiler errors. Migrating an existing app to Swift 6 requires strategy, patience, and some caffeine. This handbook provides a <strong>step-by-step migration plan</strong>, <strong>code examples for every major change</strong>, and a <strong>pitfalls section</strong> to help you avoid common traps.</p>
+<hr>
+<h2 id="why-swift-6-migration-matters">📌 Why Swift 6 Migration Matters</h2>
+<ul>
+<li><strong>Future-proofing</strong>: Swift 6 sets the standard for future language development. Staying on Swift 5.x will quickly leave your codebase behind.</li>
+<li><strong>Safety first</strong>: Concurrency enforcement reduces subtle data race bugs that only surface in production at 3 AM.</li>
+<li><strong>Performance</strong>: Ownership models and non-copyable types unlock optimizations with zero runtime overhead.</li>
+<li><strong>Ecosystem alignment</strong>: Popular frameworks and libraries will increasingly assume Swift 6 compatibility.</li>
+</ul>
+<hr>
+<h2 id="what-s-new-in-swift-6-with-examples">🚀 What’s New in Swift 6 (with Examples)</h2>
+<h3 id="1-strict-concurrency-checking">1. Strict Concurrency Checking</h3>
+<p>Swift 6 enforces <strong>data race safety</strong> by default. This is the single biggest migration hurdle.</p>
+<p><strong>Swift 5.9 (compiles, but unsafe):</strong></p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Counter</span> {
+    <span class="tok-key">var</span> value = <span class="tok-number">0</span>
+}
+
+<span class="tok-key">let</span> counter = <span class="tok-type">Counter</span>()
+<span class="tok-type">DispatchQueue</span>.<span class="tok-function">global</span>().<span class="tok-key">async</span> {
+    counter.value += <span class="tok-number">1</span> <span class="tok-comment">// ⚠️ Potential data race</span>
+}</code></pre></div>
+<p><strong>Swift 6 (actor-based safety):</strong></p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">actor</span> <span class="tok-type">Counter</span> {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> value = <span class="tok-number">0</span>
+    
+    <span class="tok-key">func</span> <span class="tok-function">increment</span>() {
+        value += <span class="tok-number">1</span>
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">getValue</span>() -&gt; <span class="tok-type">Int</span> {
+        value
+    }
+}
+
+<span class="tok-key">let</span> counter = <span class="tok-type">Counter</span>()
+<span class="tok-type">Task</span> {
+    <span class="tok-key">await</span> counter.<span class="tok-function">increment</span>()
+}</code></pre></div>
+<p><strong>Why this matters</strong>: Actors guarantee <strong>mutual exclusion</strong> for state, eliminating data races without forcing you to juggle locks.</p>
+<hr>
+<h3 id="2-typed-throws">2. Typed Throws</h3>
+<p>Typed errors make exception handling <strong>explicit</strong> and safer.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">enum</span> <span class="tok-type">ValidationError</span>: <span class="tok-type">Error</span> {
+    <span class="tok-key">case</span> emptyName
+    <span class="tok-key">case</span> invalidEmail
+}
+
+<span class="tok-key">func</span> <span class="tok-function">validate</span>(name: <span class="tok-type">String</span>) <span class="tok-key">throws</span>(<span class="tok-type">ValidationError</span>) {
+    <span class="tok-key">guard</span> !name.isEmpty <span class="tok-key">else</span> { <span class="tok-key">throw</span> .emptyName }
+}</code></pre></div>
+<p><strong>Benefits</strong>:</p>
+<ul>
+<li>Compiler knows the <strong>exact set of errors</strong> a function can throw.</li>
+<li>Call sites can pattern-match on errors exhaustively.</li>
+</ul>
+<hr>
+<h3 id="3-access-control-on-imports">3. Access Control on Imports</h3>
+<p>Granular visibility on imports keeps modules clean.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">internal</span> <span class="tok-key">import</span> <span class="tok-type">AnalyticsFramework</span>
+<span class="tok-key">private</span> <span class="tok-key">import</span> <span class="tok-type">InternalUtils</span></code></pre></div>
+<p>No more leaking private frameworks into your public API surface.</p>
+<hr>
+<h3 id="4-ownership-non-copyable-types-copyable">4. Ownership &amp; Non-Copyable Types (<code>~Copyable</code>)</h3>
+<p>Swift 6 introduces <strong>move-only types</strong> for memory safety.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">struct</span> <span class="tok-type">FileHandle</span>: ~<span class="tok-type">Copyable</span> {
+    <span class="tok-key">let</span> descriptor: <span class="tok-type">Int</span>
+}
+
+<span class="tok-comment">// Move semantics: ownership transfers</span>
+<span class="tok-key">let</span> handle = <span class="tok-type">FileHandle</span>(descriptor: <span class="tok-number">10</span>)
+<span class="tok-key">let</span> newHandle = handle <span class="tok-comment">// handle is no longer valid</span></code></pre></div>
+<p><strong>Why it matters</strong>: Prevents accidental sharing of low-level resources (like file descriptors) that must have unique ownership.</p>
+<hr>
+<h2 id="migration-strategy-step-by-step">🧭 Migration Strategy (Step by Step)</h2>
+<h3 id="step-1-prepare-your-environment">Step 1: Prepare Your Environment</h3>
+<ul>
+<li>Install the latest <strong>Xcode with Swift 6 toolchain</strong>.</li>
+<li>Update your <strong>CI/CD pipeline</strong> to support Swift 6 builds.</li>
+<li>Audit your <strong>third-party dependencies</strong>. Check release notes for Swift 6 compatibility.</li>
+</ul>
+<hr>
+<h3 id="step-2-enable-concurrency-checks-early">Step 2: Enable Concurrency Checks Early</h3>
+<p>Even before flipping to Swift 6, enable strict concurrency in Swift 5.x.</p>
+<p><strong>In <code>Package.swift</code>:</strong></p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift">swiftSettings: [
+    .<span class="tok-function">enableExperimentalFeature</span>(<span class="tok-string">&quot;StrictConcurrency&quot;</span>)
+]</code></pre></div>
+<p><strong>In Xcode:</strong>
+<code>Build Settings → Swift Compiler - Custom Flags → -Xfrontend -enable-actor-data-race-checks</code></p>
+<p>This surfaces issues early so you can fix them incrementally.</p>
+<hr>
+<h3 id="step-3-tackle-concurrency-warnings">Step 3: Tackle Concurrency Warnings</h3>
+<p>Start with small refactors.</p>
+<p><strong>Before:</strong></p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> <span class="tok-function">fetchData</span>(completion: <span class="tok-attribute">@escaping</span> () -&gt; <span class="tok-type">Void</span>) {
+    <span class="tok-type">DispatchQueue</span>.<span class="tok-function">global</span>().<span class="tok-key">async</span> {
+        <span class="tok-function">completion</span>()
+    }
+}</code></pre></div>
+<p><strong>After:</strong></p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> <span class="tok-function">fetchData</span>(completion: <span class="tok-attribute">@Sendable</span> <span class="tok-attribute">@escaping</span> () -&gt; <span class="tok-type">Void</span>) {
+    <span class="tok-type">Task</span> {
+        <span class="tok-key">await</span> <span class="tok-function">completion</span>()
+    }
+}</code></pre></div>
+<p><strong>UI updates:</strong></p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-attribute">@MainActor</span>
+<span class="tok-key">func</span> <span class="tok-function">updateUI</span>() {
+    <span class="tok-comment">// Safe main-thread UI code</span>
+}</code></pre></div>
+<hr>
+<h3 id="step-4-migrate-module-by-module">Step 4: Migrate Module by Module</h3>
+<p>Don’t flip the whole app at once. In Xcode:
+<code>Build Settings → Swift Language Version → Swift 6</code></p>
+<p>Start with utility modules, then core business logic, then the app target.</p>
+<hr>
+<h3 id="step-5-update-tests">Step 5: Update Tests</h3>
+<p>Async/await is central to Swift 6. Update your tests accordingly.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> <span class="tok-function">testLogin</span>() <span class="tok-key">async</span> <span class="tok-key">throws</span> {
+    <span class="tok-key">let</span> result = <span class="tok-key">try</span> <span class="tok-key">await</span> loginManager.<span class="tok-function">login</span>(username: <span class="tok-string">&quot;user&quot;</span>, password: <span class="tok-string">&quot;pass&quot;</span>)
+    <span class="tok-type">XCTAssertTrue</span>(result.success)
+}</code></pre></div>
+<hr>
+<h3 id="step-6-run-full-regression-suite">Step 6: Run Full Regression Suite</h3>
+<ul>
+<li>Use <strong>instruments</strong> to check for threading issues.</li>
+<li>Stress test concurrency-heavy code (networking, DB access).</li>
+<li>Run tests on both <strong>simulators</strong> and <strong>real devices</strong>.</li>
+</ul>
+<hr>
+<h2 id="common-migration-pitfalls">⚠️ Common Migration Pitfalls</h2>
+<ol>
+<li><p><strong>Unmarked Closures</strong>
+Forgetting <code>@Sendable</code> will cause compile errors.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> task = <span class="tok-type">Task</span> {
+    <span class="tok-key">await</span> <span class="tok-function">doWork</span>() <span class="tok-comment">// closure must be @Sendable</span>
+}</code></pre></div>
+</li>
+<li><p><strong>UI Updates Without <code>@MainActor</code></strong>
+Runtime crashes await those who forget.</p>
+</li>
+<li><p><strong>Shared Mutable State</strong>
+Refactor into actors. Don’t patch with locks.</p>
+</li>
+<li><p><strong>Third-Party Dependencies</strong>
+Some libraries may lag behind Swift 6. Consider forking or replacing.</p>
+</li>
+<li><p><strong>Typed Throws Misuse</strong>
+Don’t declare <code>throws(Error)</code> everywhere. Be specific.</p>
+</li>
+<li><p><strong>Non-Copyable Confusion</strong>
+Remember: <code>~Copyable</code> means values can’t be duplicated. Treat them like unique tokens.</p>
+</li>
+</ol>
+<hr>
+<h2 id="migration-checklist-before-after">📋 Migration Checklist (Before &amp; After)</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Before Migration (Swift 5.x)</th>
+<th>After Migration (Swift 6)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Concurrency enforcement</td>
+<td>Warnings only</td>
+<td>Compile-time errors</td>
+</tr>
+<tr>
+<td>Shared mutable state</td>
+<td>Classes with locks</td>
+<td>Actors preferred</td>
+</tr>
+<tr>
+<td>Error handling</td>
+<td><code>throws</code> (any error)</td>
+<td>Typed <code>throws(MyError)</code></td>
+</tr>
+<tr>
+<td>Module imports</td>
+<td>All public</td>
+<td>Controlled with <code>internal</code>/<code>private</code></td>
+</tr>
+<tr>
+<td>Ownership model</td>
+<td>Copyable by default</td>
+<td><code>~Copyable</code> support</td>
+</tr>
+<tr>
+<td>Test style</td>
+<td>Completion handlers</td>
+<td>Async/await tests</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="troubleshooting-faqs">🛠 Troubleshooting &amp; FAQs</h2>
+<p><strong>Q: My closure stopped compiling. Why?</strong>
+A: It probably needs <code>@Sendable</code>. The compiler is stricter in Swift 6.</p>
+<p><strong>Q: My app crashes updating UI in async tasks.</strong>
+A: Mark UI code with <code>@MainActor</code>. Swift 6 enforces main-thread UI access.</p>
+<p><strong>Q: Do I need to migrate all at once?</strong>
+A: No. Swift 6 supports <strong>per-target language settings</strong>. Migrate gradually.</p>
+<p><strong>Q: Should I replace all classes with actors?</strong>
+A: No. Use actors for <em>shared mutable state</em>, not everything. Value types and isolated classes are still valid.</p>
+<hr>
+<h2 id="final-tips-resources">✅ Final Tips &amp; Resources</h2>
+<ul>
+<li><strong>Start small</strong>: migrate helper modules first.</li>
+<li><strong>Adopt actors early</strong>: they’ll save you from subtle bugs.</li>
+<li><strong>Audit dependencies</strong>: outdated libraries will block you.</li>
+<li><strong>Leverage compiler flags</strong>: they let you test Swift 6 features incrementally.</li>
+</ul>
+<p><strong>Recommended reading</strong>:</p>
+<ul>
+<li><a href="https://docs.swift.org/swift-book/LanguageGuide/Concurrency.html">Swift.org - Concurrency</a></li>
+<li><a href="https://forums.swift.org/">Swift Forums: Swift 6 Migration Discussions</a></li>
+</ul>
+<hr>
+<p>👉 Migrating to Swift 6 isn’t just about “making it compile.” It’s about <strong>adopting modern Swift practices</strong> that will pay dividends in stability, performance, and maintainability. Treat migration as an investment, not a chore.</p>
+<hr>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#why-swift-6-migration-matters">Why Swift 6 Migration Matters</a><a href="#what-s-new-in-swift-6-with-examples">What’s New in Swift 6 (with Examples)</a><a href="#migration-strategy-step-by-step">Migration Strategy (Step by Step)</a><a href="#common-migration-pitfalls">Common Migration Pitfalls</a><a href="#migration-checklist-before-after">Migration Checklist (Before &amp; After)</a><a href="#troubleshooting-faqs">Troubleshooting &amp; FAQs</a><a href="#final-tips-resources">Final Tips &amp; Resources</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="iOS/OOPS-Concepts/OOPS-Concepts"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/boxes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 26 min read</span></div>
+<h3><a href="../../iOS/OOPS-Concepts/OOPS-Concepts/index.html">Object-Oriented Programming in Swift</a></h3>
+<div class="date"><time datetime="2025-09-05">Sep 5, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/OOPS-Concepts/OOPS-Concepts" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/MemoryManagement/MemoryManagement"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/memory.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 6 min read</span></div>
+<h3><a href="../../iOS/MemoryManagement/MemoryManagement/index.html">Strong vs. Weak References in Swift</a></h3>
+<div class="date"><time datetime="2025-08-27">Aug 27, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/MemoryManagement/MemoryManagement" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/OOPS-Concepts/POP-Conccepts"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/type.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 11 min read</span></div>
+<h3><a href="../../iOS/OOPS-Concepts/POP-Conccepts/index.html">Protocol-Oriented Programming in Swift</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/OOPS-Concepts/POP-Conccepts" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../about-us/index.html">About</a><a href="../../contact-us/index.html">Contact</a><a href="../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6H6m12 0v12"/></svg></a></nav></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>

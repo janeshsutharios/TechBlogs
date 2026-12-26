@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" data-root="../../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Create Complex UI with SwiftUI — JaneshSwift</title><meta name="description" content="In this tutorial we will create a mini SwiftUI App with complex interference. We will cover following modules by creating mini E-commerce SwiftUI…">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/articles/how-to-create-complex-ui-with-swiftui/"><meta property="og:title" content="How to Create Complex UI with SwiftUI — JaneshSwift"><meta property="og:description" content="In this tutorial we will create a mini SwiftUI App with complex interference. We will cover following modules by creating mini E-commerce SwiftUI…"><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/articles/how-to-create-complex-ui-with-swiftui/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Create Complex UI with SwiftUI","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2022-08-29","url":"https://janeshsutharios.github.io/TechBlogs/articles/how-to-create-complex-ui-with-swiftui/","description":"In this tutorial we will create a mini SwiftUI App with complex interference. We will cover following modules by creating mini E-commerce SwiftUI…"}</script>
+<script src="../../assets/catalog.js" defer></script><script src="../../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../../index.html#articles">Articles</a><a href="../../topics/index.html">Topics</a><a href="../../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.9 8.9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All articles</a>
+ <div class="meta"><a href="../../index.html?topic=SwiftUI#articles"><span class="tag t-SwiftUI">SwiftUI</span></a><time datetime="2022-08-29">Aug 29, 2022</time><span class="sep">·</span><span>12 min read</span><button type="button" class="save" data-save="articles/how-to-create-complex-ui-with-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></div>
+ <h1>How to Create Complex UI with SwiftUI</h1><div class="prose"><p><img loading="lazy" src="../../assets/media/2022/08/Ecom-SwiftUI-app-1.png" alt="How to Create Complex UI with SwiftUI"></p>
+<p>In this tutorial we will create a mini SwiftUI App with complex interference. We will cover following modules by creating mini E-commerce SwiftUI Application, Here all <code>SFSymbol</code> icons are used so It&#39;s lightweight and no external image dependencies :)</p>
+<ol>
+<li>A NavigationBar in SwiftUI with custom title colour</li>
+<li>SearchBar in swiftUI</li>
+<li>Pager in SwiftUI with page-control buttons</li>
+<li>Fix height list in swiftUI</li>
+<li>Grid in SwiftUI with customisation</li>
+</ol>
+<p>Let&#39;s jump to the code -</p>
+<h2 id="1-create-searchbar-in-swiftui">1. Create SearchBar in SwiftUI -</h2>
+<ol>
+<li>Use <code>TextField</code> with <code>.overlay(</code> of search icon</li>
+<li>We have used <code>HStack</code> here because SearchTextField Cross icon and Cancel button all are aligned horizontally</li>
+<li><code>isEditingMode</code> is used to know weather to searchBar is Active ? if so show up cancel button.</li>
+<li>This is UI Only code as in this article we are focusing on building UI with many components.<br>A precise code would be --&gt;</li>
+</ol>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">SwiftUI</span>
+
+<span class="tok-key">struct</span> <span class="tok-type">SearchBarView</span>: <span class="tok-type">View</span> {
+    
+    <span class="tok-attribute">@State</span> <span class="tok-key">private</span> <span class="tok-key">var</span> isEditingMode = <span class="tok-key">false</span>
+    <span class="tok-attribute">@Binding</span> <span class="tok-key">var</span> currentSearchText: <span class="tok-type">String</span>
+ 
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">HStack</span> {
+ 
+            <span class="tok-type">TextField</span>(<span class="tok-string">&quot;Search Products Here ..&quot;</span>, text: $currentSearchText)
+                .<span class="tok-function">padding</span>(<span class="tok-number">8</span>)
+                .<span class="tok-function">padding</span>(.horizontal, <span class="tok-number">26</span>)
+                .<span class="tok-function">background</span>(<span class="tok-type">Color</span>(.systemGray6))
+                .<span class="tok-function">cornerRadius</span>(<span class="tok-number">8</span>)
+                .<span class="tok-function">overlay</span>(
+                    <span class="tok-type">HStack</span> {
+                        <span class="tok-type">Image</span>(systemName: <span class="tok-string">&quot;magnifyingglass&quot;</span>)
+                            .<span class="tok-function">foregroundColor</span>(.gray)
+                            .<span class="tok-function">frame</span>(minWidth: <span class="tok-number">0</span>, maxWidth: .infinity, alignment: .leading)
+                            .<span class="tok-function">padding</span>(.leading, <span class="tok-number">7</span>)
+
+                        <span class="tok-key">if</span> isEditingMode {
+                            <span class="tok-type">Button</span>(action: {
+                                <span class="tok-key">self</span>.currentSearchText = <span class="tok-string">&quot;&quot;</span>
+                            }) {
+                                <span class="tok-type">Image</span>(systemName: <span class="tok-string">&quot;multiply.circle.fill&quot;</span>)
+                                    .<span class="tok-function">foregroundColor</span>(.gray)
+                                    .<span class="tok-function">padding</span>(.trailing, <span class="tok-number">7</span>)
+                            }
+                        }
+                    }
+                )
+                .<span class="tok-function">padding</span>(.horizontal, <span class="tok-number">9</span>)
+                .onTapGesture {
+                    <span class="tok-key">self</span>.isEditingMode = <span class="tok-key">true</span>
+                }
+ 
+            <span class="tok-key">if</span> isEditingMode {
+                <span class="tok-type">Button</span>(action: {
+                    <span class="tok-key">self</span>.isEditingMode = <span class="tok-key">false</span>
+                    <span class="tok-key">self</span>.currentSearchText = <span class="tok-string">&quot;&quot;</span>
+ 
+                }) {
+                    <span class="tok-type">Text</span>(<span class="tok-string">&quot;Cancel&quot;</span>)
+                }
+                .<span class="tok-function">padding</span>(.trailing, <span class="tok-number">9</span>)
+                .<span class="tok-function">animation</span>(.easeOut)
+            }
+        }
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">SearchBarView_Previews</span>: <span class="tok-type">PreviewProvider</span> {
+    <span class="tok-key">static</span> <span class="tok-key">var</span> previews: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">SearchBarView</span>(currentSearchText: .<span class="tok-function">constant</span>(<span class="tok-string">&quot;&quot;</span>))
+        
+    }
+}</code></pre></div>
+<h2 id="2-creating-pager-in-swiftui">2. Creating Pager in SwiftUI</h2>
+<ol>
+<li><code>TabView</code> is used to create pager in SwiftUI clip shape for customisation <code>clipShape(RoundedRectangle(cornerRadius: 10.0, style: .continuous))</code></li>
+<li><code>setupAppearanceForPager()</code> is used for changing colour of the Pager dots which invokes on <code>.onAppear</code> method</li>
+<li>Select <code>TabView</code> Style <code>.tabViewStyle(PageTabViewStyle())</code> this settings is for pager<br> code for pager ---&gt;</li>
+</ol>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">SwiftUI</span>
+
+<span class="tok-key">struct</span> <span class="tok-type">PageView</span>: <span class="tok-type">View</span> {
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">TabView</span> {
+            <span class="tok-type">ForEach</span>(<span class="tok-number">0</span>..&lt;<span class="tok-number">2</span>) { i <span class="tok-key">in</span>
+                <span class="tok-type">ZStack</span> {
+                    <span class="tok-type">Color</span>.white
+                    <span class="tok-type">VStack</span> {
+                        <span class="tok-type">HStack</span>() {
+                            <span class="tok-type">Image</span>(systemName: <span class="tok-string">&quot;laptopcomputer&quot;</span>)
+                                .<span class="tok-function">resizable</span>()
+                                .<span class="tok-function">aspectRatio</span>(contentMode: .fit)
+                                .<span class="tok-function">frame</span>(height: <span class="tok-number">70</span>)
+                                .<span class="tok-function">foregroundColor</span>(.pink)
+                            <span class="tok-type">VStack</span>(alignment: .leading, spacing: <span class="tok-number">0</span>) {
+                                <span class="tok-comment">// Spacer()</span>
+                                <span class="tok-type">Text</span>(<span class="tok-string">&quot;Macbook Exclusive Offer&quot;</span>)
+                                    .<span class="tok-function">padding</span>(.leading,<span class="tok-number">10</span>)
+                                    .<span class="tok-function">foregroundColor</span>(.black)
+                                <span class="tok-type">HStack</span>{
+                                    <span class="tok-type">Text</span>(<span class="tok-string">&quot;$1000&quot;</span>)
+                                        .<span class="tok-function">strikethrough</span>(<span class="tok-key">true</span>, color: .black)
+                                        .<span class="tok-function">padding</span>(.leading,<span class="tok-number">10</span>).<span class="tok-function">font</span>(.caption)
+                                    <span class="tok-type">Text</span> (<span class="tok-string">&quot;$700&quot;</span>)
+                                        .<span class="tok-function">font</span>(<span class="tok-type">Font</span>.headline.<span class="tok-function">weight</span>(.semibold))
+                                    <span class="tok-type">Text</span> (<span class="tok-string">&quot;30% off&quot;</span>)
+                                        .<span class="tok-function">font</span>(<span class="tok-type">Font</span>.body.<span class="tok-function">weight</span>(.light))
+                                        .<span class="tok-function">foregroundColor</span>(.green)
+                                    
+                                }
+                                .<span class="tok-function">foregroundColor</span>(.black)
+                                <span class="tok-comment">//Spacer()</span>
+                                .<span class="tok-function">frame</span>(height: <span class="tok-number">50</span>)
+                            }
+                        }
+                        <span class="tok-type">Divider</span>()
+                        <span class="tok-type">Text</span>(<span class="tok-string">&quot;Get 5% instant Cashback up to ₹6,000 with qualifying credit cards. Terms apply. The all-new MacBook Air&quot;</span>)
+                            .<span class="tok-function">font</span>(.<span class="tok-function">system</span>(size: <span class="tok-number">10</span>))
+                    }
+                    
+                }
+                .<span class="tok-function">clipShape</span>(<span class="tok-type">RoundedRectangle</span>(cornerRadius: <span class="tok-number">10.0</span>, style: .continuous))                
+            }
+            .<span class="tok-function">padding</span>([.all], <span class="tok-number">10</span>)
+        }
+        .<span class="tok-function">frame</span>(maxHeight: .infinity)
+        .<span class="tok-function">frame</span>(width: <span class="tok-type">UIScreen</span>.main.bounds.width)
+        .<span class="tok-function">tabViewStyle</span>(<span class="tok-type">PageTabViewStyle</span>())
+        .<span class="tok-function">background</span>(<span class="tok-type">Color</span>.red)
+        .onAppear {
+            <span class="tok-function">setupAppearanceForPager</span>()
+        }
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">setupAppearanceForPager</span>() {
+        <span class="tok-type">UIPageControl</span>.<span class="tok-function">appearance</span>().currentPageIndicatorTintColor = .black
+        <span class="tok-type">UIPageControl</span>.<span class="tok-function">appearance</span>().pageIndicatorTintColor = <span class="tok-type">UIColor</span>.black.<span class="tok-function">withAlphaComponent</span>(<span class="tok-number">0.2</span>)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">PageView_Previews</span>: <span class="tok-type">PreviewProvider</span> {
+    <span class="tok-key">static</span> <span class="tok-key">var</span> previews: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">PageView</span>()
+    }
+}</code></pre></div>
+<h2 id="3-creating-custom-list-in-swiftui">3. Creating Custom List in SwiftUI</h2>
+<ol>
+<li>Create <code>DeviceEntity</code> model for dataSet of List or TableView</li>
+<li>Since we have items in horizontally use List with <code>HStack</code></li>
+<li><code>.listStyle(.plain)</code> used for remove padding from the List rows</li>
+<li>To setup image in list with custom height <code>resizable</code> used with <code>aspectRatio</code> to <code>.fit</code></li>
+<li><code>strikethrough</code> used to make a Old &amp; New price label</li>
+</ol>
+<p>Code for ListView --&gt;</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">SwiftUI</span>
+
+<span class="tok-key">struct</span> <span class="tok-type">DeviceEntity</span>:<span class="tok-type">Identifiable</span> {
+    <span class="tok-key">let</span> id = <span class="tok-type">UUID</span>()
+    <span class="tok-key">var</span> name: <span class="tok-type">String</span>
+}
+<span class="tok-key">struct</span> <span class="tok-type">ProductListView</span>: <span class="tok-type">View</span> {
+    
+    <span class="tok-attribute">@State</span> <span class="tok-key">var</span> deviceList:[<span class="tok-type">DeviceEntity</span>] = [<span class="tok-type">DeviceEntity</span>(name: <span class="tok-string">&quot;iPhone 15 Exclusive Offer&quot;</span>),
+                                            <span class="tok-type">DeviceEntity</span>(name: <span class="tok-string">&quot;iPhone 14 Exclusive Offer&quot;</span>)]
+    
+    
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">List</span>(deviceList) { currentObject <span class="tok-key">in</span>
+            <span class="tok-type">HStack</span> {
+                <span class="tok-type">Image</span>(systemName: <span class="tok-string">&quot;iphone&quot;</span>)
+                    .<span class="tok-function">resizable</span>()
+                    .<span class="tok-function">aspectRatio</span>(contentMode: .fit)
+                    .<span class="tok-function">frame</span>(height: <span class="tok-number">50</span>, alignment: .center)
+                    .<span class="tok-function">foregroundColor</span>(.pink)
+                
+                <span class="tok-type">VStack</span>(alignment: .leading, spacing: <span class="tok-number">0</span>) {
+                    <span class="tok-comment">// Spacer()</span>
+                    <span class="tok-type">Text</span>(currentObject.name)
+                        .<span class="tok-function">padding</span>(.leading,<span class="tok-number">10</span>)
+                    <span class="tok-type">HStack</span>{
+                        <span class="tok-type">Text</span>(<span class="tok-string">&quot;$1000&quot;</span>)
+                            .<span class="tok-function">strikethrough</span>(<span class="tok-key">true</span>, color: .black)
+                            .<span class="tok-function">padding</span>(.leading,<span class="tok-number">10</span>).<span class="tok-function">font</span>(.caption)
+                        <span class="tok-type">Text</span> (<span class="tok-string">&quot;$700&quot;</span>)
+                            .<span class="tok-function">font</span>(<span class="tok-type">Font</span>.headline.<span class="tok-function">weight</span>(.semibold))
+                        <span class="tok-type">Text</span> (<span class="tok-string">&quot;30% off&quot;</span>)
+                            .<span class="tok-function">font</span>(<span class="tok-type">Font</span>.body.<span class="tok-function">weight</span>(.light))
+                            .<span class="tok-function">foregroundColor</span>(.green)
+                        
+                    }
+                    <span class="tok-comment">//Spacer()</span>
+                    .<span class="tok-function">frame</span>(height: <span class="tok-number">50</span>)
+                }<span class="tok-comment">//.environment(\.defaultMinListRowHeight, 100)</span>
+            }
+        }
+        .<span class="tok-function">listStyle</span>(.plain)
+        .<span class="tok-function">frame</span>(height:<span class="tok-number">170</span>)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">ProductListView_Previews</span>: <span class="tok-type">PreviewProvider</span> {
+    <span class="tok-key">static</span> <span class="tok-key">var</span> previews: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">ProductListView</span>()
+    }
+}</code></pre></div>
+<h2 id="4-create-custom-grid-in-swiftui">4. Create Custom Grid in SwiftUI</h2>
+<ol>
+<li>Here we are creating Grid or collectionview in swiftUI by using <code>LazyHGrid</code></li>
+<li><code>itemsRangeForGrid</code> defines how many item required for the Grid, in our current example we are creating Grid of 4 items</li>
+<li><code>GridItem</code> for item configuration</li>
+<li>As in our example we have set of two items vertically we will be using <code>VStack</code> &amp; add Images &amp; Text there</li>
+<li><code>.overlay</code>( is used to create BorderRadius with colour</li>
+</ol>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">SwiftUI</span>
+
+<span class="tok-key">struct</span> <span class="tok-type">CustomGridLayout</span>: <span class="tok-type">View</span> {
+    <span class="tok-key">let</span> itemsRangeForGrid = <span class="tok-number">1</span>...<span class="tok-number">4</span>
+    <span class="tok-key">let</span> gridRows = [
+        <span class="tok-type">GridItem</span>(spacing:<span class="tok-number">5</span>),
+        <span class="tok-type">GridItem</span>(spacing: <span class="tok-number">5</span>),
+    ]
+    
+    <span class="tok-key">let</span> gridItemWidth = (<span class="tok-type">UIScreen</span>.main.bounds.width-<span class="tok-number">30</span>)/<span class="tok-number">2</span>
+    
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">ScrollView</span>(.horizontal) {
+            
+            <span class="tok-type">LazyHGrid</span>(rows: gridRows, alignment: .center,spacing: <span class="tok-number">5</span>) {
+                
+                <span class="tok-type">ForEach</span>(itemsRangeForGrid, id: \.<span class="tok-key">self</span>) { item <span class="tok-key">in</span>
+                    
+                    <span class="tok-type">ZStack</span> {
+                        <span class="tok-type">VStack</span>(alignment: .center, spacing: <span class="tok-number">5</span>) {
+                            <span class="tok-type">Image</span>(systemName: <span class="tok-string">&quot;tshirt&quot;</span>)
+                                .<span class="tok-function">resizable</span>()
+                                .<span class="tok-function">aspectRatio</span>(contentMode: .fit)
+                                .<span class="tok-function">frame</span>(height: <span class="tok-number">75</span>, alignment: .center)
+                                .<span class="tok-function">foregroundColor</span>(.pink)
+                            
+                                <span class="tok-type">Text</span>(<span class="tok-string">&quot;Men Tshirts&quot;</span>)
+                                    .<span class="tok-function">frame</span>(maxWidth: .infinity, alignment: .center)
+                                    .<span class="tok-function">font</span>(.<span class="tok-function">system</span>(size: <span class="tok-number">20</span>))
+                                <span class="tok-type">Text</span>(<span class="tok-string">&quot;Grab Now&quot;</span>)
+                                    .<span class="tok-function">frame</span>(maxWidth: .infinity, alignment: .center)
+                                    .<span class="tok-function">foregroundColor</span>(.green)
+                                    .<span class="tok-function">font</span>(.<span class="tok-function">system</span>(size: <span class="tok-number">10</span>))
+                            
+                        }.<span class="tok-function">frame</span>(width: gridItemWidth, height:<span class="tok-number">145</span>, alignment: .center)
+                            .<span class="tok-function">overlay</span>(
+                                <span class="tok-type">RoundedRectangle</span>(cornerRadius: <span class="tok-number">10</span>)
+                                    .<span class="tok-function">stroke</span>(<span class="tok-type">Color</span>.red, lineWidth: <span class="tok-number">1</span>)
+                            )
+                    }
+                }
+            }
+            .<span class="tok-function">frame</span>(height: <span class="tok-number">300</span>)
+        }
+        .<span class="tok-function">padding</span>([.leading, .trailing],<span class="tok-number">10</span>)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">GridLayout_Previews</span>: <span class="tok-type">PreviewProvider</span> {
+    <span class="tok-key">static</span> <span class="tok-key">var</span> previews: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">CustomGridLayout</span>()
+    }
+}</code></pre></div>
+<h2 id="5-dashboard-file-where-we-link-all-swiftui-view">5. Dashboard file where we link all SwiftUI View</h2>
+<ol>
+<li><code>NavigationView</code> is used for creating Navigation in SwiftUI &amp; We will Embed all item to ScrollView so that user can scroll over items<br>Since we have long vertical list we are using <code>VStack</code></li>
+<li>Use .<code>toolbar</code> for setting u <code>navigationBar</code> title &amp; Text</li>
+<li><code>.navigationBarTitleDisplayMode(.inline)</code> For shorter <code>navigationBar</code></li>
+</ol>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">SwiftUI</span>
+
+<span class="tok-key">struct</span> <span class="tok-type">ContentView</span>: <span class="tok-type">View</span> {
+    
+    <span class="tok-attribute">@State</span> <span class="tok-key">var</span> searchBarText:<span class="tok-type">String</span> = <span class="tok-string">&quot;&quot;</span>
+    
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        
+        <span class="tok-type">NavigationView</span> {
+            
+            <span class="tok-type">ScrollView</span> {
+                <span class="tok-type">VStack</span>(alignment: .leading) {
+                    <span class="tok-type">SearchBarView</span>(currentSearchText: $searchBarText)
+                    
+                    <span class="tok-type">LazyHStack</span> {
+                        <span class="tok-type">PageView</span>()
+                    }
+                    .<span class="tok-function">padding</span>([.all], <span class="tok-number">0</span>)
+                    .<span class="tok-function">background</span>(<span class="tok-type">Color</span>.blue)
+                    .<span class="tok-function">frame</span>(height:<span class="tok-number">175</span>)
+                    
+                    <span class="tok-type">Text</span>(<span class="tok-string">&quot;Top Deals Of The Day 🌟🌟🌟&quot;</span>)
+                        .<span class="tok-function">multilineTextAlignment</span>(.leading)
+                        .<span class="tok-function">padding</span>(.all, <span class="tok-number">10</span>)
+                        .<span class="tok-function">font</span>(.headline)
+                    
+                    <span class="tok-type">ProductListView</span>()
+                    
+                    <span class="tok-type">CustomGridLayout</span>()
+                    
+                    <span class="tok-comment">//Spacer()</span>
+                }
+                .toolbar {
+                    <span class="tok-type">ToolbarItem</span>(placement: .principal) {
+                        <span class="tok-type">VStack</span> {
+                            <span class="tok-type">Text</span>(<span class="tok-string">&quot;🛒Ecom Application&quot;</span>).<span class="tok-function">font</span>(.headline)
+                            <span class="tok-type">Text</span>(<span class="tok-string">&quot;Buy products👕&quot;</span>).<span class="tok-function">font</span>(.subheadline)
+                        }
+                        .<span class="tok-function">foregroundColor</span>(.red)
+                    }
+                }
+            }
+            .<span class="tok-function">navigationBarTitleDisplayMode</span>(.inline)
+        }
+        
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">Dashboard_Previews</span>: <span class="tok-type">PreviewProvider</span> {
+    <span class="tok-key">static</span> <span class="tok-key">var</span> previews: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">ContentView</span>()
+    }
+}</code></pre></div>
+<p>That&#39;s all :)</p>
+<p>Complete Source code <a href="https://github.com/janeshsutharios/iOS_Tutorials/tree/main/SwiftUI_LayoutBuilding">available here</a></p>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#1-create-searchbar-in-swiftui">1. Create SearchBar in SwiftUI -</a><a href="#2-creating-pager-in-swiftui">2. Creating Pager in SwiftUI</a><a href="#3-creating-custom-list-in-swiftui">3. Creating Custom List in SwiftUI</a><a href="#4-create-custom-grid-in-swiftui">4. Create Custom Grid in SwiftUI</a><a href="#5-dashboard-file-where-we-link-all-swiftui-view">5. Dashboard file where we link all SwiftUI View</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="articles/async-await-with-swiftui"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/app.svg"></div>
+<div class="info"><div class="row"><span class="tag t-SwiftUI">SwiftUI</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 8 min read</span></div>
+<h3><a href="../../articles/async-await-with-swiftui/index.html">Async Await with SwiftUI</a></h3>
+<div class="date"><time datetime="2024-07-13">Jul 13, 2024</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="articles/async-await-with-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="articles/how-to-set-two-line-text-in-swiftui"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/cubes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-SwiftUI">SwiftUI</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 1 min read</span></div>
+<h3><a href="../../articles/how-to-set-two-line-text-in-swiftui/index.html">How to set two line text in SwiftUI ?</a></h3>
+<div class="date"><time datetime="2022-11-09">Nov 9, 2022</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="articles/how-to-set-two-line-text-in-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="articles/how-to-detect-device-orientation-in-swiftui"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/boxes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-SwiftUI">SwiftUI</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 2 min read</span></div>
+<h3><a href="../../articles/how-to-detect-device-orientation-in-swiftui/index.html">How to detect device orientation in swiftUI ?</a></h3>
+<div class="date"><time datetime="2022-10-11">Oct 11, 2022</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="articles/how-to-detect-device-orientation-in-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../about-us/index.html">About</a><a href="../../contact-us/index.html">Contact</a><a href="../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6H6m12 0v12"/></svg></a></nav></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>

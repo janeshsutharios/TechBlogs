@@ -15,7 +15,6 @@ A thoughtfully organized collection of blog articles, tutorials, and resources c
 * [Introduction](#introduction)
 * [Structure](#structure)
 * [Usage](#usage)
-* [Contributing](#contributing)
 * [License](#license)
 
 ---
@@ -28,60 +27,28 @@ A thoughtfully organized collection of blog articles, tutorials, and resources c
 
 ### Structure
 
-```text
-/ (root)
-├── docs/
-│   ├── article1.md
-│   └── article2.md
-├── .gitignore
-└── LICENSE
-```
-
-* **`docs/`**: Contains individual blog posts in Markdown format.
-* **`LICENSE`**: CC0-1.0 — meaning all content is dedicated to the public domain for maximum reuse.
-
----
+* **content/github/iOS/** contains the original TechBlogs articles.
+* **content/wordpress/** contains the imported articles and metadata in Markdown.
+* **content/pages/** holds the original WordPress page conversions.
+* **theme/** and **tools/** provide the presentation, rendering, and validation code.
+* **docs/** contains the generated GitHub Pages site and the images in **docs/assets/media/**.
 
 ### Usage
 
-* Browse the `docs/` directory for blog articles on a range of tech topics.
-* Want to read offline or tweak formatting? Clone the repo and open the `.md` files locally.
+Run these commands from the repository root using Node 22 or newer and Python 3.9 or newer.
 
-```bash
-git clone https://github.com/janeshsutharios/TechBlogs.git
-cd TechBlogs/docs
-# open any .md file with your favorite editor or viewer
+```sh
+node build.mjs
+python3 tools/verify.py
+node preview.mjs
 ```
 
----
+Open [the local site](http://127.0.0.1:4173/TechBlogs/). Press **Control+C** to stop. No external service, database, or package download is needed.
 
-### Contributing
+The site uses the Markdown parser [Marked 17.0.5](https://github.com/markedjs/marked) with its [bundled license](tools/vendor/marked-LICENSE.md). The builder writes static HTML for the GitHub Pages project path and uses relative links for offline browsing.
 
-Contributions are welcome! Feel free to:
-
-* Add new blog articles in Markdown format.
-* Improve existing documentation.
-* Organize or enhance the project structure.
-
-**Steps to contribute:**
-
-1. Fork the repository.
-2. Create a branch: `git checkout -b add-new-blog`
-3. Add your `.md` file inside the `docs/` folder.
-4. Commit your changes and push: `git push origin add-new-blog`
-5. Open a Pull Request—describe what you're contributing.
-
----
+The original iOS articles are generated at both the directory URL and its sibling `.html` path. Both versions point to one canonical URL. Run `node tools/check-urls.mjs` to test all original routes locally or add `--live` to check GitHub Pages.
 
 ### License
 
-This repository is licensed under **[CC0 1.0 Universal](LICENSE)**—all content is in the public domain.
-
----
-
-### Why This Works
-
-* **Clear purpose**: Instantly conveys what the repo is about.
-* **Easy navigation**: Table of Contents helps visitors jump around.
-* **Contribution clarity**: Steps guide contributors seamlessly.
-* **Licensing transparency**: Makes reuse and referencing simpler.
+The original TechBlogs material retains its [CC0 notice](LICENSE). Imported JaneshSwift articles, pages, and images retain their existing notices and are excluded from that dedication. See the [original terms](content/pages/terms-conditions.md). The bundled Marked parser retains its own license.

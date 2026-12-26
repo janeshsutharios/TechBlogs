@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en" data-root="../../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Object-Oriented Programming in Swift — JaneshSwift</title><meta name="description" content="Learn how classes, inheritance, and polymorphism work through Swift examples.">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/iOS/OOPS-Concepts/OOPS-Concepts/"><meta property="og:title" content="Object-Oriented Programming in Swift — JaneshSwift"><meta property="og:description" content="Learn how classes, inheritance, and polymorphism work through Swift examples."><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/iOS/OOPS-Concepts/OOPS-Concepts/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Object-Oriented Programming in Swift","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2025-09-05","url":"https://janeshsutharios.github.io/TechBlogs/iOS/OOPS-Concepts/OOPS-Concepts/","description":"Learn how classes, inheritance, and polymorphism work through Swift examples."}</script>
+<script src="../../assets/catalog.js" defer></script><script src="../../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../../index.html#articles">Articles</a><a href="../../topics/index.html">Topics</a><a href="../../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.9 8.9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All articles</a>
+ <div class="meta"><a href="../../index.html?topic=Swift#articles"><span class="tag t-Swift">Swift</span></a><time datetime="2025-09-05">Sep 5, 2025</time><span class="sep">·</span><span>26 min read</span><button type="button" class="save" data-save="iOS/OOPS-Concepts/OOPS-Concepts" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></div>
+ <h1>Object-Oriented Programming in Swift</h1><div class="prose"><h2 id="1-classes-and-objects">1. 🧱 Classes and Objects</h2>
+<p>A class is a blueprint for creating objects that encapsulate data and behavior. An object is an instance of a class, representing a specific entity with its own values and functionality. This approach helps organize code in a modular, reusable, and scalable way.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Student</span> {
+    <span class="tok-key">var</span> name: <span class="tok-type">String</span>
+    <span class="tok-key">var</span> age: <span class="tok-type">Int</span>
+    <span class="tok-key">var</span> grade: <span class="tok-type">String</span>
+
+    <span class="tok-key">init</span>(name: <span class="tok-type">String</span>, age: <span class="tok-type">Int</span>, grade: <span class="tok-type">String</span>) {
+        <span class="tok-key">self</span>.name = name
+        <span class="tok-key">self</span>.age = age
+        <span class="tok-key">self</span>.grade = grade
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">displayInfo</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Name: \(name), Age: \(age), Grade: \(grade)&quot;</span>)
+    }
+}
+
+<span class="tok-comment">// Usage -</span>
+<span class="tok-key">let</span> student1 = <span class="tok-type">Student</span>(name: <span class="tok-string">&quot;Aarav&quot;</span>, age: <span class="tok-number">14</span>, grade: <span class="tok-string">&quot;8th&quot;</span>)
+student1.<span class="tok-function">displayInfo</span>()</code></pre></div>
+<hr>
+<h2 id="2-encapsulation">2. 🔐 Encapsulation</h2>
+<blockquote>
+<p><strong>Encapsulation</strong> is the OOP principle of hiding internal object details and exposing only what’s necessary. In Swift, this is achieved using access control keywords like <code>private</code>, <code>internal</code>, and <code>public</code>, which help protect data and maintain clean interfaces.</p>
+</blockquote>
+<h3 id="example-bank-account">🧪 Example: Bank Account</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">BankAccount</span> {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> balance: <span class="tok-type">Double</span> = <span class="tok-number">0.0</span>
+    <span class="tok-key">private</span> <span class="tok-key">let</span> queue = <span class="tok-type">DispatchQueue</span>(label: <span class="tok-string">&quot;com.bankaccount.queue&quot;</span>)
+
+    <span class="tok-key">func</span> <span class="tok-function">deposit</span>(amount: <span class="tok-type">Double</span>) {
+        queue.sync {
+            balance += amount
+        }
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">getBalance</span>() -&gt; <span class="tok-type">Double</span> {
+        queue.sync {
+            balance
+        }
+    }
+}
+<span class="tok-key">let</span> account = <span class="tok-type">BankAccount</span>()
+account.<span class="tok-function">deposit</span>(amount: <span class="tok-number">1000</span>)
+<span class="tok-function">print</span>(<span class="tok-string">&quot;Current Balance: ₹\(account.getBalance())&quot;</span>)</code></pre></div>
+<h3 id="output">✅ Output:</h3>
+<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">Current Balance: ₹1000.0</code></pre></div>
+<h3 id="explanation">💡 Explanation:</h3>
+<ul>
+<li>The <code>balance</code> property is marked <code>private</code>, so it can&#39;t be accessed directly from outside the class.</li>
+<li>Only controlled access is provided through <code>deposit()</code> and <code>getBalance()</code> methods.</li>
+</ul>
+<h3 id="swift-access-specifiers-table">🔐 Swift Access Specifiers Table</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Access Level</th>
+<th>Scope of Access</th>
+<th>Use Case Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>open</code></td>
+<td>Accessible and <strong>overridable</strong> outside the module (framework or app)</td>
+<td>Used in frameworks where classes/methods need to be subclassed externally</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>Accessible outside the module, but <strong>not overridable</strong></td>
+<td>Expose APIs without allowing subclassing or overriding</td>
+</tr>
+<tr>
+<td><code>internal</code></td>
+<td>Default level. Accessible <strong>within the same module</strong></td>
+<td>Most common for app-level code</td>
+</tr>
+<tr>
+<td><code>fileprivate</code></td>
+<td>Accessible <strong>only within the same file</strong></td>
+<td>Hide implementation details within a file</td>
+</tr>
+<tr>
+<td><code>private</code></td>
+<td>Accessible <strong>only within the enclosing scope</strong> (class, struct, or extension)</td>
+<td>Strict encapsulation of properties or methods</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="tip">💡 Tip:</h3>
+<ul>
+<li>Use <code>private</code> or <code>fileprivate</code> to enforce <strong>encapsulation</strong>.</li>
+<li>Use <code>internal</code> for most app code.</li>
+<li>Use <code>public</code> or <code>open</code> when building <strong>reusable frameworks</strong>.</li>
+</ul>
+<hr>
+<h2 id="3-inheritance">🧬 3. Inheritance</h2>
+<blockquote>
+<p><strong>Inheritance</strong> is an OOP concept where one class (called a <em>subclass</em>) inherits properties and methods from another class (called a <em>superclass</em>). Swift supports <strong>single inheritance</strong>, allowing you to reuse and extend existing functionality.</p>
+</blockquote>
+<h3 id="example-animal-dog">🐾 Example: Animal → Dog</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Animal</span> {
+    <span class="tok-key">var</span> name: <span class="tok-type">String</span>
+
+    <span class="tok-key">init</span>(name: <span class="tok-type">String</span>) {
+        <span class="tok-key">self</span>.name = name
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">speak</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;\(name) makes a sound&quot;</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">Dog</span>: <span class="tok-type">Animal</span> {
+    <span class="tok-key">func</span> <span class="tok-function">fetch</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;\(name) is fetching the ball&quot;</span>)
+    }
+
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">speak</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;\(name) barks&quot;</span>)
+    }
+}
+
+<span class="tok-key">let</span> myDog = <span class="tok-type">Dog</span>(name: <span class="tok-string">&quot;Buddy&quot;</span>)
+myDog.<span class="tok-function">speak</span>()   <span class="tok-comment">// Buddy barks</span>
+myDog.<span class="tok-function">fetch</span>()   <span class="tok-comment">// Buddy is fetching the ball</span></code></pre></div>
+<h3 id="explanation-1">💡 Explanation:</h3>
+<ul>
+<li><code>Dog</code> inherits from <code>Animal</code>, gaining access to its <code>name</code> property and <code>speak()</code> method.</li>
+<li><code>Dog</code> overrides <code>speak()</code> to provide its own behavior.</li>
+<li>It also adds a new method <code>fetch()</code>.</li>
+</ul>
+<hr>
+<h3 id="real-world-example-viewcontroller-inheritance">🧭 Real-World Example: ViewController Inheritance</h3>
+<blockquote>
+<p>In iOS development, every custom screen or view is typically a subclass of <code>UIViewController</code>. This is a classic example of inheritance, where your custom controller inherits built-in functionality like view lifecycle methods (<code>viewDidLoad</code>, <code>viewWillAppear</code>, etc.) from <code>UIViewController</code>.</p>
+</blockquote>
+<h3 id="example-custom-viewcontroller">📱 Example: Custom ViewController</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">UIKit</span>
+
+<span class="tok-key">class</span> <span class="tok-type">WelcomeViewController</span>: <span class="tok-type">UIViewController</span> {
+    
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">viewDidLoad</span>() {
+        <span class="tok-key">super</span>.<span class="tok-function">viewDidLoad</span>()
+        view.backgroundColor = .white
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Welcome screen loaded&quot;</span>)
+    }
+}</code></pre></div>
+<h3 id="explanation-2">💡 Explanation:</h3>
+<ul>
+<li><code>WelcomeViewController</code> inherits from <code>UIViewController</code>.</li>
+<li>It overrides <code>viewDidLoad()</code> to customize behavior when the view loads.</li>
+<li>You get access to all the built-in methods and properties of <code>UIViewController</code> without writing them from scratch.</li>
+</ul>
+<hr>
+<p>Perfect choice, Janesh! Here&#39;s a blog-ready explanation of <strong>Polymorphism</strong> using a <strong>Payment Gateway</strong> example — something readers can easily relate to in real-world app development.</p>
+<hr>
+<h2 id="4-polymorphism">🔄 4. Polymorphism</h2>
+<blockquote>
+<p>Polymorphism allows objects of different classes to be treated as objects of a common superclass or protocol. It enables a single interface to represent different underlying forms (types), making code more flexible and extensible.</p>
+</blockquote>
+<h3 id="polymorphism-in-a-payment-gateway-system">💳 Polymorphism in a Payment Gateway System</h3>
+<blockquote>
+<p>In a payment gateway, different payment methods (like UPI, Credit Card, Net Banking) can be handled using a common interface. This is a classic use of <strong>polymorphism</strong>, where each payment type behaves differently but is accessed through the same protocol or superclass.</p>
+</blockquote>
+<h3 id="example-payment-protocol">🧪 Example: Payment Protocol</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">PaymentMethod</span> {
+    <span class="tok-key">func</span> <span class="tok-function">processPayment</span>(amount: <span class="tok-type">Double</span>)
+}
+
+<span class="tok-key">class</span> <span class="tok-type">CreditCardPayment</span>: <span class="tok-type">PaymentMethod</span> {
+    <span class="tok-key">func</span> <span class="tok-function">processPayment</span>(amount: <span class="tok-type">Double</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Processing ₹\(amount) via Credit Card&quot;</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">UPIPayment</span>: <span class="tok-type">PaymentMethod</span> {
+    <span class="tok-key">func</span> <span class="tok-function">processPayment</span>(amount: <span class="tok-type">Double</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Processing ₹\(amount) via UPI&quot;</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">NetBankingPayment</span>: <span class="tok-type">PaymentMethod</span> {
+    <span class="tok-key">func</span> <span class="tok-function">processPayment</span>(amount: <span class="tok-type">Double</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Processing ₹\(amount) via Net Banking&quot;</span>)
+    }
+}</code></pre></div>
+<h3 id="usage">🧾 Usage</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> payments: [<span class="tok-type">PaymentMethod</span>] = [
+    <span class="tok-type">CreditCardPayment</span>(),
+    <span class="tok-type">UPIPayment</span>(),
+    <span class="tok-type">NetBankingPayment</span>()
+]
+
+<span class="tok-key">for</span> payment <span class="tok-key">in</span> payments {
+    payment.<span class="tok-function">processPayment</span>(amount: <span class="tok-number">500.0</span>)
+}</code></pre></div>
+<h3 id="output-1">✅ Output:</h3>
+<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">Processing ₹500.0 via Credit Card  
+Processing ₹500.0 via UPI  
+Processing ₹500.0 via Net Banking</code></pre></div>
+<hr>
+<h3 id="explanation-3">💡 Explanation:</h3>
+<ul>
+<li>All payment classes conform to the <code>PaymentMethod</code> protocol.</li>
+<li>The <code>processPayment()</code> method is called polymorphically — the correct implementation is chosen at runtime based on the object type.</li>
+<li>This makes the system <strong>extensible</strong> — you can add new payment types without changing existing code.</li>
+</ul>
+<hr>
+<h2 id="5-abstraction">🧠 5. Abstraction</h2>
+<blockquote>
+<p><strong>Abstraction</strong> is the OOP principle of hiding complex implementation details and exposing only the essential features through a simplified interface. In Swift, abstraction is commonly achieved using <strong>protocols</strong>, which define a blueprint of methods and properties without specifying how they’re implemented.</p>
+</blockquote>
+<hr>
+<h3 id="example-payment-abstraction">🧪 Example: Payment Abstraction</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">PaymentMethod</span> {
+    <span class="tok-key">func</span> <span class="tok-function">processPayment</span>(amount: <span class="tok-type">Double</span>)
+}
+
+<span class="tok-key">class</span> <span class="tok-type">UPIPayment</span>: <span class="tok-type">PaymentMethod</span> {
+    <span class="tok-key">func</span> <span class="tok-function">processPayment</span>(amount: <span class="tok-type">Double</span>) {
+        <span class="tok-comment">// UPI-specific logic</span>
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Paid ₹\(amount) using UPI&quot;</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">CreditCardPayment</span>: <span class="tok-type">PaymentMethod</span> {
+    <span class="tok-key">func</span> <span class="tok-function">processPayment</span>(amount: <span class="tok-type">Double</span>) {
+        <span class="tok-comment">// Credit card-specific logic</span>
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Paid ₹\(amount) using Credit Card&quot;</span>)
+    }
+}</code></pre></div>
+<h3 id="usage-1">🧾 Usage</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> <span class="tok-function">makePayment</span>(using method: <span class="tok-type">PaymentMethod</span>, amount: <span class="tok-type">Double</span>) {
+    method.<span class="tok-function">processPayment</span>(amount: amount)
+}
+
+<span class="tok-key">let</span> payment = <span class="tok-type">UPIPayment</span>()
+<span class="tok-function">makePayment</span>(using: payment, amount: <span class="tok-number">750.0</span>)</code></pre></div>
+<h3 id="output-2">✅ Output:</h3>
+<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">Paid ₹750.0 using UPI</code></pre></div>
+<p> <strong>Abstraction</strong> VS <strong>Encapsulation</strong>
+ <strong>Abstraction</strong> and <strong>Encapsulation</strong> are closely related but serve different purposes in object-oriented programming. Here&#39;s a clear comparison to help your blog readers understand the difference:</p>
+<hr>
+<h2 id="abstraction-vs-encapsulation">🧠 Abstraction vs 🔐 Encapsulation</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th><strong>Abstraction</strong></th>
+<th><strong>Encapsulation</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Purpose</strong></td>
+<td>Hides <em>implementation complexity</em></td>
+<td>Hides <em>internal data</em> from outside access</td>
+</tr>
+<tr>
+<td><strong>Focus</strong></td>
+<td>Focuses on <em>what</em> an object does</td>
+<td>Focuses on <em>how</em> an object protects its data</td>
+</tr>
+<tr>
+<td><strong>Achieved Using</strong></td>
+<td><code>protocols</code>, abstract interfaces</td>
+<td>Access modifiers like <code>private</code>, <code>fileprivate</code>, etc.</td>
+</tr>
+<tr>
+<td><strong>Example</strong></td>
+<td><code>PaymentMethod</code> protocol with <code>processPayment()</code> method</td>
+<td><code>BankAccount</code> class with private <code>balance</code> property</td>
+</tr>
+<tr>
+<td><strong>Benefit</strong></td>
+<td>Simplifies usage and promotes flexibility</td>
+<td>Secures data and maintains integrity</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="quick-analogy">🔍 Quick Analogy:</h3>
+<ul>
+<li><strong>Abstraction</strong> is like using a <strong>remote control</strong> — you press buttons without knowing the internal electronics.</li>
+<li><strong>Encapsulation</strong> is like the <strong>plastic casing</strong> around the remote — it protects the internal parts from being tampered with.</li>
+</ul>
+<hr>
+<h2 id="6-method-overloading-in-swift">🧮 6. Method Overloading in Swift:</h2>
+<blockquote>
+<p><strong>Method Overloading</strong> allows you to define multiple methods with the same name but different parameters. In a calculator app, this is especially useful for handling different types of inputs like integers, doubles, or multiple operands.</p>
+</blockquote>
+<hr>
+<h3 id="calculator-app-example">🧪 Calculator App Example</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Calculator</span> {
+    
+    <span class="tok-comment">// Overload for two integers</span>
+    <span class="tok-key">func</span> <span class="tok-function">add</span>(a: <span class="tok-type">Int</span>, b: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Int</span> {
+        <span class="tok-key">return</span> a + b
+    }
+
+    <span class="tok-comment">// Overload for two doubles</span>
+    <span class="tok-key">func</span> <span class="tok-function">add</span>(a: <span class="tok-type">Double</span>, b: <span class="tok-type">Double</span>) -&gt; <span class="tok-type">Double</span> {
+        <span class="tok-key">return</span> a + b
+    }
+
+    <span class="tok-comment">// Overload for three integers</span>
+    <span class="tok-key">func</span> <span class="tok-function">add</span>(a: <span class="tok-type">Int</span>, b: <span class="tok-type">Int</span>, c: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Int</span> {
+        <span class="tok-key">return</span> a + b + c
+    }
+
+    <span class="tok-comment">// Overload with argument labels</span>
+    <span class="tok-key">func</span> <span class="tok-function">add</span>(first a: <span class="tok-type">Int</span>, second b: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Int</span> {
+        <span class="tok-key">return</span> a + b
+    }
+}</code></pre></div>
+<h3 id="usage-2">🧾 Usage</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> calc = <span class="tok-type">Calculator</span>()
+
+<span class="tok-function">print</span>(calc.<span class="tok-function">add</span>(a: <span class="tok-number">2</span>, b: <span class="tok-number">3</span>))             <span class="tok-comment">// 5</span>
+<span class="tok-function">print</span>(calc.<span class="tok-function">add</span>(a: <span class="tok-number">2.5</span>, b: <span class="tok-number">3.5</span>))         <span class="tok-comment">// 6.0</span>
+<span class="tok-function">print</span>(calc.<span class="tok-function">add</span>(a: <span class="tok-number">1</span>, b: <span class="tok-number">2</span>, c: <span class="tok-number">3</span>))       <span class="tok-comment">// 6</span>
+<span class="tok-function">print</span>(calc.<span class="tok-function">add</span>(first: <span class="tok-number">10</span>, second: <span class="tok-number">20</span>))  <span class="tok-comment">// 30</span></code></pre></div>
+<hr>
+<h3 id="why-it-matters">💡 Why It Matters</h3>
+<ul>
+<li><strong>Flexibility</strong>: You can handle different types and numbers of inputs without changing method names.</li>
+<li><strong>Readability</strong>: Keeps your code clean and intuitive.</li>
+<li><strong>Scalability</strong>: Easily extend functionality as your app grows.</li>
+</ul>
+<h3 id="method-overloading-based-on-return-type">❌ Method Overloading Based on Return Type</h3>
+<p>Swift <strong>does not allow</strong> method overloading based <em>only</em> on return type when the parameter list is identical. If you define two functions like:</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> <span class="tok-function">getValue</span>() -&gt; <span class="tok-type">Int</span> {
+    <span class="tok-key">return</span> <span class="tok-number">10</span>
+}
+
+<span class="tok-key">func</span> <span class="tok-function">getValue</span>() -&gt; <span class="tok-type">String</span> {
+    <span class="tok-key">return</span> <span class="tok-string">&quot;Hello&quot;</span>
+}</code></pre></div>
+<p>This will <strong>compile successfully</strong> only if the <strong>context clearly specifies</strong> which return type is expected:</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> intValue: <span class="tok-type">Int</span> = <span class="tok-function">getValue</span>()     <span class="tok-comment">// ✅ Swift knows to call the Int version</span>
+<span class="tok-key">let</span> stringValue: <span class="tok-type">String</span> = <span class="tok-function">getValue</span>() <span class="tok-comment">// ✅ Swift knows to call the String version</span></code></pre></div>
+<p>However, if you write:</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> value = <span class="tok-function">getValue</span>() <span class="tok-comment">// ❌ Error: Ambiguous use of 'getValue'</span></code></pre></div>
+<p>Swift will throw a <strong>compile-time error</strong> because it cannot infer which version to use.</p>
+<hr>
+<h3 id="tip-1">💡 Tip:</h3>
+<p>To avoid ambiguity, always provide <strong>explicit type annotations</strong> when overloading methods by return type.</p>
+<hr>
+<h2 id="7-method-overriding-in-swift">🔄 7. Method Overriding in Swift</h2>
+<p><strong>Method overriding</strong> is a fundamental concept in <strong>object-oriented programming (OOP)</strong> that allows a subclass to provide a specific implementation of a method that is already defined in its superclass.</p>
+<h3 id="why-override-a-method">🧠 Why Override a Method?</h3>
+<p>You override methods to:</p>
+<ul>
+<li>Customize or extend the behavior of a superclass method.</li>
+<li>Implement polymorphism, allowing different classes to respond differently to the same method call.</li>
+</ul>
+<h3 id="how-to-override-a-method-in-swift">🛠️ How to Override a Method in Swift</h3>
+<p>In Swift, you use the <code>override</code> keyword to indicate that you&#39;re providing a new implementation of a method inherited from a superclass.</p>
+<h3 id="syntax-example">✅ Syntax Example</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Animal</span> {
+    <span class="tok-key">func</span> <span class="tok-function">makeSound</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Some generic animal sound&quot;</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">Dog</span>: <span class="tok-type">Animal</span> {
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">makeSound</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Woof!&quot;</span>)
+    }
+}
+
+<span class="tok-key">let</span> myDog = <span class="tok-type">Dog</span>()
+myDog.<span class="tok-function">makeSound</span>()  <span class="tok-comment">// Output: Woof!</span></code></pre></div>
+<h3 id="rules-of-method-overriding">🔐 Rules of Method Overriding</h3>
+<ol>
+<li>The method must be <strong>inherited</strong> from a superclass.</li>
+<li>You must use the <code>override</code> keyword.</li>
+<li>The overridden method must match the <strong>signature</strong> (name, parameters, return type) of the superclass method.</li>
+<li>You can call the superclass method using <code>super.methodName()</code> if needed.</li>
+</ol>
+<h3 id="overriding-with-super">🧩 Overriding with <code>super</code></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Bird</span>: <span class="tok-type">Animal</span> {
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">makeSound</span>() {
+        <span class="tok-key">super</span>.<span class="tok-function">makeSound</span>()  <span class="tok-comment">// Calls Animal's makeSound</span>
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Tweet!&quot;</span>)
+    }
+}</code></pre></div>
+<h3 id="preventing-overriding">🚫 Preventing Overriding</h3>
+<p>If you want to <strong>prevent</strong> a method from being overridden, use the <code>final</code> keyword:</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Animal</span> {
+    <span class="tok-key">final</span> <span class="tok-key">func</span> <span class="tok-function">makeSound</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;This sound cannot be overridden&quot;</span>)
+    }
+}</code></pre></div>
+<hr>
+<h2 id="8-multiple-inheritance">8. 🔄 Multiple Inheritance?</h2>
+<p>In Swift, <strong>Multiple Inheritance</strong> as seen in some other languages like C++ is <strong>not directly supported</strong> for classes. Swift uses <strong>single inheritance</strong> for classes, meaning a class can inherit from only <strong>one superclass</strong>.</p>
+<p>However, Swift provides a powerful alternative using <strong>protocols</strong>, which allows you to achieve similar behavior.</p>
+<hr>
+<h2 id="what-is-multiple-inheritance">🔄 What is Multiple Inheritance?</h2>
+<p>In traditional OOP languages, <strong>multiple inheritance</strong> allows a class to inherit features (methods and properties) from <strong>more than one superclass</strong>.</p>
+<h3 id="not-supported-in-swift-for-classes">❌ Not Supported in Swift for Classes</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">A</span> { }
+<span class="tok-key">class</span> <span class="tok-type">B</span> { }
+
+<span class="tok-key">class</span> <span class="tok-type">C</span>: <span class="tok-type">A</span>, <span class="tok-type">B</span> { } <span class="tok-comment">// ❌ Error: Swift does not support multiple class inheritance</span></code></pre></div>
+<hr>
+<h2 id="achieving-multiple-inheritance-via-protocols">✅ Achieving Multiple Inheritance via Protocols</h2>
+<p>Swift allows a class or struct to conform to <strong>multiple protocols</strong>, which is a flexible and safe way to simulate multiple inheritance.</p>
+<h3 id="example">🧩 Example</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Flyable</span> {
+    <span class="tok-key">func</span> <span class="tok-function">fly</span>()
+}
+
+<span class="tok-key">protocol</span> <span class="tok-type">Swimmable</span> {
+    <span class="tok-key">func</span> <span class="tok-function">swim</span>()
+}
+
+<span class="tok-key">class</span> <span class="tok-type">Duck</span>: <span class="tok-type">Flyable</span>, <span class="tok-type">Swimmable</span> {
+    <span class="tok-key">func</span> <span class="tok-function">fly</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Duck is flying&quot;</span>)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">swim</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Duck is swimming&quot;</span>)
+    }
+}</code></pre></div>
+<p>Here, <code>Duck</code> conforms to both <code>Flyable</code> and <code>Swimmable</code>, effectively inheriting behavior from multiple sources.</p>
+<hr>
+<h2 id="why-swift-avoids-multiple-class-inheritance">🧠 Why Swift Avoids Multiple Class Inheritance?</h2>
+<ul>
+<li><strong>Avoids ambiguity</strong> (e.g., diamond problem)</li>
+<li><strong>Simplifies the class hierarchy</strong></li>
+<li><strong>Encourages composition and protocol-oriented design</strong></li>
+</ul>
+<hr>
+<h2 id="best-practice">🧪 Best Practice</h2>
+<p>Use <strong>protocols + composition</strong> to build flexible and reusable components instead of relying on multiple inheritance.</p>
+<hr>
+<h3 id="provide-default-implementations-optional-but-powerful">🧙‍♂️ Provide Default Implementations (Optional but Powerful)</h3>
+<p>Swift protocols can include <strong>default implementations</strong> of their requirements using <strong>extensions</strong>. This allows types conforming to the protocol to &quot;inherit&quot; behavior without needing a class hierarchy.</p>
+<h4 id="example-1">✅ Example</h4>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Greetable</span> {
+    <span class="tok-key">func</span> <span class="tok-function">greet</span>()
+}
+
+<span class="tok-key">extension</span> <span class="tok-type">Greetable</span> {
+    <span class="tok-key">func</span> <span class="tok-function">greet</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Hello from default implementation!&quot;</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">Person</span>: <span class="tok-type">Greetable</span> {
+    <span class="tok-comment">// No need to implement `greet` unless custom behavior is needed</span>
+}
+
+<span class="tok-key">let</span> user = <span class="tok-type">Person</span>()
+user.<span class="tok-function">greet</span>()  <span class="tok-comment">// Output: Hello from default implementation!</span></code></pre></div>
+<p>This technique is especially useful for:</p>
+<ul>
+<li>Reducing boilerplate code</li>
+<li>Sharing common behavior across multiple types</li>
+<li>Building scalable and modular systems</li>
+</ul>
+<hr>
+<h2 id="9-abstract-classes">9. 🧱 Abstract Classes</h2>
+<p>In Swift, the concept of an <strong>abstract class</strong>—a class that cannot be instantiated and is meant to be subclassed—is <strong>not directly supported</strong> like in some other languages (e.g., Java or C++). However, you can <strong>simulate abstract behavior</strong> using a combination of <strong>protocols</strong> and <strong>fatalError()</strong> in base classes.
+Swift does <strong>not</strong> have a direct concept of abstract classes. You can use protocols to define abstract behavior.</p>
+<hr>
+<h2 id="simulating-abstract-classes-in-swift">🧱 Simulating Abstract Classes in Swift</h2>
+<h3 id="using-protocols">✅ Using Protocols</h3>
+<p>Protocols define a blueprint of methods, properties, and other requirements. You can use them to enforce that subclasses implement certain behavior.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Shape</span> {
+    <span class="tok-key">func</span> <span class="tok-function">area</span>() -&gt; <span class="tok-type">Double</span>
+}</code></pre></div>
+<h3 id="using-base-class-with-fatalerror">✅ Using Base Class with <code>fatalError()</code></h3>
+<p>You can create a base class that includes methods meant to be overridden. If they aren’t, calling them will crash the app—simulating abstract behavior.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">AbstractShape</span> {
+    <span class="tok-key">init</span>() {
+        <span class="tok-key">if</span> <span class="tok-function">type</span>(of: <span class="tok-key">self</span>) == <span class="tok-type">AbstractShape</span>.<span class="tok-key">self</span> {
+            <span class="tok-function">fatalError</span>(<span class="tok-string">&quot;AbstractShape cannot be instantiated directly&quot;</span>)
+        }
+    }
+<span class="tok-comment">// Or</span>
+<span class="tok-comment">/*
+    // Make initializer unavailable to prevent direct instantiation
+    @available(*, unavailable, message: &quot;AbstractShape is abstract, use subclasses&quot;)
+    init() {
+        fatalError(&quot;AbstractShape cannot be instantiated directly&quot;)
+    }
+*/</span>
+    <span class="tok-key">func</span> <span class="tok-function">area</span>() -&gt; <span class="tok-type">Double</span> {
+        <span class="tok-function">fatalError</span>(<span class="tok-string">&quot;Subclasses must override area()&quot;</span>)
+    }
+}</code></pre></div>
+<h3 id="subclass-example">🧩 Subclass Example</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Circle</span>: <span class="tok-type">AbstractShape</span> {
+    <span class="tok-key">var</span> radius: <span class="tok-type">Double</span>
+
+    <span class="tok-key">init</span>(radius: <span class="tok-type">Double</span>) {
+        <span class="tok-key">self</span>.radius = radius
+    }
+
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">area</span>() -&gt; <span class="tok-type">Double</span> {
+        <span class="tok-key">return</span> <span class="tok-type">Double</span>.pi * radius * radius
+    }
+}</code></pre></div>
+<h3 id="prevent-instantiation-optional">🚫 Prevent Instantiation (Optional)</h3>
+<p>You can make the initializer <code>private</code> or <code>internal</code> to discourage direct instantiation:</p>
+<h2 id="summary">🧠 Summary</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Swift Support</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Abstract Class</td>
+<td>❌ Not directly supported</td>
+</tr>
+<tr>
+<td>Protocols</td>
+<td>✅ Preferred way to enforce behavior</td>
+</tr>
+<tr>
+<td><code>fatalError()</code></td>
+<td>✅ Used to simulate abstract methods</td>
+</tr>
+<tr>
+<td>Prevent Instantiation</td>
+<td>✅ Via initializer logic</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="explanation-4">💡 Explanation:</h3>
+<ul>
+<li>The <code>PaymentMethod</code> protocol defines the <strong>abstract behavior</strong>.</li>
+<li>Concrete classes (<code>UPIPayment</code>, <code>CreditCardPayment</code>) implement the behavior in their own way.</li>
+<li>The caller (<code>makePayment</code>) doesn’t need to know how the payment is processed — it just uses the abstract interface.</li>
+</ul>
+<hr>
+<h2 id="summary-of-oop-concepts">🧩 Summary of OOP Concepts</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Concept 🧩</th>
+<th>Description</th>
+<th>Swift Feature Used</th>
+<th>Real-World Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>🧱📦 Classes &amp; Objects</strong></td>
+<td>Blueprint and instance representing data and behavior</td>
+<td><code>class</code>, <code>init</code>, properties, methods</td>
+<td><code>Student</code>, <code>Car</code>, <code>UIViewController</code></td>
+</tr>
+<tr>
+<td><strong>🔐📦 Encapsulation</strong></td>
+<td>Hiding internal details and exposing only necessary parts</td>
+<td><code>private</code>, <code>fileprivate</code>, <code>public</code></td>
+<td><code>BankAccount</code> with hidden balance</td>
+</tr>
+<tr>
+<td><strong>🧬📱 Inheritance</strong></td>
+<td>Reusing and extending functionality from a parent class</td>
+<td><code>class</code>, <code>super</code>, <code>override</code></td>
+<td><code>Dog</code> inherits from <code>Animal</code>, <code>UIViewController</code></td>
+</tr>
+<tr>
+<td><strong>🔄💳 Polymorphism</strong></td>
+<td>One interface, many implementations</td>
+<td><code>override</code>, <code>protocol</code>, dynamic dispatch</td>
+<td><code>Shape</code> drawing, <code>PaymentMethod</code> handling</td>
+</tr>
+<tr>
+<td><strong>🧠💡 Abstraction</strong></td>
+<td>Hiding complexity behind a simplified interface</td>
+<td><code>protocol</code></td>
+<td><code>PaymentMethod</code> protocol with multiple types</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#1-classes-and-objects">1. 🧱 Classes and Objects</a><a href="#2-encapsulation">2. 🔐 Encapsulation</a><a href="#3-inheritance">3. Inheritance</a><a href="#4-polymorphism">4. Polymorphism</a><a href="#5-abstraction">5. Abstraction</a><a href="#abstraction-vs-encapsulation">Abstraction vs 🔐 Encapsulation</a><a href="#6-method-overloading-in-swift">6. Method Overloading in Swift:</a><a href="#7-method-overriding-in-swift">7. Method Overriding in Swift</a><a href="#8-multiple-inheritance">8. 🔄 Multiple Inheritance?</a><a href="#what-is-multiple-inheritance">What is Multiple Inheritance?</a><a href="#achieving-multiple-inheritance-via-protocols">Achieving Multiple Inheritance via Protocols</a><a href="#why-swift-avoids-multiple-class-inheritance">Why Swift Avoids Multiple Class Inheritance?</a><a href="#best-practice">Best Practice</a><a href="#9-abstract-classes">9. 🧱 Abstract Classes</a><a href="#simulating-abstract-classes-in-swift">Simulating Abstract Classes in Swift</a><a href="#summary">Summary</a><a href="#summary-of-oop-concepts">Summary of OOP Concepts</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="iOS/Migration/swift6-migration"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/six.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 11 min read</span></div>
+<h3><a href="../../iOS/Migration/swift6-migration/index.html">Migrating to Swift 6</a></h3>
+<div class="date"><time datetime="2025-09-12">Sep 12, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/Migration/swift6-migration" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/MemoryManagement/MemoryManagement"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/memory.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 6 min read</span></div>
+<h3><a href="../../iOS/MemoryManagement/MemoryManagement/index.html">Strong vs. Weak References in Swift</a></h3>
+<div class="date"><time datetime="2025-08-27">Aug 27, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/MemoryManagement/MemoryManagement" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/OOPS-Concepts/POP-Conccepts"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/type.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 11 min read</span></div>
+<h3><a href="../../iOS/OOPS-Concepts/POP-Conccepts/index.html">Protocol-Oriented Programming in Swift</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/OOPS-Concepts/POP-Conccepts" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../about-us/index.html">About</a><a href="../../contact-us/index.html">Contact</a><a href="../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6H6m12 0v12"/></svg></a></nav></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" data-root="../../../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protocol-Oriented Programming in Swift — JaneshSwift</title><meta name="description" content="Use protocols, composition, and extensions to share behavior across Swift types.">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/iOS/OOPS-Concepts/POP-Conccepts/"><meta property="og:title" content="Protocol-Oriented Programming in Swift — JaneshSwift"><meta property="og:description" content="Use protocols, composition, and extensions to share behavior across Swift types."><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/iOS/OOPS-Concepts/POP-Conccepts/">
+<link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Protocol-Oriented Programming in Swift","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2025-08-19","url":"https://janeshsutharios.github.io/TechBlogs/iOS/OOPS-Concepts/POP-Conccepts/","description":"Use protocols, composition, and extensions to share behavior across Swift types."}</script>
+<script src="../../../assets/catalog.js" defer></script><script src="../../../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../../../index.html#articles">Articles</a><a href="../../../topics/index.html">Topics</a><a href="../../../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../../../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.9 8.9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All articles</a>
+ <div class="meta"><a href="../../../index.html?topic=Swift#articles"><span class="tag t-Swift">Swift</span></a><time datetime="2025-08-19">Aug 19, 2025</time><span class="sep">·</span><span>11 min read</span><button type="button" class="save" data-save="iOS/OOPS-Concepts/POP-Conccepts" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></div>
+ <h1>Protocol-Oriented Programming in Swift</h1><div class="prose"><h3 id="swift-is-often-described-as-a-protocol-oriented-programming-pop-language">Swift is often described as a Protocol-Oriented Programming (POP) language.</h3>
+<p>This means Swift emphasizes the use of protocols as a fundamental way to structure and organize code, promoting flexibility and reusability.
+While Swift also supports object-oriented programming (OOP), POP is a core part of its design philosophy</p>
+<p>Here&#39;s a <strong>comprehensive set of practical examples</strong> demonstrating all key use cases for protocols in Swift, with complete implementations:</p>
+<h3 id="1-heterogeneous-collections-payment-system"><strong>1. Heterogeneous Collections (Payment System)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">PaymentMethod</span> {
+    <span class="tok-key">func</span> <span class="tok-function">process</span>(amount: <span class="tok-type">Double</span>)
+}
+
+<span class="tok-key">class</span> <span class="tok-type">CreditCard</span>: <span class="tok-type">PaymentMethod</span> {
+    <span class="tok-key">func</span> <span class="tok-function">process</span>(amount: <span class="tok-type">Double</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Charging ₹\(amount) to credit card&quot;</span>)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">UPI</span>: <span class="tok-type">PaymentMethod</span> {
+    <span class="tok-key">func</span> <span class="tok-function">process</span>(amount: <span class="tok-type">Double</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Processing UPI payment for ₹\(amount)&quot;</span>)
+    }
+}
+
+<span class="tok-key">let</span> payments: [<span class="tok-type">PaymentMethod</span>] = [<span class="tok-type">CreditCard</span>(), <span class="tok-type">UPI</span>()]
+payments.forEach { $<span class="tok-number">0</span>.<span class="tok-function">process</span>(amount: <span class="tok-number">999</span>) }</code></pre></div>
+<hr>
+<h3 id="2-dependency-injection-logger-service"><strong>2. Dependency Injection (Logger Service)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Logger</span> {
+    <span class="tok-key">func</span> <span class="tok-function">log</span>(_ message: <span class="tok-type">String</span>)
+}
+
+<span class="tok-key">class</span> <span class="tok-type">ConsoleLogger</span>: <span class="tok-type">Logger</span> {
+    <span class="tok-key">func</span> <span class="tok-function">log</span>(_ message: <span class="tok-type">String</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;[LOG] \(message)&quot;</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">ApiService</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> logger: <span class="tok-type">Logger</span>
+    
+    <span class="tok-key">init</span>(logger: <span class="tok-type">Logger</span> = <span class="tok-type">ConsoleLogger</span>()) {
+        <span class="tok-key">self</span>.logger = logger
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-function">fetchData</span>() {
+        logger.<span class="tok-function">log</span>(<span class="tok-string">&quot;Fetching data...&quot;</span>)
+    }
+}
+
+<span class="tok-key">let</span> service = <span class="tok-type">ApiService</span>()  <span class="tok-comment">// Uses ConsoleLogger by default</span></code></pre></div>
+<hr>
+<h3 id="3-type-constraints-generic-cache"><strong>3. Type Constraints (Generic Cache)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Cacheable</span>: <span class="tok-type">Codable</span> {
+    <span class="tok-key">var</span> cacheKey: <span class="tok-type">String</span> { <span class="tok-key">get</span> }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">UserProfile</span>: <span class="tok-type">Cacheable</span> {
+    <span class="tok-key">let</span> id: <span class="tok-type">String</span>
+    <span class="tok-key">var</span> cacheKey: <span class="tok-type">String</span> { <span class="tok-string">&quot;user_\(id)&quot;</span> }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">CacheManager</span>&lt;<span class="tok-type">T</span>: <span class="tok-type">Cacheable</span>&gt; {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> storage = [<span class="tok-type">String</span>: <span class="tok-type">T</span>]()
+    
+    <span class="tok-key">func</span> <span class="tok-function">cache</span>(_ item: <span class="tok-type">T</span>) {
+        storage[item.cacheKey] = item
+    }
+}</code></pre></div>
+<hr>
+<h3 id="4-protocol-composition-ui-components"><strong>4. Protocol Composition (UI Components)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Tappable</span> {
+    <span class="tok-key">func</span> <span class="tok-function">handleTap</span>()
+}
+
+<span class="tok-key">protocol</span> <span class="tok-type">Swipable</span> {
+    <span class="tok-key">func</span> <span class="tok-function">handleSwipe</span>()
+}
+
+<span class="tok-key">class</span> <span class="tok-type">ImageView</span>: <span class="tok-type">Tappable</span>, <span class="tok-type">Swipable</span> {
+    <span class="tok-key">func</span> <span class="tok-function">handleTap</span>() { <span class="tok-function">print</span>(<span class="tok-string">&quot;Image tapped&quot;</span>) }
+    <span class="tok-key">func</span> <span class="tok-function">handleSwipe</span>() { <span class="tok-function">print</span>(<span class="tok-string">&quot;Image swiped&quot;</span>) }
+}
+
+<span class="tok-key">func</span> <span class="tok-function">configure</span>(interactive: <span class="tok-type">Tappable</span> &amp; <span class="tok-type">Swipable</span>) {
+    interactive.<span class="tok-function">handleTap</span>()
+}</code></pre></div>
+<hr>
+<h3 id="5-default-implementations-renderable-views"><strong>5. Default Implementations (Renderable Views)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Renderable</span> {
+    <span class="tok-key">func</span> <span class="tok-function">render</span>()
+}
+
+<span class="tok-key">extension</span> <span class="tok-type">Renderable</span> {
+    <span class="tok-key">func</span> <span class="tok-function">render</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Default rendering logic&quot;</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">PDFDocument</span>: <span class="tok-type">Renderable</span> {}  <span class="tok-comment">// Inherits default render()</span>
+
+<span class="tok-key">class</span> <span class="tok-type">VideoPlayer</span>: <span class="tok-type">Renderable</span> {
+    <span class="tok-key">func</span> <span class="tok-function">render</span>() {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Custom video rendering&quot;</span>)
+    }
+}</code></pre></div>
+<hr>
+<h3 id="6-associated-types-repository-pattern"><strong>6. Associated Types (Repository Pattern)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Repository</span> {
+    <span class="tok-key">associatedtype</span> <span class="tok-type">T</span>
+    <span class="tok-key">func</span> <span class="tok-function">save</span>(_ item: <span class="tok-type">T</span>)
+    <span class="tok-key">func</span> <span class="tok-key">get</span>(id: <span class="tok-type">String</span>) -&gt; <span class="tok-type">T</span>?
+}
+
+<span class="tok-key">class</span> <span class="tok-type">UserRepository</span>: <span class="tok-type">Repository</span> {
+    <span class="tok-key">typealias</span> <span class="tok-type">T</span> = <span class="tok-type">User</span>
+    
+    <span class="tok-key">func</span> <span class="tok-function">save</span>(_ item: <span class="tok-type">User</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Saving user \(item.name)&quot;</span>)
+    }
+    
+    <span class="tok-key">func</span> <span class="tok-key">get</span>(id: <span class="tok-type">String</span>) -&gt; <span class="tok-type">User</span>? {
+        <span class="tok-key">return</span> <span class="tok-type">User</span>(name: <span class="tok-string">&quot;John&quot;</span>)
+    }
+}</code></pre></div>
+<hr>
+<h3 id="7-delegation-pattern-download-manager"><strong>7. Delegation Pattern (Download Manager)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">DownloadManagerDelegate</span>: <span class="tok-type">AnyObject</span> {
+    <span class="tok-key">func</span> <span class="tok-function">downloadDidFinish</span>(fileURL: <span class="tok-type">URL</span>)
+}
+
+<span class="tok-key">class</span> <span class="tok-type">DownloadManager</span> {
+    <span class="tok-key">weak</span> <span class="tok-key">var</span> delegate: <span class="tok-type">DownloadManagerDelegate</span>?
+    
+    <span class="tok-key">func</span> <span class="tok-function">startDownload</span>() {
+        delegate?.<span class="tok-function">downloadDidFinish</span>(fileURL: <span class="tok-type">URL</span>(string: <span class="tok-string">&quot;file://report.pdf&quot;</span>)!)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">ReportViewer</span>: <span class="tok-type">DownloadManagerDelegate</span> {
+    <span class="tok-key">func</span> <span class="tok-function">downloadDidFinish</span>(fileURL: <span class="tok-type">URL</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Opening downloaded file at \(fileURL)&quot;</span>)
+    }
+}</code></pre></div>
+<hr>
+<h3 id="8-conditional-conformance-premium-content"><strong>8. Conditional Conformance (Premium Content)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Premium</span> {
+    <span class="tok-key">var</span> isPremium: <span class="tok-type">Bool</span> { <span class="tok-key">get</span> }
+}
+
+<span class="tok-key">extension</span> <span class="tok-type">Array</span>: <span class="tok-type">Premium</span> <span class="tok-key">where</span> <span class="tok-type">Element</span>: <span class="tok-type">Premium</span> {
+    <span class="tok-key">var</span> isPremium: <span class="tok-type">Bool</span> {
+        contains { $<span class="tok-number">0</span>.isPremium }
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">Article</span>: <span class="tok-type">Premium</span> {
+    <span class="tok-key">var</span> isPremium: <span class="tok-type">Bool</span>
+}
+
+<span class="tok-key">let</span> articles = [<span class="tok-type">Article</span>(isPremium: <span class="tok-key">false</span>), <span class="tok-type">Article</span>(isPremium: <span class="tok-key">true</span>)]
+<span class="tok-function">print</span>(articles.isPremium)  <span class="tok-comment">// true</span></code></pre></div>
+<hr>
+<h3 id="9-testing-mocks-database"><strong>9. Testing Mocks (Database)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Database</span> {
+    <span class="tok-key">func</span> <span class="tok-function">getUsers</span>() -&gt; [<span class="tok-type">String</span>]
+}
+
+<span class="tok-key">class</span> <span class="tok-type">RealDatabase</span>: <span class="tok-type">Database</span> {
+    <span class="tok-key">func</span> <span class="tok-function">getUsers</span>() -&gt; [<span class="tok-type">String</span>] {
+        <span class="tok-key">return</span> [<span class="tok-string">&quot;Admin&quot;</span>]  <span class="tok-comment">// Real DB call</span>
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">MockDatabase</span>: <span class="tok-type">Database</span> {
+    <span class="tok-key">func</span> <span class="tok-function">getUsers</span>() -&gt; [<span class="tok-type">String</span>] {
+        <span class="tok-key">return</span> [<span class="tok-string">&quot;TestUser&quot;</span>]  <span class="tok-comment">// Fake data</span>
+    }
+}
+
+<span class="tok-key">func</span> <span class="tok-function">testUserCount</span>(database: <span class="tok-type">Database</span>) {
+    <span class="tok-key">let</span> count = database.<span class="tok-function">getUsers</span>().count
+    <span class="tok-function">assert</span>(count &gt; <span class="tok-number">0</span>)
+}</code></pre></div>
+<hr>
+<h3 id="10-error-handling-validation"><strong>10. Error Handling (Validation)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">ValidationError</span>: <span class="tok-type">LocalizedError</span> {
+    <span class="tok-key">var</span> field: <span class="tok-type">String</span> { <span class="tok-key">get</span> }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">EmailError</span>: <span class="tok-type">ValidationError</span> {
+    <span class="tok-key">let</span> field = <span class="tok-string">&quot;email&quot;</span>
+    <span class="tok-key">var</span> errorDescription: <span class="tok-type">String</span>? {
+        <span class="tok-string">&quot;Invalid \(field) format&quot;</span>
+    }
+}
+
+<span class="tok-key">func</span> <span class="tok-function">validateEmail</span>(_ email: <span class="tok-type">String</span>) <span class="tok-key">throws</span> {
+    <span class="tok-key">if</span> !email.<span class="tok-function">contains</span>(<span class="tok-string">&quot;@&quot;</span>) {
+        <span class="tok-key">throw</span> <span class="tok-type">EmailError</span>()
+    }
+}</code></pre></div>
+<hr>
+<h3 id="11-factory-pattern-themes"><strong>11. Factory Pattern (Themes)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Theme</span> {
+    <span class="tok-key">var</span> backgroundColor: <span class="tok-type">UIColor</span> { <span class="tok-key">get</span> }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">DarkTheme</span>: <span class="tok-type">Theme</span> {
+    <span class="tok-key">let</span> backgroundColor = <span class="tok-type">UIColor</span>.black
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">LightTheme</span>: <span class="tok-type">Theme</span> {
+    <span class="tok-key">let</span> backgroundColor = <span class="tok-type">UIColor</span>.white
+}
+
+<span class="tok-key">enum</span> <span class="tok-type">ThemeFactory</span> {
+    <span class="tok-key">static</span> <span class="tok-key">func</span> <span class="tok-function">create</span>(<span class="tok-key">for</span> style: <span class="tok-type">UIUserInterfaceStyle</span>) -&gt; <span class="tok-type">Theme</span> {
+        <span class="tok-key">switch</span> style {
+        <span class="tok-key">case</span> .dark: <span class="tok-key">return</span> <span class="tok-type">DarkTheme</span>()
+        <span class="tok-key">default</span>: <span class="tok-key">return</span> <span class="tok-type">LightTheme</span>()
+        }
+    }
+}</code></pre></div>
+<hr>
+<h3 id="12-property-wrappers-validation"><strong>12. Property Wrappers (Validation)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">Validatable</span> {
+    <span class="tok-key">func</span> <span class="tok-function">isValid</span>() -&gt; <span class="tok-type">Bool</span>
+}
+
+<span class="tok-attribute">@propertyWrapper</span>
+<span class="tok-key">struct</span> <span class="tok-type">Validated</span>&lt;<span class="tok-type">T</span>: <span class="tok-type">Validatable</span>&gt; {
+    <span class="tok-key">private</span> <span class="tok-key">var</span> value: <span class="tok-type">T</span>
+    
+    <span class="tok-key">var</span> wrappedValue: <span class="tok-type">T</span> {
+        <span class="tok-key">get</span> { value }
+        <span class="tok-key">set</span> { <span class="tok-key">if</span> newValue.<span class="tok-function">isValid</span>() { value = newValue } }
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">Age</span>: <span class="tok-type">Validatable</span> {
+    <span class="tok-key">let</span> value: <span class="tok-type">Int</span>
+    <span class="tok-key">func</span> <span class="tok-function">isValid</span>() -&gt; <span class="tok-type">Bool</span> { value &gt;= <span class="tok-number">18</span> }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">User</span> {
+    <span class="tok-attribute">@Validated</span> <span class="tok-key">var</span> age: <span class="tok-type">Age</span>
+}</code></pre></div>
+<hr>
+<h3 id="13-opaque-return-types-swiftui-views"><strong>13. Opaque Return Types (SwiftUI Views)</strong></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">ViewBuilder</span> {
+    <span class="tok-key">associatedtype</span> <span class="tok-type">V</span>: <span class="tok-type">View</span>
+    <span class="tok-key">func</span> <span class="tok-function">build</span>() -&gt; <span class="tok-type">V</span>
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">HomeScreenBuilder</span>: <span class="tok-type">ViewBuilder</span> {
+    <span class="tok-key">func</span> <span class="tok-function">build</span>() -&gt; <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">Text</span>(<span class="tok-string">&quot;Home&quot;</span>)
+            .<span class="tok-function">padding</span>()
+    }
+}</code></pre></div>
+<hr>
+<h3 id="key-takeaways"><strong>Key Takeaways</strong></h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><strong>Pattern</strong></th>
+<th><strong>Protocol Benefit</strong></th>
+<th><strong>When to Use</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Collections</td>
+<td>Unified interface</td>
+<td>Payment processors</td>
+</tr>
+<tr>
+<td>Dependency Injection</td>
+<td>Swappable implementations</td>
+<td>Testing, Services</td>
+</tr>
+<tr>
+<td>Generics</td>
+<td>Type-safe abstractions</td>
+<td>Repositories, Caches</td>
+</tr>
+<tr>
+<td>Default Implementations</td>
+<td>Code reuse</td>
+<td>Shared behaviors</td>
+</tr>
+<tr>
+<td>Delegation</td>
+<td>Loose coupling</td>
+<td>UIKit callbacks</td>
+</tr>
+<tr>
+<td>Associated Types</td>
+<td>Flexible generic constraints</td>
+<td>Abstract data operations</td>
+</tr>
+</tbody></table></div>
+<p><strong>Golden Rule</strong>: </p>
+<ul>
+<li>Use protocols when you need <strong>flexibility</strong> (&quot;what it can do&quot; &gt; &quot;what it is&quot;)</li>
+<li>Prefer structs for models, classes for shared state, and protocols for behavior</li>
+</ul>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#swift-is-often-described-as-a-protocol-oriented-programming-pop-language">Swift is often described as a Protocol-Oriented Programming (POP) language.</a><a href="#1-heterogeneous-collections-payment-system">1. Heterogeneous Collections (Payment System)</a><a href="#2-dependency-injection-logger-service">2. Dependency Injection (Logger Service)</a><a href="#3-type-constraints-generic-cache">3. Type Constraints (Generic Cache)</a><a href="#4-protocol-composition-ui-components">4. Protocol Composition (UI Components)</a><a href="#5-default-implementations-renderable-views">5. Default Implementations (Renderable Views)</a><a href="#6-associated-types-repository-pattern">6. Associated Types (Repository Pattern)</a><a href="#7-delegation-pattern-download-manager">7. Delegation Pattern (Download Manager)</a><a href="#8-conditional-conformance-premium-content">8. Conditional Conformance (Premium Content)</a><a href="#9-testing-mocks-database">9. Testing Mocks (Database)</a><a href="#10-error-handling-validation">10. Error Handling (Validation)</a><a href="#11-factory-pattern-themes">11. Factory Pattern (Themes)</a><a href="#12-property-wrappers-validation">12. Property Wrappers (Validation)</a><a href="#13-opaque-return-types-swiftui-views">13. Opaque Return Types (SwiftUI Views)</a><a href="#key-takeaways">Key Takeaways</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="iOS/Migration/swift6-migration"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../../assets/six.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 11 min read</span></div>
+<h3><a href="../../../iOS/Migration/swift6-migration/index.html">Migrating to Swift 6</a></h3>
+<div class="date"><time datetime="2025-09-12">Sep 12, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/Migration/swift6-migration" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/OOPS-Concepts/OOPS-Concepts"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../../assets/boxes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 26 min read</span></div>
+<h3><a href="../../../iOS/OOPS-Concepts/OOPS-Concepts/index.html">Object-Oriented Programming in Swift</a></h3>
+<div class="date"><time datetime="2025-09-05">Sep 5, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/OOPS-Concepts/OOPS-Concepts" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="iOS/MemoryManagement/MemoryManagement"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../../assets/memory.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 6 min read</span></div>
+<h3><a href="../../../iOS/MemoryManagement/MemoryManagement/index.html">Strong vs. Weak References in Swift</a></h3>
+<div class="date"><time datetime="2025-08-27">Aug 27, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="iOS/MemoryManagement/MemoryManagement" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../../about-us/index.html">About</a><a href="../../../contact-us/index.html">Contact</a><a href="../../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6H6m12 0v12"/></svg></a></nav></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>

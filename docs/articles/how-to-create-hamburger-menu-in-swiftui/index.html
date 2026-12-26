@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-root="../../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to create Hamburger Menu in SwiftUI — JaneshSwift</title><meta name="description" content="Hey Folks, In this tutorial i will show you Creating SideBar menu or hamburger menu in SwiftUI which supports Gestures as well. Video Link We will Create…">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/articles/how-to-create-hamburger-menu-in-swiftui/"><meta property="og:title" content="How to create Hamburger Menu in SwiftUI — JaneshSwift"><meta property="og:description" content="Hey Folks, In this tutorial i will show you Creating SideBar menu or hamburger menu in SwiftUI which supports Gestures as well. Video Link We will Create…"><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/articles/how-to-create-hamburger-menu-in-swiftui/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to create Hamburger Menu in SwiftUI","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2022-08-27","url":"https://janeshsutharios.github.io/TechBlogs/articles/how-to-create-hamburger-menu-in-swiftui/","description":"Hey Folks, In this tutorial i will show you Creating SideBar menu or hamburger menu in SwiftUI which supports Gestures as well. Video Link We will Create…"}</script>
+<script src="../../assets/catalog.js" defer></script><script src="../../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../../index.html#articles">Articles</a><a href="../../topics/index.html">Topics</a><a href="../../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A8.9 8.9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All articles</a>
+ <div class="meta"><a href="../../index.html?topic=SwiftUI#articles"><span class="tag t-SwiftUI">SwiftUI</span></a><time datetime="2022-08-27">Aug 27, 2022</time><span class="sep">·</span><span>7 min read</span><button type="button" class="save" data-save="articles/how-to-create-hamburger-menu-in-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></div>
+ <h1>How to create Hamburger Menu in SwiftUI</h1><div class="prose"><p>Hey Folks, In this tutorial i will show you Creating SideBar menu or hamburger menu in SwiftUI which supports Gestures as well.</p>
+<p><img loading="lazy" src="../../assets/media/2022/08/Side-Menu.001.png" alt="Hamburger Menu in iOS app"></p>
+<p><a href="https://drive.google.com/file/d/1BlXJrl2M213ApN2Hnk8GH5KxqnsIfO-8/view?usp=sharing">Video Link</a></p>
+<p>We will Create Three classes   </p>
+<ol>
+<li>DashBoardView - Which represents Dashboard of the app with Hamburger Menu.  </li>
+<li>ViewModel - For Managing SideBar flag   </li>
+<li>SideBarView- The view which invokes when we trigger Hamburger&#39;s icon</li>
+</ol>
+<h2 id="1-dashboardview-swift">1. <code>DashBoardView.swift</code></h2>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">SwiftUI</span>
+
+<span class="tok-comment">// Dashboard view with Hamburger Menu</span>
+<span class="tok-key">struct</span> <span class="tok-type">DashBoardView</span>: <span class="tok-type">View</span> {
+    <span class="tok-comment">// 1: View Model For managing sideBar flag</span>
+    <span class="tok-attribute">@StateObject</span> <span class="tok-key">var</span> viewModel = <span class="tok-type">ViewModel</span>()
+    
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        
+        <span class="tok-type">ZStack</span> {
+            <span class="tok-type">NavigationView</span> {
+                <span class="tok-type">VStack</span>(alignment:.leading) {
+                    <span class="tok-type">List</span> {
+                        <span class="tok-type">ForEach</span>((<span class="tok-number">1</span>...<span class="tok-number">130</span>), id: \.<span class="tok-key">self</span>) {
+                            <span class="tok-type">Text</span>(<span class="tok-string">&quot;Index---&gt; \($0)&quot;</span>)
+                        }
+                    }
+                }
+                .<span class="tok-function">navigationBarTitle</span>(<span class="tok-string">&quot;&quot;</span>, displayMode: .inline)
+                <span class="tok-comment">// Setup Hamburger Icon On NaviationBar</span>
+                .toolbar {
+                    <span class="tok-type">ToolbarItem</span>(placement: .navigationBarLeading) {
+                        <span class="tok-type">Button</span>(action: {
+                            <span class="tok-key">self</span>.viewModel.isMenuVisible.<span class="tok-function">toggle</span>()
+                        }, label: {
+                            <span class="tok-type">HStack</span> {
+                                <span class="tok-type">Image</span>(systemName: <span class="tok-string">&quot;sidebar.leading&quot;</span>)
+                                <span class="tok-type">Text</span>(<span class="tok-string">&quot;Home&quot;</span>).<span class="tok-function">font</span>(.headline)
+                            }
+                        })
+                        .<span class="tok-function">foregroundColor</span>(.blue) <span class="tok-comment">// You can apply colors and other modifiers too</span>
+                    }
+                }
+            }
+            
+            <span class="tok-type">SideBarView</span>()
+                .<span class="tok-function">ignoresSafeArea</span>()
+            <span class="tok-comment">// .background(Color.clear.edgesIgnoringSafeArea(Edge.Set.all))</span>
+            
+        }.<span class="tok-function">environmentObject</span>(<span class="tok-key">self</span>.viewModel)
+            .<span class="tok-function">gesture</span>(customDrag)
+    }
+    
+    <span class="tok-comment">// Adding Drag Gesture - Swipe from Left with edge of $0.location.x &lt; 200</span>
+    <span class="tok-key">var</span> customDrag: <span class="tok-key">some</span> <span class="tok-type">Gesture</span> {
+        
+        <span class="tok-key">return</span> <span class="tok-type">DragGesture</span>(minimumDistance: <span class="tok-number">5</span>)
+            .onEnded {
+                <span class="tok-key">if</span> ($<span class="tok-number">0</span>.location.x - $<span class="tok-number">0</span>.startLocation.x) &gt; <span class="tok-number">0</span> {
+                    <span class="tok-comment">//print(&quot;rRight Swipe---&gt;&quot;, $0.translation.width, self.viewModel.isLeftMenuVisible)</span>
+                    <span class="tok-key">if</span> $<span class="tok-number">0</span>.location.x &lt; <span class="tok-number">200</span> &amp;&amp; !<span class="tok-key">self</span>.viewModel.isMenuVisible {
+                        <span class="tok-comment">//print(&quot;dsdsd&quot;,$0.translation.width, $0.location, UIScreen.main.bounds.width)</span>
+                        withAnimation {
+                            <span class="tok-key">self</span>.viewModel.isMenuVisible.<span class="tok-function">toggle</span>()
+                        }
+                    }
+                } <span class="tok-key">else</span> {
+                    <span class="tok-comment">//print(&quot;Left Swipe ---&quot;)</span>
+                    <span class="tok-key">if</span> $<span class="tok-number">0</span>.translation.width &lt; -<span class="tok-number">100</span> &amp;&amp; <span class="tok-key">self</span>.viewModel.isMenuVisible {
+                        withAnimation {
+                            <span class="tok-key">self</span>.viewModel.isMenuVisible.<span class="tok-function">toggle</span>()
+                        }
+                    }
+                }
+            }
+    }
+}
+<span class="tok-key">struct</span> <span class="tok-type">ContentView_Previews</span>: <span class="tok-type">PreviewProvider</span> {
+    <span class="tok-key">static</span> <span class="tok-key">var</span> previews: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">DashBoardView</span>()
+    }
+}</code></pre></div>
+<ol>
+<li>Create <code>ZStack</code> with <code>NavigationView</code> as commonly we use to create SwiftUI View</li>
+<li>We will be using <code>toolbar</code> <code>func</code> for designing Hamburger icon on the <code>navigationBa</code>r</li>
+<li>Use <code>.ignoresSafeArea()</code> to use entire area visible for Sidebar menu</li>
+<li><code>customDrag</code> is used for enable swipe from left to invoke <code>SideBarMenu</code> where <code>if $0.location.x &lt; 200</code> defines that it will invoke drag only when finger is from <code>0 to 200 on x Axis</code></li>
+<li>To enable Left To right swipe we used <code>if ($0.location.x - $0.startLocation.x) &gt; 0 {</code><br>Entertain only when Gesture ends i.e. <code>.onEnded {</code></li>
+</ol>
+<h2 id="2-viewmodel-swift">2. ViewModel.swift</h2>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">ViewModel</span>: <span class="tok-type">ObservableObject</span> {
+    <span class="tok-comment">// Indicates Hamburgers visiblity </span>
+    <span class="tok-attribute">@Published</span> <span class="tok-key">var</span> isMenuVisible:<span class="tok-type">Bool</span> = <span class="tok-key">false</span>
+}</code></pre></div>
+<h2 id="3-sidebarmenu-swift">3. SideBarMenu.swift</h2>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">SwiftUI</span>
+<span class="tok-comment">// HamburgerView</span>
+<span class="tok-key">struct</span> <span class="tok-type">SideBarView</span>:<span class="tok-type">View</span> {
+    
+    <span class="tok-attribute">@EnvironmentObject</span> <span class="tok-key">var</span> viewModel:<span class="tok-type">ViewModel</span>
+    
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        
+        <span class="tok-type">ZStack</span> {
+            <span class="tok-key">if</span> <span class="tok-key">self</span>.viewModel.isMenuVisible {
+                <span class="tok-type">Color</span>.black.<span class="tok-function">opacity</span>(<span class="tok-number">0.3</span>)
+                    .<span class="tok-function">ignoresSafeArea</span>()
+                    .<span class="tok-function">transition</span>(.opacity)
+                <span class="tok-type">VStack</span>(alignment: .leading) {
+                    <span class="tok-type">Image</span>(systemName: <span class="tok-string">&quot;brain.head.profile&quot;</span>)
+                        .<span class="tok-function">resizable</span>()
+                        .<span class="tok-function">overlay</span>(
+                            <span class="tok-type">Circle</span>().<span class="tok-function">stroke</span>(<span class="tok-type">Color</span>.gray, lineWidth: <span class="tok-number">1</span>))
+                        .<span class="tok-function">frame</span>(width: <span class="tok-number">60</span>, height: <span class="tok-number">60</span>)
+                        .<span class="tok-function">clipShape</span>(<span class="tok-type">Circle</span>())
+                    <span class="tok-type">Text</span>(<span class="tok-string">&quot;SwiftUI Menu&quot;</span>)
+                        .<span class="tok-function">font</span>(.largeTitle)
+                    <span class="tok-type">Text</span>(<span class="tok-string">&quot;You Did It&quot;</span>)
+                        .<span class="tok-function">font</span>(.caption)
+                    <span class="tok-type">Divider</span>()
+                    
+                    <span class="tok-type">ScrollView</span> {
+                        <span class="tok-type">ForEach</span>((<span class="tok-number">1</span>...<span class="tok-number">40</span>), id: \.<span class="tok-key">self</span>) {
+                            <span class="tok-type">Text</span>(<span class="tok-string">&quot;Side Menu Index---&gt; \($0)&quot;</span>)
+                        }
+                    }
+                    <span class="tok-type">Divider</span>()
+                    <span class="tok-type">Text</span>(<span class="tok-string">&quot;bottom&quot;</span>)
+                    
+                }
+                .<span class="tok-function">padding</span>([.bottom, .top],<span class="tok-number">50</span>)
+                .<span class="tok-function">padding</span>(.leading, <span class="tok-number">20</span>)
+                .<span class="tok-function">frame</span>(maxWidth:.infinity, maxHeight: .infinity)
+                .<span class="tok-function">background</span>(<span class="tok-type">Color</span>.white)
+                .<span class="tok-function">cornerRadius</span>(<span class="tok-number">5</span>)
+                .<span class="tok-function">padding</span>(.trailing,<span class="tok-number">50</span>)
+                .<span class="tok-function">transition</span>(
+                    .<span class="tok-function">asymmetric</span>(
+                        insertion: .<span class="tok-function">move</span>(edge: .leading),
+                        removal: .<span class="tok-function">move</span>(edge: .leading)
+                    )
+                ).<span class="tok-function">zIndex</span>(<span class="tok-number">1</span>)  <span class="tok-comment">// to force keep at top </span>
+            }
+        }
+        .<span class="tok-function">frame</span>(maxWidth: .infinity, maxHeight: .infinity)
+        .<span class="tok-function">animation</span>(.<span class="tok-key">default</span>, value: <span class="tok-key">self</span>.viewModel.isMenuVisible)  <span class="tok-comment">// &lt;&lt; here !!</span>
+    }
+}</code></pre></div>
+<ol>
+<li>Here i have created a List with top header icon which most generally used in Hamburgers Menu</li>
+<li><code>if self.viewModel.isMenuVisible {</code> Indicates show menu only id flag is on</li>
+<li><code>transition(</code> is used to define asymmetric for insertion &amp; Removal</li>
+<li><code>.zIndex(1)</code> for managing item at top of hierarchy</li>
+<li>That&#39;s All :)</li>
+</ol>
+<p>Final Code is <a href="https://github.com/janeshsutharios/iOS_Tutorials/tree/main/SideBar_SwiftUI">Available here</a></p>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#1-dashboardview-swift">1. DashBoardView.swift</a><a href="#2-viewmodel-swift">2. ViewModel.swift</a><a href="#3-sidebarmenu-swift">3. SideBarMenu.swift</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="articles/async-await-with-swiftui"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/app.svg"></div>
+<div class="info"><div class="row"><span class="tag t-SwiftUI">SwiftUI</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 8 min read</span></div>
+<h3><a href="../../articles/async-await-with-swiftui/index.html">Async Await with SwiftUI</a></h3>
+<div class="date"><time datetime="2024-07-13">Jul 13, 2024</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="articles/async-await-with-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="articles/how-to-set-two-line-text-in-swiftui"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/cubes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-SwiftUI">SwiftUI</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 1 min read</span></div>
+<h3><a href="../../articles/how-to-set-two-line-text-in-swiftui/index.html">How to set two line text in SwiftUI ?</a></h3>
+<div class="date"><time datetime="2022-11-09">Nov 9, 2022</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="articles/how-to-set-two-line-text-in-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article><article class="card" data-id="articles/how-to-detect-device-orientation-in-swiftui"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/boxes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-SwiftUI">SwiftUI</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 2 min read</span></div>
+<h3><a href="../../articles/how-to-detect-device-orientation-in-swiftui/index.html">How to detect device orientation in swiftUI ?</a></h3>
+<div class="date"><time datetime="2022-10-11">Oct 11, 2022</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div></div><button type="button" class="save" data-save="articles/how-to-detect-device-orientation-in-swiftui" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#305dff"/><path d="M6 12C12.2 17.5 16 19.7 20.3 21.4C15 17.4 12 13.3 10.4 10.7C17 16.3 20.7 18.6 24.7 20.1C27 15.6 24 10.4 22.5 8C30.3 12.9 31 20.2 30.1 22.9C32 25 32.4 27.6 32.1 30C30.9 28.5 28.6 27.4 26.2 28.4C18 33 9.1 27 6.4 21C11.1 24 15.7 24.5 19.3 23.5C14 20.5 9 16.6 6 12Z" fill="#fff"/></svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../about-us/index.html">About</a><a href="../../contact-us/index.html">Contact</a><a href="../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6H6m12 0v12"/></svg></a></nav></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.3"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>
