@@ -26,16 +26,14 @@ function write(file,content){
  fs.mkdirSync(path.dirname(output),{recursive:true})
  fs.writeFileSync(output,content)
 }
-for(const name of ['style.css','site.js','stack.svg'])write('assets/'+name,fs.readFileSync('theme/'+name))
+for(const name of ['style.css','site.js','stack.svg','hammer.png'])write('assets/'+name,fs.readFileSync('theme/'+name))
 for(const id of Object.keys(artwork))write('assets/'+id+'.svg',cover(id))
-const mark=fs.readFileSync('theme/mark.svg','utf8').trim()
-write('assets/mark.svg',mark)
 write('.nojekyll','')
 const fmt=d=>new Intl.DateTimeFormat('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(d))
 const metric=a=>`<time datetime="${a.date}">${fmt(a.date)}</time><span class="sep">·</span><span>${a.minutes} min read</span>`
 const label=a=>`<span class="tag t-${a.topic}">${esc(a.subjects[0]||a.topic)}</span>`
 const save=a=>`<button type="button" class="save" data-save="${a.route}" aria-label="Save article" title="Save article" aria-pressed="false">${icon('saved')}</button>`
-const brand=root=>`<a class="brand" href="${root}index.html">${mark}<span>Janesh<span>Swift</span></span></a>`
+const brand=root=>`<a class="brand" href="${root}index.html"><img src="${root}assets/hammer.png" alt="" width="37" height="37"><span>Janesh<span>Swift</span></span></a>`
 const pageTitle='Swift & iOS Field Notes'
 function shell(route,title,body,{tab='Articles',description=homeDesc,article=null}={}){
  const root=routeToRoot(route)
@@ -50,7 +48,8 @@ function shell(route,title,body,{tab='Articles',description=homeDesc,article=nul
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${fullTitle}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}"><meta property="og:title" content="${fullTitle}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${article?'article':'website'}"><meta property="og:url" content="${canonical}">
-<link rel="icon" href="${root}assets/mark.svg?v=notes-1" type="image/svg+xml">
+<link rel="icon" href="${root}assets/hammer.png" type="image/png">
+<link rel="apple-touch-icon" href="${root}assets/hammer.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
 <link rel="stylesheet" href="${root}assets/style.css">
 ${schema?'<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>':''}

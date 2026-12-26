@@ -40,8 +40,8 @@ files={p.relative_to(docs).as_posix() for p in docs.rglob('*') if p.is_file()}
 pages={p:Page(docs/p) for p in files if p.endswith('.html')}
 errors=[]
 stats=collections.Counter()
-mark=(project/'theme/mark.svg').read_text().strip()
-assert mark and (docs/'assets/mark.svg').read_text().strip()==mark, 'Stale favicon'
+mark=(project/'theme/hammer.png').read_bytes()
+assert mark and (docs/'assets/hammer.png').read_bytes()==mark, 'Stale favicon'
 media={f for f in files if f.startswith('assets/media/')}
 used_media=set()
 for f in files:
@@ -49,7 +49,7 @@ for f in files:
     if f.endswith(('.svg','.xml')):ElementTree.parse(docs/f)
 for p,page in pages.items():
     html=(docs/p).read_text()
-    if html.count(mark)!=2 or not re.search(r'<link rel="icon" href="(?:\.\./)*assets/mark\.svg(?:\?[^"]*)?"', html):
+    if len([src for src in page.images if src.endswith('assets/hammer.png')])!=2 or any(f'rel="{rel}" href="{("../"*p.count("/"))}assets/hammer.png"' not in html for rel in ('icon','apple-touch-icon')):
         errors.append((p,'stale header, footer or favicon'))
     for src in page.images:
         if urlsplit(src).scheme or urlsplit(src).netloc:
