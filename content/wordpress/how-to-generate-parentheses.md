@@ -8,10 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/recursion/how-to-generate-parentheses/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/generate-parentheses/) Given `n` pairs of parentheses, write a function to *generate all combinations of well-formed parentheses*.  
-Example: - n = 2. **--- ["(())", "()()"]**
+[\[Question\]:](https://leetcode.com/problems/generate-parentheses/) Build every distinct balanced string you can make from `n` opening and `n` closing parentheses. Each closing parenthesis needs an earlier opening one that has not yet been matched.
 
-Approach: We can solve using backtracking / recursion
+For `n = 2`, the options are `()()` and `(())`. When building a candidate recursively, reject a prefix as soon as it has more closes than opens.
 
 ![How to generate parentheses](../../docs/assets/media/2023/08/Generate-paranthesis-recursion-backtracking-1024x933.jpg)
 

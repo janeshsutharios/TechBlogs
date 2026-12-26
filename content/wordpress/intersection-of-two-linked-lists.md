@@ -8,7 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/linkedlist/intersection-of-two-linked-lists/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/intersection-of-two-linked-lists/description/) Given the heads of two singly linked-lists `headA` and `headB`, return *the node at which the two lists intersect*. If the two linked lists have no intersection at all, return `null`.
+[\[Question\]:](https://leetcode.com/problems/intersection-of-two-linked-lists/description/) Two lists may eventually share a tail. Starting at `headA` and `headB`, find the first node reachable from both heads, or return `nil` if the paths stay separate.
+
+In Swift, compare node identity with `===`. Two nodes can both store `7` and still belong to separate lists.
 
 ![Intersection of Two Linked Lists](../../docs/assets/media/2023/07/GetIntersactionNode-LinkList-1024x998.jpg)
 

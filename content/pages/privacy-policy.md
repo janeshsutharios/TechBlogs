@@ -1,6 +1,6 @@
 ---
-title: "Privacy Policy"
-date: "2022-08-18"
+title: "Privacy policy"
+date: "2026-12-26"
 categories: []
 tags: []
 wordpress_id: 3
@@ -8,30 +8,22 @@ status: "publish"
 permalink: "/privacy-policy/"
 ---
 
-## Privacy Policy
+You can read JaneshSwift without an account. Article searches run in your browser. The blog uses no advertising scripts or analytics trackers and sets no tracking cookies.
 
-## Who we are
+## What your browser remembers
 
-Our website address is: http://janeshswift.com. is owned and maintained by Janesh Suthar. henceforth termed as “we”, “our”, “us”, or the “company” All the visitors, users, learners, contributors, teachers, and instructors are named as "users"; and the website [Janeshswift.com](../../docs/index.html) is termed as "website" everywhere in this document
+When you save an article, switch between light and dark mode, or choose a grid or list layout, the blog stores those choices in your browser’s local storage. The blog does not send them to a server.
 
-We are committed to protecting your privacy online. This privacy policy explains what information we collect from you or what information you share with us when you visit the website. We review our policy from time to time, so you are advised to check the latest version.
+You can remove a bookmark by selecting it again. Clearing site data for `janeshsutharios.github.io` removes all saved articles and preferences in that browser. It may also clear settings for other sites on the same host.
 
-As a user of [Janeshswift.com](../../docs/index.html) you must agree to have read our privacy policy before sharing any information with us. This Privacy Policy is incorporated into and subject to the Terms of Use.
+## Hosting and external links
 
-## Comments
+GitHub Pages hosts the public site. GitHub logs visitors’ IP addresses for security, even when they are signed out. See [GitHub’s hosting documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) and [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-**Suggested text:** When visitors leave comments on the site we collect the data shown in the comments form, and also the visitor’s IP address and browser user agent string to help spam detection. An anonymised string created from your email address (also called a hash) may be provided to the Gravatar service to see if you are using it. After approval of your comment, your profile picture is visible to the public in the context of your comment.
+When you follow a link to another site, that site’s privacy practices apply.
 
-## Cookies
+## Email and privacy questions
 
-**Suggested text:** If you leave a comment on our site you may opt-in to saving your name, email address and website in cookies. These are for your convenience so that you do not have to fill in your details again when you leave another comment. These cookies will last for one year.
+If you email me, I receive your email address and the details you include so I can respond. Please leave passwords, private keys and confidential code out of your message.
 
-## Embedded content from other websites
-
-**Suggested text:** Articles on this site may include embedded content (e.g. videos, images, articles, etc.). Embedded content from other websites behaves in the exact same way as if the visitor has visited the other website.
-
-These websites may collect data about you, use cookies, embed additional third-party tracking, and monitor your interaction with that embedded content, including tracking your interaction with the embedded content if you have an account and are logged in to that website.
-
-## Information correction
-
-To update or correct your personally identifiable information that we hold, you can notify us at Janesh.stack@gmail.com
+For questions about privacy or requests about an email you sent, contact Janesh Suthar at [janesh.stack@gmail.com](mailto:janesh.stack@gmail.com).

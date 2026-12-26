@@ -8,41 +8,21 @@ status: "publish"
 permalink: "/ios/dsa/string/remove-outermost-parentheses-string/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/remove-outermost-parentheses/description/) A valid parentheses string is either empty `""`, `"(" + A + ")"`, or `A + B`, where `A` and `B` are valid parentheses strings, and `+` represents string concatenation.
-
-For example, `""`, `"()"`, `"(())()"`, and `"(()(()))"` are all valid parentheses strings.
-
-Return `s` *after removing the outermost parentheses of every primitive string in the primitive decomposition of* `s`.
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/remove-outermost-parentheses/description/) Read a balanced string of parentheses from left to right. Each time the nesting depth returns to zero, one group is complete. Strip the first and last character from each group, then join the remaining pieces.
 
 ```text
-Input: s = "(()())(())"
-Output: "()()()"
-Explanation: 
-The input string is "(()())(())", with primitive decomposition "(()())" + "(())".
-After removing outer parentheses of each part, this is "()()" + "()" = "()()()".
+s = "((()))"      →    "(())"
 ```
-
-**Example 2:**
 
 ```text
-Input: s = "(()())(())(()(()))"
-Output: "()()()()(())"
-Explanation: 
-The input string is "(()())(())(()(()))", with primitive decomposition "(()())" + "(())" + "(()(()))".
-After removing outer parentheses of each part, this is "()()" + "()" + "()(())" = "()()()()(())".
+s = "()(())()"    →    "()"
 ```
-
-**Example 3:**
 
 ```text
-Input: s = "()()"
-Output: ""
-Explanation: 
-The input string is "()()", with primitive decomposition "()" + "()".
-After removing outer parentheses of each part, this is  "" + "" = "".
+s = "()()"        →    ""
 ```
+
+A group consisting of just `()` contributes no characters.
 
 ```swift
 // TC: O(n)

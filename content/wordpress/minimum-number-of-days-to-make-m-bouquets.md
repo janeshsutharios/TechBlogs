@@ -8,21 +8,14 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/minimum-number-of-days-to-make-m-bouquets/"
 ---
 
-[\[Question\]](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/description/) In an integer array `bloomDay`, an integer `m` and an integer `k`.You want to make `m` bouquets. To make a bouquet, you need to use `k` **adjacent flowers** from the garden. The garden consists of `n` flowers, the `ith` flower will bloom in the `bloomDay[i]` and then can be used in **exactly one** bouquet.
-
-Return *the minimum number of days you need to wait to be able to make* `m` *bouquets from the garden*. If it is impossible to make m bouquets return `-1`.
-
-**Example 1:**
+[\[Question\]](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/description/) A florist needs `m` bouquets, each made from a run of `k` neighboring flowers. The entry at `bloomDay[i]` tells you when flower `i` becomes available. Once picked, that flower cannot go into a second bouquet. Which day is the first one that works? Return `-1` if the garden is too small.
 
 ```text
-Input: bloomDay = [1,10,3,10,2], m = 3, k = 1
-Output: 3
-Explanation: Let us see what happened in the first three days. x means flower bloomed and _ means flower did not bloom in the garden.
-We need 3 bouquets each should contain 1 flower.
-After day 1: [x, _, _, _, _]   // we can only make one bouquet.
-After day 2: [x, _, _, _, x]   // we can only make two bouquets.
-After day 3: [x, _, x, _, x]   // we can make 3 bouquets. The answer is 3.
+bloomDay = [2, 6, 3, 5, 4], m = 2, k = 2
+earliest day = 6
 ```
+
+By day five, four flowers have opened, but the gap at index `1` leaves only one usable pair. On day six, the first four flowers can form two pairs.
 
 ```swift
 //TC: O(log(max(arr[])-min(arr[])+1) * N), where {max(arr[]) -> maximum element of the array, min(arr[]) -> minimum element of the array, N = size of the array}.

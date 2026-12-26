@@ -8,12 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/array/how-to-search-an-element-in-integer-matrix/"
 ---
 
-Question : Given an m\**n 2D sorted matrix of integers, write a program to find if the given integer exists in the matrix.*  
-The matrix has the properties below:
+Look for `target` in a rectangular grid that stays sorted even when you read straight across the end of one row into the next. All rows have the same width, and each starts with a value larger than the previous row’s last entry.
 
-1. Integers in each row are sorted from left to right.
-2. The first integer of each row is greater than the last integer of the previous row(Increasing order matrix)
-3. Column values count is equal for matrix(Symmetric matrix)
+For `[[2, 5, 7], [9, 12, 14]]`, searching for `9` succeeds at the start of the second row. Searching for `8` fails at the row boundary.
 
 **Approach #1 By removing row and col in each comparisons . Starting from the top right of matrix, move towards the bottom left in search of the target element**
 

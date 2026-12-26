@@ -8,15 +8,15 @@ status: "publish"
 permalink: "/ios/dsa/array/longest-substring-without-repeating-characters/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/longest-substring-without-repeating-characters/description/) Given a string `s`, find the length of the **longest** **substring** without repeating characters.
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/longest-substring-without-repeating-characters/description/) Find the longest uninterrupted stretch of `s` in which each character occurs just once. Return the number of characters in that stretch. An empty string gives `0`.
 
 ```text
-Input: s = "abcabxy"
-Output: 5
-Explanation: The answer is "abcxy", with the length of 5
+s = "abcabxy"
+longest stretch = "cabxy"
+length = 5
 ```
+
+The second `a` and `b` move the start of the window forward. The `c` at index two can stay.
 
 ```swift
 func lengthOfLongestSubstring(_ s: String) -> Int {

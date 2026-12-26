@@ -8,25 +8,19 @@ status: "publish"
 permalink: "/ios/dsa/string/how-to-check-isomorphic-strings/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/isomorphic-strings/description/) Given two strings `s` and `t`, *determine if they are isomorphic*.
-
-**Definition**: Two strings `s` and `t` are isomorphic if the characters in `s` can be replaced to get `t`.
-
-All occurrences of a character must be replaced with another character while preserving the order of characters. No two characters may map to the same character, but a character may map to itself.
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/isomorphic-strings/description/) Can you turn `s` into `t` with a consistent one-to-one renaming of characters? Keep the positions fixed. Every occurrence of a letter must get the same replacement, and two distinct letters cannot share a replacement. A letter may keep its own name.
 
 ```text
-Input: s = "egg", t = "add"
-Output: true
+s = "noon", t = "peep"    →    true
 ```
 
-**Example 2:**
+Here `n` maps to `p` and `o` maps to `e` throughout.
 
 ```text
-Input: s = "foo", t = "bar"
-Output: false
+s = "note", t = "peep"    →    false
 ```
+
+The second and third letters in `note` would both need to become `e`.
 
 ```swift
 // TC: O(N)

@@ -8,16 +8,15 @@ status: "publish"
 permalink: "/ios/dsa/string/check-if-string-is-rotated/"
 ---
 
-[Question]: Given two strings `s` and `goal`, return `true` *if and only if* `s` *can become* `goal` *after some number of **shifts** on* `s`.
-
-A **shift** on `s` consists of moving the leftmost character of `s` to the rightmost position.
-
-For example, if `s = "abcde"`, then it will be `"bcdea"` after one shift.
+Imagine cutting `s` in two and moving the first piece behind the second. Can any cut produce `goal`? Leaving the string unchanged also counts.
 
 ```text
-Input: s = "abcde", goal = "abced"
-Output: false
+s = "swift"
+goal = "iftsw"    →    true
+goal = "ifstw"    →    false
 ```
+
+Cutting after `sw` gives `ift` followed by `sw`. A rotation keeps the characters in their original circular order.
 
 ```swift
 // TC: O(N)

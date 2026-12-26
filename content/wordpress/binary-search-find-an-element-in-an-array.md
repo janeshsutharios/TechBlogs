@@ -8,23 +8,16 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/binary-search-find-an-element-in-an-array/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/binary-search/) Given an array of integers `nums` which is sorted in ascending order, and an integer `target`, write a function to search `target` in `nums`. If `target` exists, then return its index. Otherwise, return `-1`.  
-You must write an algorithm with `O(log n)` runtime complexity.
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/binary-search/) Look up `target` in an ascending array of distinct integers. Return its zero-based position, using `-1` for a miss. Each comparison should discard half of the remaining search range so the lookup takes `O(log n)` time.
 
 ```text
-Input: nums = [-1,0,3,5,9,12], target = 9
-Output: 4
-Explanation: 9 exists in nums and its index is 4
+nums = [-8, -2, 3, 11, 14], target = 11
+index = 3
 ```
 
-**Example 2:**
-
 ```text
-Input: nums = [-1,0,3,5,9,12], target = 2
-Output: -1
-Explanation: 2 does not exist in nums so return -1
+nums = [-8, -2, 3, 11, 14], target = 4
+index = -1
 ```
 
 ## #Approach: Dividing array into two half and search target element

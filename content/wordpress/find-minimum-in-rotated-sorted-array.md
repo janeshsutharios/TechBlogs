@@ -8,23 +8,14 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/find-minimum-in-rotated-sorted-array/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/description/) Suppose an array of length `n` sorted in ascending order is **rotated** between `1` and `n` times. For example, the array `nums = [0,1,2,4,5,6,7]` might become:
-
-`[4,5,6,7,0,1,2]` if it was rotated `4` times.
-
-`[0,1,2,4,5,6,7]` if it was rotated `7` times.
-
-Notice that **rotating** an array `[a[0], a[1], a[2], ..., a[n-1]]` 1 time results in the array `[a[n-1], a[0], a[1], a[2], ..., a[n-2]]`.  
-Given the sorted rotated array `nums` of **unique** elements, return *the minimum element of this array*.  
-You must write an algorithm that runs in `O(log n) time.`
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/description/) Find the smallest value in `nums` without scanning every entry. The values are distinct and originally ran from low to high. A rotation moves a suffix to the front, so the minimum may be at the start or at the break between two increasing runs. Aim for `O(log n)` time.
 
 ```text
-Input: nums = [3,4,5,1,2]
-Output: 1
-Explanation: The original array was [1,2,3,4,5] rotated 3 times.
+nums = [18, 23, 4, 9, 12]
+minimum = 4
 ```
+
+The drop from `23` to `4` marks the break. If the array is still in order, its first value is the answer.
 
 ```swift
 // TC: O(log(N))

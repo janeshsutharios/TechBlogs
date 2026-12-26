@@ -8,7 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/linkedlist/how-to-add-1-number-to-a-number-represented-linked-list/"
 ---
 
-[\[Question\]:](https://www.geeksforgeeks.org/add-1-number-represented-linked-list/) Number is represented in linked list such that each digit corresponds to a node in linked list. Add 1 to it. For example 1999 is represented as (1-&gt; 9-&gt; 9 -&gt; 9) and adding 1 to it should change it to (2-&gt;0-&gt;0-&gt;0)
+[\[Question\]:](https://www.geeksforgeeks.org/add-1-number-represented-linked-list/) Read the list from head to tail as the decimal digits of a number, with the most significant digit first. Increase the number by one and return the head of the updated list.
+
+For `2 → 4 → 9 → 9`, the carry travels through both nines, giving `2 → 5 → 0 → 0`. If every digit is a nine, the answer needs an extra node.
 
 ***#Approach:***
 

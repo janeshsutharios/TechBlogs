@@ -8,22 +8,16 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/find-peak-element-in-an-array/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/find-peak-element/description/) Given a **0-indexed** integer array `nums`, find a peak element, and return its index. If the array contains multiple peaks, return the index to **any of the peaks**.
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/find-peak-element/description/) Find an index where the value stands above its immediate neighbors. Assume consecutive values differ and treat a missing neighbor at either end as smaller than every array value. Any peak is acceptable. Aim for a logarithmic search.
 
 ```text
-Input: nums = [1,2,3,1]
-Output: 2
-Explanation: 3 is a peak element and your function should return the index number 2.
+nums = [3, 7, 5, 2]
+index = 1
 ```
 
-**Example 2:**
-
 ```text
-Input: nums = [1,2,1,3,5,6,4]
-Output: 5
-Explanation: Your function can return either index number 1 where the peak element is 2, or index number 5 where the peak element is 6.
+nums = [9, 2, 6, 8]
+valid indices = 0 or 3
 ```
 
 ```swift

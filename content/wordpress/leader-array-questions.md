@@ -8,20 +8,14 @@ status: "publish"
 permalink: "/ios/dsa/array/leader-array-questions/"
 ---
 
-[\[Question 1\]](https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/description/).Given an array `arr`, replace every element in that array with the greatest element among the elements to its right, and replace the last element with `-1`
+[\[Question 1\]](https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/description/) For each index, look only at the entries that follow it. Write the largest of those entries into the current position. Use `-1` at the end because there is nothing left to inspect.
 
 ```text
-Example 1::
-Input: arr = [17,18,5,4,6,1]
-Output: [18,6,6,6,1,-1]
-Explanation: 
-- index 0 --> the greatest element to the right of index 0 is index 1 (18).
-- index 1 --> the greatest element to the right of index 1 is index 4 (6).
-- index 2 --> the greatest element to the right of index 2 is index 4 (6).
-- index 3 --> the greatest element to the right of index 3 is index 4 (6).
-- index 4 --> the greatest element to the right of index 4 is index 5 (1).
-- index 5 --> there are no elements to the right of index 5, so we put -1.
+input     [5, 12, 3, 9, 2]
+output    [12, 9, 9, 2, -1]
 ```
+
+A right-to-left scan lets you reuse the maximum from the suffix you just visited.
 
 ```swift
 // TC: O(N)
@@ -48,16 +42,11 @@ let leaderArrayOutput1 = replaceElements(leaderArr1)
 print("leaderArrayOutput1 array-->", leaderArrayOutput1) [22, 12, 6, 6, 6, -1]
 ```
 
-[\[Question 2\] :](https://takeuforward.org/data-structure/leaders-in-an-array/) **Problem Statement:** Given an array, print all the elements which are leaders. A Leader is an element that is greater than all of the elements on its right side in the array
+[\[Question 2\] :](https://takeuforward.org/data-structure/leaders-in-an-array/) Which entries beat every value that follows them? These are the leaders. Start with the final entry, then keep an entry whenever it sets a new high as you scan toward the left.
 
 ```text
-Example 1:
-Input:
- arr = [4, 7, 1, 0]
-Output:
- 7 1 0
-Explanation:
- Rightmost element is always a leader. 7 and 1 are greater than the elements in their right side.
+input                       [5, 12, 3, 9, 2]
+leaders in discovery order  [2, 9, 12]
 ```
 
 ```swift

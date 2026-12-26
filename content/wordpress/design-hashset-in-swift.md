@@ -8,13 +8,13 @@ status: "publish"
 permalink: "/ios/dsa/linkedlist/design-hashset-in-swift/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/design-hashset/description/) Design a HashSet without using any built-in hash table libraries.
+[\[Question\]:](https://leetcode.com/problems/design-hashset/description/) Build `MyHashSet` for integer keys from `0` through `1_000_000` without relying on Swift’s `Set` or `Dictionary`.
 
-Implement `MyHashSet` class:
+- `add` marks a key as present. Repeating the call leaves it present.
+- `contains` reports whether the key is currently stored.
+- `remove` clears a key if it exists. Removing an absent key changes nothing.
 
-- `void add(key)` Inserts the value `key` into the HashSet.
-- `bool contains(key)` Returns whether the value `key` exists in the HashSet or not.
-- `void remove(key)` Removes the value `key` in the HashSet. If `key` does not exist in the HashSet, do nothing.
+Try adding `42` twice and removing it once. A subsequent `contains(42)` should return `false`.
 
 ```swift
 class MyHashSet {

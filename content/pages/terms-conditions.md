@@ -1,6 +1,6 @@
 ---
-title: "Terms & Conditions"
-date: "2022-08-23"
+title: "Terms & credits"
+date: "2026-12-26"
 categories: []
 tags: []
 wordpress_id: 1134
@@ -8,16 +8,20 @@ status: "publish"
 permalink: "/terms-conditions/"
 ---
 
-## Terms & Conditions
+JaneshSwift is a free, independent blog by Janesh Suthar. I share programming tutorials and worked examples for educational use. Check the assumptions in each example and test it with your own data before using it in an app.
 
-Please read these Terms and Conditions ("Terms", "Terms and Conditions") carefully before using the JaneshSwift website (https://janeshswift.com) (the "Service") operated by JaneshSwift ("us", "we", or "our").Your access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the Service.By accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.
+## Reusing material
 
-## Copyright and Trademarks
+The original TechBlogs material carries the [CC0 dedication](https://github.com/janeshsutharios/TechBlogs/blob/main/LICENSE). That dedication excludes the imported JaneshSwift posts, pages and images. For those materials, follow any license shown with the work or contact me about reuse. Rights granted by law remain unaffected.
 
-The web pages, tutorials, code snippets, graphics, diagrams, artwork and study material (referred to as "contents") are the copyrighted property of **JaneshSwift** unless you have uploaded/hosted it yourself. It is strictly prohibited to retain, reuse, reproduce or publish the contents or a portion of contents in any format, without our written consent.
+Third-party code, diagrams and other material remain subject to their own licenses. Two examples on this blog are the [Swift Algorithm Club MIT notice](../wordpress/doubly-linked-list-in-swift.md#mit-license) and the [logarithm chart credits](../wordpress/logarithms-explained.md).
 
-We use various third party logos or trademarks in our products like Tutorials Library, and Coding Ground and other hosted courses. These logos and trademarks have been taken from various technology inventors GNU, Oracle, Microsoft, SAP, IBM, Google etc. We strongly state that such logos and trademarks have no relation with us and they are property of their respective owners and they hold their copyrights.
+## Sources and trademarks
 
-## Claims of Infringement
+Links to programming exercises let you read the original problem and check its constraints. The linked publishers retain their rights in their material. A reference does not imply sponsorship or endorsement.
 
-If you find your work has been duplicated in any hosted course, text tutorials, shared tutorials, white papers or any other part of the website and you believe it constitutes copyright infringement, or your intellectual property rights are violated, please bring it to our notice us to claim for copyright or other intellectual property infringement. Kindly fill a notifying form at **Contact Us** Form.
+JaneshSwift is independent of Apple Inc. Swift, SwiftUI and Xcode are trademarks of Apple Inc. Other names and trademarks belong to their respective owners.
+
+## Credits and corrections
+
+If a credit is missing or you have a question about material on this site, email [janesh.stack@gmail.com](mailto:janesh.stack@gmail.com) with the article URL, the relevant passage or image and a link to the original work.

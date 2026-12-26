@@ -8,10 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/linkedlist/how-to-sort-linked-list-of-0s-1s-and-2s/"
 ---
 
-[\[Question\]:](https://www.geeksforgeeks.org/sort-a-linked-list-of-0s-1s-or-2s/) Given a singly linked list head sort it with with all with zeros, ones and two's  
-Example:  
-**Input:** *1 -&gt; 1 -&gt; 2 -&gt; 0 -&gt; 2 -&gt; 0 -&gt; 1 -&gt; NULL*   
-**Output:** *0 -&gt; 0 -&gt; 1 -&gt; 1 -&gt; 1 -&gt; 2 -&gt; 2 -&gt; NULL*
+[\[Question\]:](https://www.geeksforgeeks.org/sort-a-linked-list-of-0s-1s-or-2s/) The nodes of a singly linked list store only `0`, `1` or `2`. Rearrange the values so that zeros come first, followed by ones and then twos. Keep the number of occurrences of each value unchanged.
+
+For `2 → 0 → 1 → 2 → 0`, the result is `0 → 0 → 1 → 2 → 2`.
 
 ***Approach:*** Create count array which stores count of 0's, 1's and 2's occurrences. We will iterate over linked list & finds the count of each(0,1,2)   
 Create a new head named `current` and replace items with sorted order

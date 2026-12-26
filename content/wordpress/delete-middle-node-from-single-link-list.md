@@ -8,9 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/linkedlist/delete-middle-node-from-single-link-list/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/description/) You are given the `head` of a linked list. **Delete** the **middle node**, and return *the* `head` *of the modified linked list*.
+[\[Question\]:](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/description/) Remove one node from the center of a singly linked list and return the new head. With two central nodes, remove the second one. That means deleting the node at zero-based index `n / 2` using integer division.
 
-The **middle node** of a linked list of size `n` is the `⌊n / 2⌋th` node from the **start** using **0-based indexing**, where `⌊x⌋` denotes the largest integer less than or equal to `x`.
+For `2 → 5 → 8 → 9`, removing `8` leaves `2 → 5 → 9`. A one-node list becomes empty.
 
 ```swift
 func deleteMiddle(_ head: ListNode?) -> ListNode? {

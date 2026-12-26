@@ -8,12 +8,12 @@ status: "publish"
 permalink: "/ios/dsa/linkedlist/how-to-rotate-linked-list-with-k-th-places/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/rotate-list/description/) Given the `head` of a linked list, rotate the list to the right by `k` places.  
-Example: -
+[\[Question\]:](https://leetcode.com/problems/rotate-list/description/) Move the tail node to the front `k` times and return the resulting head. A full turn restores the original order, so the only shifts that matter are the remainder after dividing `k` by the list length.
 
 ```text
-Input: head = [1,2,3,4,5], k = 2
-Output: [4,5,1,2,3]
+list      3 → 6 → 9 → 12
+k         5
+result    12 → 3 → 6 → 9
 ```
 
 ***#Approach***   

@@ -8,9 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/linkedlist/how-to-delete-all-occurrences-of-a-given-key-in-a-doubly-linked-list/"
 ---
 
-[\[Question\]:](https://www.geeksforgeeks.org/delete-occurrences-given-key-doubly-linked-list/) Given a doubly linked list and a key **x**. The problem is to delete all occurrences of the given key **x** from the doubly linked list.
+[\[Question\]:](https://www.geeksforgeeks.org/delete-occurrences-given-key-doubly-linked-list/) Unlink every node containing `x` from a doubly linked list. Reconnect both directions at each gap and return the new head. The same rule applies to matches at either end and to consecutive matches.
 
-***#Approach:*** we declare two variable prevNode and nxtNode and in a loop if we finds the data value of linklist node is equals to k just break link to the node.
+Removing `4` from `4 ↔ 2 ↔ 4 ↔ 4 ↔ 7` leaves `2 ↔ 7`. Keep a reference to the next node before changing the current links.
 
 ```swift
 func deleteOccuranceInLinkedList(_ k: Int, _ list: DoublyLinkedListNode<Int>?) -> DoublyLinkedListNode<Int>? {

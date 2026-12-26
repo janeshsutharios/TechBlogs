@@ -8,8 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/how-to-add-two-numbers-in-linklist/"
 ---
 
-**[\[Question\]: -](https://leetcode.com/problems/add-two-numbers/description/) Add two numbers using the ListList in swift.   
- Ex Input: l1 = [2,4,3], l2 = [5,6,4] Output: [7,0,8] Explanation: 342 + 465 = 807.**
+[\[Question\]: -](https://leetcode.com/problems/add-two-numbers/description/) Add two numbers stored as linked lists. Each node holds a decimal digit, starting with the units digit at the head. Build the result in that same order and remember the final carry.
+
+For `8 → 5` and `7 → 6`, the numbers are `58` and `67`. Their sum is `125`, so the output list is `5 → 2 → 1`.
 
 ```swift
 //Definition for singly-linked list.

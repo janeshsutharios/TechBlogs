@@ -8,21 +8,19 @@ status: "publish"
 permalink: "/ios/dsa/array/subarray-sum-equals-k/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/subarray-sum-equals-k/description/) In an array `nums` and an integer `k`, return *the total number of subarrays whose sum equals to* `k`.
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/subarray-sum-equals-k/description/) How many nonempty, contiguous slices of `nums` add up to `k`? Count different start and end positions separately, even if two slices have the same values.
 
 ```text
-Input: nums = [1,1,1], k = 2
-Output: 2
+nums = [2, 1, 2, 1], k = 3
+count = 3
 ```
-
-**Example 2:**
 
 ```text
-Input: nums = [1,2,3], k = 3
-Output: 2
+nums = [3, -3, 3], k = 3
+count = 3
 ```
+
+In the second array, both individual threes qualify, as does the entire array.
 
 ```swift
 // TC: O(n)

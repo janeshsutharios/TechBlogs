@@ -8,7 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/how-to-reverse-string-in-swift/"
 ---
 
-[ [Question](https://leetcode.com/problems/reverse-string/) ]: Reverse a string with O(1) extra memory. The input string is given as an array of characters like ["C", "A", "R"]
+[ [Question](https://leetcode.com/problems/reverse-string/) ] Turn the contents of a Swift character array around in place, using constant extra space. The last character becomes the first, and an odd-length array keeps its middle character where it is.
+
+For `["C", "A", "R"]`, exchanging the two ends gives `["R", "A", "C"]`.
 
 ```swift
 func makeReverseArray(_ s: inout [Character]) {

@@ -8,18 +8,13 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/find-first-and-last-position-of-element-in-sorted-array/"
 ---
 
-[\[Question\]](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/description/) Given an array of integers `nums` sorted in non-decreasing order, find the starting and ending position of a given `target` value. If `target` is not found in the array, return `[-1, -1]`.You must write an algorithm with `O(log n)` runtime complexity.
-
-**Example 1:**
-
-**Input:** nums = [5,7,7,8,8,10], target = 8  
-**Output:** [3,4]
-
-**Example 2:**
+[\[Question\]](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/description/) Equal values sit together in this sorted array. Locate both ends of the run containing `target` and return their zero-based indices. Use `[-1, -1]` when there is no such run. Both searches together should take `O(log n)` time.
 
 ```text
-Input: nums = [5,7,7,8,8,10], target = 6
-Output: [-1,-1]
+nums = [2, 4, 4, 4, 9, 15]
+target = 4    →    [1, 3]
+target = 9    →    [4, 4]
+target = 7    →    [-1, -1]
 ```
 
 ```swift

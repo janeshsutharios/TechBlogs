@@ -8,22 +8,21 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/koko-eating-banana/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/koko-eating-bananas/description/) There are `n` piles of bananas, the `ith` pile has `piles[i]` bananas. The guards have gone and will come back in `h` hours.  
-Koko can decide her bananas-per-hour eating speed of `k`. Each hour, she chooses some pile of bananas and eats `k` bananas from that pile. If the pile has less than `k` bananas, she eats all of them instead and will not eat any more bananas during this hour. Koko likes to eat slowly but still wants to finish eating all the bananas before the guards return. Return *the minimum integer* `k` *such that she can eat all the bananas within* `h` *hours*.
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/koko-eating-bananas/description/) How slowly can Koko eat and still finish all the piles in `h` hours? She picks one pile each hour and eats up to `k` bananas from it. Finishing a pile early still uses the entire hour. Find the lowest whole-number speed that meets the deadline.
 
 ```text
-Input: piles = [3,6,7,11], h = 8
-Output: 4
+piles = [4, 8, 9], h = 6
+minimum speed = 4
 ```
 
-**Example 2:**
+At four bananas per hour the piles take one, two and three hours. Slowing down to three would take eight hours.
 
 ```text
-Input: piles = [30,11,23,4,20], h = 5
-Output: 30
+piles = [4, 8, 9], h = 3
+minimum speed = 9
 ```
+
+With just one hour per pile, Koko has to finish even the largest pile in a single sitting.
 
 ```swift
 // TC: O(n log k)

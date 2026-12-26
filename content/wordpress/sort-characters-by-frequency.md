@@ -8,11 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/string/sort-characters-by-frequency/"
 ---
 
-[Questions]: Given a string `s`, sort it in **decreasing order** based on the **frequency** of the characters. for example "tree" so ee has highest appearance hence answer will be eert
+Group identical characters in `s`, then arrange those groups from most frequent to least frequent. You may choose the order of groups with equal counts. Keep every character in the output.
 
-Return *the sorted string*. If there are multiple answers, return *any of them*  
-**Input:** s = "tree"  
-**Output:** "eert"
+In `banana`, there are three `a` characters, two `n` characters, and a single `b`. The result is `aaannb`.
 
 ```swift
 // TC: O(N)

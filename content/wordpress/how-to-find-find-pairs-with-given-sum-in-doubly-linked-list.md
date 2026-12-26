@@ -8,13 +8,13 @@ status: "publish"
 permalink: "/ios/dsa/linkedlist/how-to-find-find-pairs-with-given-sum-in-doubly-linked-list/"
 ---
 
-[\[Question\]:](https://www.geeksforgeeks.org/find-pairs-given-sum-doubly-linked-list/) Given a sorted doubly linked list of positive distinct elements, Find pairs in a doubly-linked list whose sum is equal to given value k, without using any extra space?
+[\[Question\]:](https://www.geeksforgeeks.org/find-pairs-given-sum-doubly-linked-list/) Find every pair of nodes whose values add up to `k`. The doubly linked list holds distinct positive numbers in ascending order. Use a fixed amount of working memory.
 
-***#Approach.*** Using two pointer
+For `1 ↔ 3 ↔ 4 ↔ 6 ↔ 8` and `k = 9`, the pairs are `(1, 8)` and `(3, 6)`.
 
-1. Initialize two pointer variables, Initialize **first** with the start of the doubly linked list i.e; **firstPointer=head** and initialize **second** with the last node of the doubly linked list i.e; **secondPointer=lastNode**.
-2. If current sum of **first** and **second** is less than k, then we move **first** in forward direction. If current sum of **first** and **second** element is greater than k, then we move **second** in backward direction.
-3. Loop termination conditions are also different from arrays. The loop terminates when two pointers cross each other (**secondPointer**.next = **firstPointer**), or they become the same (**firstPointer** == secondPointer).
+**Two pointers**
+
+Start at opposite ends. A sum below `k` needs a larger left value, so advance the left pointer. A sum above `k` needs a smaller right value, so step the right pointer back. On a match, record the pair and move both pointers inward. Stop when they meet or pass each other.
 
 ```swift
 func pairSumEqualK( _ head: DoublyLinkedListNode<Int>?, _ k: Int) {

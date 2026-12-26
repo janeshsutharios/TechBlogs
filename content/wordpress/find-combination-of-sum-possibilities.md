@@ -8,8 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/find-combination-of-sum-possibilities/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/combination-sum/) In a distinct array a target integer `target`, return *a list of all **unique combinations** of*  `candidate`  
-**Input:** candidates = [2,3,6,7], target = 7 **Output:** [[2,2,3],[7]]
+[\[Question\]:](https://leetcode.com/problems/combination-sum/) Which groups of values from `candidates` add up to `target`? The candidates are distinct positive numbers. You may choose the same value repeatedly, but rearranging the same choices should never produce another answer.
+
+With candidates `[3, 4, 5]` and target `12`, the three answers are `[3, 3, 3, 3]`, `[3, 4, 5]` and `[4, 4, 4]`.
 
 ```swift
 func seqCombinationWithSumK(ind: Int,

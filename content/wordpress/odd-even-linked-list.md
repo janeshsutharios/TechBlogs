@@ -8,18 +8,14 @@ status: "publish"
 permalink: "/ios/dsa/linkedlist/odd-even-linked-list/"
 ---
 
-[\[Question\]](https://leetcode.com/problems/odd-even-linked-list/description/) Given the `head` of a singly linked list, group all the nodes with odd indices together followed by the nodes with even indices, and return *the reordered list*.
-
-The **first** node is considered **odd**, and the **second** node is **even**, and so on.
-
-You must solve the problem in `O(1)` extra space complexity and `O(n)` time complexity.
-
-**Example 1:**
+[\[Question\]](https://leetcode.com/problems/odd-even-linked-list/description/) Rewire a singly linked list so positions `1, 3, 5, …` come first, followed by positions `2, 4, 6, …`. Count from one and preserve the order within each group. The value stored in a node has no bearing on its group.
 
 ```text
-Input: head = [1,2,3,4,5]
-Output: [1,3,5,2,4]
+before    8 → 3 → 6 → 9 → 4
+after     8 → 6 → 4 → 3 → 9
 ```
+
+Use a single pass and a fixed number of pointers, for `O(n)` time and `O(1)` extra space.
 
 ```swift
 func oddEvenList(_ head: ListNode?) -> ListNode? {

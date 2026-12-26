@@ -8,8 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/array/find-longest-consecutive-sequence/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/longest-consecutive-sequence/description/) Given an unsorted array of integers nums, return the length of the longest consecutive elements sequence. You must write an algorithm that runs in O(n) time.  
-Example: I/P = [200,4,2,1,3,100].. Output-&gt; 4 because 1,2,3,4 is largest consecutive.
+[\[Question\]:](https://leetcode.com/problems/longest-consecutive-sequence/description/) How many distinct consecutive integers can you collect from `nums`? Their positions in the input can be far apart. Count each value once and aim for `O(n)` time.
+
+For `[14, 8, 12, 10, 9, 9, 11]`, the run from `8` through `12` has length `5`. The second `9` adds nothing, and `13` is missing.
 
 ```swift
 // Question: Find longest consecutive in an array

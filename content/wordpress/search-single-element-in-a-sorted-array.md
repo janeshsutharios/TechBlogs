@@ -8,16 +8,14 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/search-single-element-in-a-sorted-array/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/single-element-in-a-sorted-array/description/) You are given a sorted array consisting of only integers where every element appears exactly twice, except for one element which appears exactly once.  
-Return *the single element that appears only once*.  
-Your solution must run in `O(log n)` time and `O(1)` space.
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/single-element-in-a-sorted-array/description/) Every value in this sorted array has a matching neighbor except one. Find the unpaired value in `O(log n)` time using only a constant amount of extra memory.
 
 ```text
-Input: nums = [1,1,2,3,3,4,4,8,8]
-Output: 2
+nums = [2, 2, 5, 5, 7, 11, 11]
+unpaired value = 7
 ```
+
+Notice where the pairs start. Before `7`, the first member of each pair sits at an even index. After `7`, each pair starts at an odd index.
 
 ```swift
 // Approach #1 using reduce

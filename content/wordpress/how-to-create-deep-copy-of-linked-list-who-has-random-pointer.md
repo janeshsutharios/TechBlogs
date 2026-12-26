@@ -8,13 +8,15 @@ status: "publish"
 permalink: "/ios/dsa/linkedlist/how-to-create-deep-copy-of-linked-list-who-has-random-pointer/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/copy-list-with-random-pointer/) Create a [**deep copy**](https://en.wikipedia.org/wiki/Object_copying#Deep_copy) of the linked list. which consist of exactly `n` **fresh new** nodes, where each new node has its value set to the value of its corresponding original node. Both the `next` and `random` pointer of the new nodes should point to new nodes in the copied list such that the pointers in the original list and copied list represent the same list state. **None of the pointers in the new list should point to nodes in the original list**.
+[\[Question\]:](https://leetcode.com/problems/copy-list-with-random-pointer/) Make a [**deep copy**](https://en.wikipedia.org/wiki/Object_copying#Deep_copy) of a list whose nodes have two links. `next` gives the traversal order, while `random` can point anywhere in the list, including back to the same node. Keep missing links as `nil`.
 
-For example, if there are two nodes `X` and `Y` in the original list, where `X.random --> Y`, then for the corresponding two nodes `x` and `y` in the copied list, `x.random --> y`.
+Each original node needs its own new counterpart, even when two values match. After copying, changing an original node must have no effect on the new list.
 
 ```text
-Input: head = [[7,null],[13,0],[11,4],[10,2],[1,0]]// with next & random pointers
-Output: head  [[7,null],[13,0],[11,4],[10,2],[1,0]]
+Original     A(8) → B(8) → C(3)
+Copy         D(8) → E(8) → F(3)
+Random links A → C, B → A, C → nil
+Copied links D → F, E → D, F → nil
 ```
 
 ```swift

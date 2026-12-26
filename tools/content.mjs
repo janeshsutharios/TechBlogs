@@ -123,7 +123,7 @@ export function render(article,root,icon){
     let url=href.replaceAll('&amp;','&')
     const label=this.parser.parseInline(tokens)
     if(!url) return label
-    if(url.startsWith('../wordpress/')) url=root+'articles/'+url.slice(13,-3)+'/index.html'
+    if(url.startsWith('../wordpress/')) url=root+'articles/'+url.slice(13).replace(/\.md(?=#|$)/,'/index.html')
     else if(url.startsWith('../../docs/'))url=root+url.slice(11)
     else if(/^https?:\/\/(?:www\.)?janeshswift\.com\/?$/i.test(url))url=root+'index.html'
     else if(url.startsWith('https://janeshsutharios.github.io/TechBlogs/')){

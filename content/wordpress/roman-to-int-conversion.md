@@ -8,22 +8,14 @@ status: "publish"
 permalink: "/ios/dsa/string/roman-to-int-conversion/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/roman-to-integer/description/) Convert Roman number into Int, Roman numerals are represented by seven different symbols: `I`, `V`, `X`, `L`, `C`, `D` and `M`.
+[\[Question\]:](https://leetcode.com/problems/roman-to-integer/description/) Read a Roman numeral as an integer. Most symbols add to the total. A smaller symbol immediately before a larger one is subtracted, as in `IX` for nine.
 
 ```text
-Symbol       Value
-I             1
-V             5
-X             10
-L             50
-C             100
-D             500
-M             1000
+symbol    I   V   X   L    C    D     M
+value     1   5   10  50   100  500   1000
 ```
 
-Example  
- III = 3   
-IV = 4
+For `XLII`, the first two symbols contribute `40` and the last two add `2`, giving `42`.
 
 ```swift
 // TC: O(N)

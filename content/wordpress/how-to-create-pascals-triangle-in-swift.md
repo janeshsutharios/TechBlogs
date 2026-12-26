@@ -8,7 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/how-to-create-pascals-triangle-in-swift/"
 ---
 
-[ [Link](https://leetcode.com/problems/pascals-triangle/) ] In **Pascal's triangle**, each element is the sum of the two numbers directly above it.
+[ [Link](https://leetcode.com/problems/pascals-triangle/) ] Generate the first `numRows` rows of Pascal’s triangle. Start with `[1]` and put a `1` at each edge of the following rows. For an interior position, add the two entries that flank it in the row above.
+
+For example, `[1, 3, 3, 1]` leads to `[1, 4, 6, 4, 1]`.
 
 ```swift
 func generate(_ numRows: Int) -> [[Int]] {

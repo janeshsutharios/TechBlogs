@@ -8,7 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/how-to-check-balanced-parenthesis-in-swift/"
 ---
 
-[ [Question](https://leetcode.com/problems/valid-parentheses/) ]: Check if the given string has balanced parenthesis **`//Example 1: // //Input: s = "()" //Output: true //Example 2: // //Input: s = "[](){}" //Output: true //Example 3: // //Input: s = "(}" //Output: false`**
+[ [Question](https://leetcode.com/problems/valid-parentheses/) ] Check whether the brackets in a string close in the correct order. Every `)`, `]` or `}` must match the most recent unclosed opener. At the end there should be no unmatched brackets.
+
+`{[()]}` passes. `([)]` fails when `)` arrives because `[` is still open.
 
 ```swift
 func isValid(_ s: String) -> Bool {

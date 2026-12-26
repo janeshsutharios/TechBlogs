@@ -29,7 +29,7 @@ A thoughtfully organized collection of blog articles, tutorials, and resources c
 
 * **content/github/iOS/** contains the original TechBlogs articles.
 * **content/wordpress/** contains the imported articles and metadata in Markdown.
-* **content/pages/** holds the original WordPress page conversions.
+* **content/pages/** holds the page content, including the current privacy notice and terms.
 * **theme/** and **tools/** provide the presentation, rendering, and validation code.
 * **docs/** contains the generated GitHub Pages site and the images in **docs/assets/media/**.
 
@@ -51,4 +51,4 @@ The original iOS articles are generated at both the directory URL and its siblin
 
 ### License
 
-The original TechBlogs material retains its [CC0 notice](LICENSE). Imported JaneshSwift articles, pages, and images retain their existing notices and are excluded from that dedication. See the [original terms](content/pages/terms-conditions.md). The bundled Marked parser retains its own license.
+The original TechBlogs material retains its [CC0 notice](LICENSE). Imported JaneshSwift articles, pages, and images retain their existing notices and are excluded from that dedication. See the [terms and credits](content/pages/terms-conditions.md). The [doubly linked list example](content/wordpress/doubly-linked-list-in-swift.md#mit-license) includes the Swift Algorithm Club MIT notice. The bundled Marked parser retains its own license.

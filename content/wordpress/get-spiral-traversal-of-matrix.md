@@ -8,9 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/array/get-spiral-traversal-of-matrix/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/spiral-matrix/description/) Given a Matrix, print the given matrix in spiral order.  
-**Input:** matrix = [[1,2,3],[4,5,6],[7,8,9]]   
-**Output:** [1,2,3,6,9,8,7,4,5]
+[\[Question\]:](https://leetcode.com/problems/spiral-matrix/description/) Trace a clockwise path through the grid, starting in the upper-left corner. After each lap, shrink the boundaries and continue on the next inner layer. Visit each cell once.
+
+In the drawing below, the outer lap ends at `4`. The only remaining cell is `5`, which completes the traversal.
 
 ![Follow the outer cells clockwise from 1 through 2, 3, 6, 9, 8, 7 and 4, then visit the center 5.](../../docs/assets/media/figures/spiral-traversal.svg)
 

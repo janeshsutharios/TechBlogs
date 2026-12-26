@@ -8,7 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/array/how-to-remove-all-occurrence-of-certain-number/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/remove-element/description/) Given an integer array `nums` and an integer `k`, remove all occurrences of `k` in `nums` [**in-place**](https://en.wikipedia.org/wiki/In-place_algorithm). The order of the elements may be changed. Then return *the* count after removal
+[\[Question\]:](https://leetcode.com/problems/remove-element/description/) Remove every copy of `k` from `nums` with an [**in-place**](https://en.wikipedia.org/wiki/In-place_algorithm) update. Move the values you keep to the front and return their count. Their order is flexible, and callers will ignore everything past the new length.
+
+For `[8, 2, 8, 5, 8]` with `k = 8`, return `2`. The first two slots can now hold `2` and `5`.
 
 ## Approach:
 

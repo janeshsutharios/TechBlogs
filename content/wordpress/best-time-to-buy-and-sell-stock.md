@@ -8,7 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/array/best-time-to-buy-and-sell-stock/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) In an array of prices where prices[i] is the price of a given stock on an ith day. You want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock. Return the maximum profit you can achieve from this transaction. If you cannot achieve any profit, return 0.
+[\[Question\]:](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) Choose one day to buy a share and a later day to sell it. The prices are listed in time order. Find the biggest possible gain, or return `0` if skipping the trade is best.
+
+With `[9, 3, 8, 2, 6]`, buying at `3` and selling at `8` earns `5`. The lower price of `2` comes too late to use that sale.
 
 ## Approach #1
 

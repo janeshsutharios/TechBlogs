@@ -8,11 +8,12 @@ status: "publish"
 permalink: "/ios/dsa/linkedlist/remove-nth-node-from-end-of-linkedlist/"
 ---
 
-[Question]: Given the `head` of a linked list, remove the `nth` node from the end of the list and return its head.
+Count backward from the tail, starting at one. Unlink the node you reach on count `n` and return the head of the remaining list. Removing the first node means the head itself changes.
 
 ```text
-Input: head = [1,2,3,4,5], n = 4
-Output: [1,3,4,5]
+list      5 → 8 → 4 → 6
+n         2
+result    5 → 8 → 6
 ```
 
 ## #Approach Two pointer

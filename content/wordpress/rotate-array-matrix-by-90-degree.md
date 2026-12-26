@@ -8,9 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/array/rotate-array-matrix-by-90-degree/"
 ---
 
-[\[Question\] :](https://leetcode.com/problems/rotate-image/description/) Given a 2D matrix, your task is to rotate the matrix 90 degrees clockwise.  
-Input: - [[1, 2, 3], [4, 5, 6], [7, 8, 9]]  
-Output - [[7, 4, 1], [8, 5, 2], [9, 6, 3]]
+[\[Question\] :](https://leetcode.com/problems/rotate-image/description/) Turn a square grid a quarter turn clockwise in place. Track the top row as you go. Its entries should finish in the rightmost column, in the same order from top to bottom.
+
+In the diagram, `1` moves from the upper left to the upper right, while the center value `5` stays put.
 
 ![After a clockwise quarter turn, the row 1, 2, 3 becomes the rightmost column from top to bottom.](../../docs/assets/media/figures/clockwise-rotation.svg)
 

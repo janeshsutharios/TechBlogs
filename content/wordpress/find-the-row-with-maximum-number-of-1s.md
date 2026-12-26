@@ -8,7 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/find-the-row-with-maximum-number-of-1s/"
 ---
 
-[\[Question\]:](https://www.geeksforgeeks.org/find-the-row-with-maximum-number-1s/) Given a boolean 2D array, where each row is sorted. Find the row with the maximum number of 1s.
+[\[Question\]:](https://www.geeksforgeeks.org/find-the-row-with-maximum-number-1s/) Each row of this binary grid starts with any zeros and ends with any ones. Return the zero-based index of the row with the most ones. If rows tie, use the first one.
+
+In the `4 × 4` example below, the first `1` in each row marks the point where counting can begin.
 
 ```swift
 func rowWithMax1s(_ mat: [[Int]]) ->Int {

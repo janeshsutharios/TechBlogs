@@ -8,8 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/array/find-next-lexicographically-greater-permutation/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/next-permutation/description/) A **permutation** of an array of integers is an arrangement of its members into a sequence or linear order.  
-For example, for `array = [1,2,3]`, the following are all the permutations of `arr`ay: `[1,2,3], [1,3,2], [2, 1, 3], [2, 3, 1], [3,1,2], [3,2,1]`
+[\[Question\]:](https://leetcode.com/problems/next-permutation/description/) Treat the numbers as a sequence to be read from left to right. Rearrange them in place to get the very next sequence in dictionary order. If the current sequence is already last, wrap back to the smallest one.
+
+For `[2, 6, 4]`, the next arrangement is `[4, 2, 6]`. Starting instead at `[6, 4, 2]` brings you back to `[2, 4, 6]`.
 
 ```swift
 // TC: O(2N)

@@ -8,18 +8,16 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/split-array-largest-sum/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/split-array-largest-sum/description/) Given an integer array `nums` and an integer `k`, split `nums` into `k` non-empty subarrays such that the largest sum of any subarray is **minimized**. Return *the minimized largest sum of the split*.
-
-A **subarray** is a contiguous part of the array.
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/split-array-largest-sum/description/) Place `k - 1` cuts in a list of nonnegative numbers. Each of the resulting `k` pieces must contain at least one entry, and the original order stays fixed. Add up each piece and find the lowest possible value for the largest of those sums.
 
 ```text
-Input: nums = [7,2,5,10,8], k = 2
-Output: 18
-Explanation: There are four ways to split nums into two subarrays.
-The best way is to split it into [7,2,5] and [10,8], where the largest sum among the two subarrays is only 18.
+nums = [4, 6, 3, 8, 2], k = 2
+split = [4, 6, 3] | [8, 2]
+sums = 13 and 10
+answer = 13
 ```
+
+Moving the cut one place left gives the same maximum. Moving it farther toward either end makes the larger sum grow.
 
 ```swift
 // TC: O(Nlog(N))

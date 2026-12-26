@@ -8,23 +8,21 @@ status: "publish"
 permalink: "/ios/dsa/array/how-to-find-maximum-product-subarray/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/maximum-product-subarray/description/) Given an integer array `nums`, find a subarray that has the largest product, and return *the product*. The test cases are generated so that the answer will fit in a **32-bit** integer.
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/maximum-product-subarray/description/) Choose a nonempty stretch of neighboring entries in `nums` and multiply them together. Return the best product you can obtain. Assume it fits in a signed 32-bit integer.
 
 ```text
-Input: nums = [2,3,-2,4]
-Output: 6
-Explanation: [2,3] has the largest product 6.
+nums = [-3, 2, -4, 0, 5]
+maximum product = 24
 ```
 
-**Example 2:**
+A negative running product can become the largest one when the next value is also negative.
 
 ```text
-Input: nums = [-2,0,-1]
-Output: 0
-Explanation: The result cannot be 2, because [-2,-1] is not a subarray.
+nums = [-3, 0, -4]
+maximum product = 0
 ```
+
+Here every stretch connecting the two negative numbers includes the zero.
 
 ```swift
 // TC: O(N)

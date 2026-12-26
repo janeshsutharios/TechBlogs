@@ -8,14 +8,13 @@ status: "publish"
 permalink: "/ios/dsa/linkedlist/how-to-reverse-a-linked-list-in-groups-of-given-size/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/reverse-nodes-in-k-group/) Given the `head` of a linked list, reverse the nodes of the list `k` at a time, and return *the updated list*. `k` is a positive integer and is less than or equal to the length of the linked list. If the number of nodes is not a multiple of `k` then left-out nodes, in the end, should remain as it is.
+[\[Question\]:](https://leetcode.com/problems/reverse-nodes-in-k-group/) Reverse consecutive groups of `k` nodes by changing their links. Keep each value in its original node. When the final group is shorter than `k`, leave that tail in its original order. Assume `k` is positive and no larger than the list length.
 
-Criteria: Don't alter the values in the list's nodes, only nodes themselves may be changed.  
-Example:-   
-**Input***: 1-&gt;2-&gt;3-&gt;4-&gt;5-&gt;6-&gt;7-&gt;8-&gt;NULL, K = 3*   
-**Output***: 3-&gt;2-&gt;1-&gt;6-&gt;5-&gt;4-&gt;8-&gt;7-&gt;NULL*
+For `k = 3`, the list `2 → 4 → 6 → 8 → 10 → 12 → 14 → 16` becomes `6 → 4 → 2 → 12 → 10 → 8 → 14 → 16`.
 
-***Approach#*** Recursive solution. curr node points to k+1 now reverse the nodes with the subset.
+**Recursive approach**
+
+First check that a complete group exists. Recurse on the remaining list, then attach the current group in reverse order to the head returned by that call.
 
 ```swift
 func reverseKGroup(_ head: ListNode?, _ k: Int) -> ListNode? {

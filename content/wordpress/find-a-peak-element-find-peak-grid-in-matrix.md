@@ -8,20 +8,17 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/find-a-peak-element-find-peak-grid-in-matrix/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/find-a-peak-element-ii/description/) A **peak** element in a 2D matrix is an element that is **strictly greater** than all of its **adjacent** neighbour's to the left, right, top, and bottom.
+[\[Question\]:](https://leetcode.com/problems/find-a-peak-element-ii/description/) Find a cell higher than each of its horizontal and vertical neighbors. Ignore diagonals and treat positions beyond the grid as `-1`. The grid contains positive values, and adjacent cells always differ.
 
-Given a **0-indexed** `m x n` matrix `mat` where **no two adjacent cells are equal**, find **any** peak element `mat[i][j]` and return *the length 2 array* `[i,j]`.You may assume that the entire matrix is surrounded by an **outer perimeter** with the value `-1` in each cell.
-
-Write an algorithm that runs in `O(m log(n))` or `O(n log(m))` time. Some examples are below
+Return one qualifying `[row, column]` using zero-based indices. For `m` rows and `n` columns, aim for `O(m log n)` or `O(n log m)` work.
 
 ```text
-Input: mat = [[1,4],[3,2]]
-Output: [0,1]
-Explanation: Both 3 and 4 are peak elements so [1,0] and [0,1] are both acceptable answers.
-Input: mat = [[10,20,15],[21,30,14],[7,16,32]]
-Output: [1,1]
-Explanation: Both 30 and 32 are peak elements so [1,1] and [2,2] are both acceptable answers.
+mat = [[3,  8, 5],
+       [6, 12, 7]]
+peak = [1, 1]
 ```
+
+The value `12` beats `8` above it, `6` on the left and `7` on the right.
 
 ```swift
 // TC: M*log(N).

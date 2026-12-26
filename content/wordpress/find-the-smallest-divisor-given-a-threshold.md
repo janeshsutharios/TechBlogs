@@ -8,18 +8,15 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/find-the-smallest-divisor-given-a-threshold/"
 ---
 
-[\[Question\]](https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/) Given an array of integers `nums` and an integer `threshold`, we will choose a positive integer `divisor`, divide all the array by it, and sum the division's result. Find the **smallest** `divisor` such that the result mentioned above is less than or equal to `threshold`.
-
-Each result of the division is rounded to the nearest integer greater than or equal to that element. (For example: `7/3 = 3` and `10/2 = 5`).
-
-**Example 1:**
+[\[Question\]](https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/) Choose a positive whole number `d`. Divide each value in `nums` by `d`, round each quotient up separately, then add those rounded values. What is the first divisor that brings the total down to `threshold` or lower?
 
 ```text
-Input: nums = [1,2,5,9], threshold = 6
-Output: 5
-Explanation: We can get a sum to 17 (1+2+5+9) if the divisor is 1. 
-If the divisor is 4 we can get a sum of 7 (1+1+2+3) and if the divisor is 5 the sum will be 5 (1+1+1+2).
+nums = [4, 8, 13], threshold = 6
+d = 4   →   1 + 2 + 4 = 7
+d = 5   →   1 + 2 + 3 = 6
 ```
+
+The answer is `5`. Every smaller divisor produces a total at least as large as the one for `4`.
 
 ```swift
 // TC: O(N⋅log⁡M)

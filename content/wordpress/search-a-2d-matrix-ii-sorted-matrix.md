@@ -8,23 +8,18 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/search-a-2d-matrix-ii-sorted-matrix/"
 ---
 
-[\[Question\] :](https://leetcode.com/problems/search-a-2d-matrix-ii/description/) Write an efficient algorithm that searches for a value `target` in an `m x n` integer matrix `matrix`. This matrix has the following properties:
-
-- Integers in each row are sorted in ascending from left to right.
-- Integers in each column are sorted in ascending from top to bottom.
-
-**Example 1:**
+[\[Question\] :](https://leetcode.com/problems/search-a-2d-matrix-ii/description/) Does `target` occur anywhere in this grid? Values increase across each row and down each column. A new row may start below the previous row’s last value.
 
 ```text
-Input: matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 5
-Output: true
+matrix = [[1, 5,  9],
+          [3, 7, 12]]
+target = 7    →    true
+target = 6    →    false
 ```
 
-***Why Binary Search is not useful for searching in unsorted arrays?***
+**Starting at the top right**
 
-The basic condition to apply Binary Search anywhere in any algorithm is that the search space should be sorted. To perform a Binary search in the 2D array, the array needs to be sorted. Here is an unsorted 2D array is given, so applying Binary Search in an unsorted array is not possible. To apply Binary Search first the 2D array needs to be sorted in any order that itself takes **(M\*N)log(M\*N)** time. So the total time complexity to search any element here is **O((M \* N) log(M \* N)) + O(N + M)** which very poor when it is compared with the time complexity of Linear Search which is just **O(N\*M)**. Therefore, Linear Search is used for searching in an unsorted array, not Binary Search.
-
-Below is the implementation for Binary search in 2D arrays:
+Compare `7` with the corner value `9`. Everything below `9` in its column is also too large, so move left to `5`. The remaining values in that row are too small, so move down to `7`. Each step eliminates a row or a column in `O(m + n)` total time.
 
 ```swift
 // TC: O(N + M)
@@ -50,21 +45,11 @@ let opSearchElement = searchMatrix2(searchMatrix, targetToSearch)
 print(" opSearchElement --- ", opSearchElement)// true
 ```
 
-**Improved Binary Search in a 2D Array:**
+**When a single binary search works**
 
-We can reduce the time by converting 2D array to 1D array. Add row one after another and search the item then convert it to 2D again.
+The next example needs a stronger ordering rule. Each new row must start above the previous row’s last value. Only then does reading the grid row by row give a sorted sequence. For the grid above, the jump from `9` to `3` breaks that rule, so use the first approach there.
 
-| 1 | 2 | 3 |
-| --- | --- | --- |
-| 4 | 5 | 6 |
-| 7 | 8 | 9 |
-
-Convert it to 1D array
-
-| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-Now apply normal binary search and get the result. Not necessary store the 1D in new array you can create it virtually by converting row, col value to 1D index vice-versa 1D to row, col value.
+For a grid with `n` columns, a virtual index `i` maps to row `i / n` and column `i % n`. This lets you search a fully ordered grid without allocating a second array.
 
 ```swift
 // Approch 2: by converring it into 1D matrix.

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en" data-root="../../"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Search a 2D Matrix II (Sorted Matrix) — JaneshSwift</title><meta name="description" content="[Question] : Write an efficient algorithm that searches for a value target in an m x n integer matrix matrix . This matrix has the following properties:…">
-<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/articles/search-a-2d-matrix-ii-sorted-matrix/"><meta property="og:title" content="Search a 2D Matrix II (Sorted Matrix) — JaneshSwift"><meta property="og:description" content="[Question] : Write an efficient algorithm that searches for a value target in an m x n integer matrix matrix . This matrix has the following properties:…"><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/articles/search-a-2d-matrix-ii-sorted-matrix/">
+<title>Search a 2D Matrix II (Sorted Matrix) — JaneshSwift</title><meta name="description" content="[Question] : Does target occur anywhere in this grid? Values increase across each row and down each column. A new row may start below the previous row’s…">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/articles/search-a-2d-matrix-ii-sorted-matrix/"><meta property="og:title" content="Search a 2D Matrix II (Sorted Matrix) — JaneshSwift"><meta property="og:description" content="[Question] : Does target occur anywhere in this grid? Values increase across each row and down each column. A new row may start below the previous row’s…"><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/articles/search-a-2d-matrix-ii-sorted-matrix/">
 <link rel="icon" href="../../assets/mark.svg?v=notes-1" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
 <link rel="stylesheet" href="../../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Search a 2D Matrix II (Sorted Matrix)","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2023-07-14","url":"https://janeshsutharios.github.io/TechBlogs/articles/search-a-2d-matrix-ii-sorted-matrix/","description":"[Question] : Write an efficient algorithm that searches for a value target in an m x n integer matrix matrix . This matrix has the following properties:…"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Search a 2D Matrix II (Sorted Matrix)","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2023-07-14","url":"https://janeshsutharios.github.io/TechBlogs/articles/search-a-2d-matrix-ii-sorted-matrix/","description":"[Question] : Does target occur anywhere in this grid? Values increase across each row and down each column. A new row may start below the previous row’s…"}</script>
 <script src="../../assets/catalog.js" defer></script><script src="../../assets/site.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,18 +22,14 @@
 <button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
 <main id="main"><div class="reading solo"><article>
  <a class="back" href="../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All articles</a>
- <div class="meta"><a href="../../index.html?topic=Algorithms#articles"><span class="tag t-Algorithms">Binary Search</span></a><time datetime="2023-07-14">Jul 14, 2023</time><span class="sep">·</span><span>5 min read</span><button type="button" class="save" data-save="articles/search-a-2d-matrix-ii-sorted-matrix" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></div>
- <h1>Search a 2D Matrix II (Sorted Matrix)</h1><div class="prose"><p><a href="https://leetcode.com/problems/search-a-2d-matrix-ii/description/">[Question] :</a> Write an efficient algorithm that searches for a value <code>target</code> in an <code>m x n</code> integer matrix <code>matrix</code>. This matrix has the following properties:</p>
-<ul>
-<li>Integers in each row are sorted in ascending from left to right.</li>
-<li>Integers in each column are sorted in ascending from top to bottom.</li>
-</ul>
-<p><strong>Example 1:</strong></p>
-<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">Input: matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 5
-Output: true</code></pre></div>
-<p><em><strong>Why Binary Search is not useful for searching in unsorted arrays?</strong></em></p>
-<p>The basic condition to apply Binary Search anywhere in any algorithm is that the search space should be sorted. To perform a Binary search in the 2D array, the array needs to be sorted. Here is an unsorted 2D array is given, so applying Binary Search in an unsorted array is not possible. To apply Binary Search first the 2D array needs to be sorted in any order that itself takes <strong>(M*N)log(M*N)</strong> time. So the total time complexity to search any element here is <strong>O((M * N) log(M * N)) + O(N + M)</strong> which very poor when it is compared with the time complexity of Linear Search which is just <strong>O(N*M)</strong>. Therefore, Linear Search is used for searching in an unsorted array, not Binary Search.</p>
-<p>Below is the implementation for Binary search in 2D arrays:</p>
+ <div class="meta"><a href="../../index.html?topic=Algorithms#articles"><span class="tag t-Algorithms">Binary Search</span></a><time datetime="2023-07-14">Jul 14, 2023</time><span class="sep">·</span><span>4 min read</span><button type="button" class="save" data-save="articles/search-a-2d-matrix-ii-sorted-matrix" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></div>
+ <h1>Search a 2D Matrix II (Sorted Matrix)</h1><div class="prose"><p><a href="https://leetcode.com/problems/search-a-2d-matrix-ii/description/">[Question] :</a> Does <code>target</code> occur anywhere in this grid? Values increase across each row and down each column. A new row may start below the previous row’s last value.</p>
+<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">matrix = [[1, 5,  9],
+          [3, 7, 12]]
+target = 7    →    true
+target = 6    →    false</code></pre></div>
+<p><strong>Starting at the top right</strong></p>
+<p>Compare <code>7</code> with the corner value <code>9</code>. Everything below <code>9</code> in its column is also too large, so move left to <code>5</code>. The remaining values in that row are too small, so move down to <code>7</code>. Each step eliminates a row or a column in <code>O(m + n)</code> total time.</p>
 <div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-comment">// TC: O(N + M)</span>
 <span class="tok-comment">// SC: O(1)</span>
 <span class="tok-key">func</span> <span class="tok-function">searchMatrix2</span>(_ matrix: [[<span class="tok-type">Int</span>]], _ target: <span class="tok-type">Int</span>) -&gt; <span class="tok-type">Bool</span> {
@@ -55,44 +51,9 @@ Output: true</code></pre></div>
 <span class="tok-key">let</span> targetToSearch = <span class="tok-number">5</span>
 <span class="tok-key">let</span> opSearchElement = <span class="tok-function">searchMatrix2</span>(searchMatrix, targetToSearch)
 <span class="tok-function">print</span>(<span class="tok-string">&quot; opSearchElement --- &quot;</span>, opSearchElement)<span class="tok-comment">// true</span></code></pre></div>
-<p><strong>Improved Binary Search in a 2D Array:</strong></p>
-<p>We can reduce the time by converting 2D array to 1D array. Add row one after another and search the item then convert it to 2D again.</p>
-<div class="wide"><table>
-<thead>
-<tr>
-<th>1</th>
-<th>2</th>
-<th>3</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>4</td>
-<td>5</td>
-<td>6</td>
-</tr>
-<tr>
-<td>7</td>
-<td>8</td>
-<td>9</td>
-</tr>
-</tbody></table></div>
-<p>Convert it to 1D array</p>
-<div class="wide"><table>
-<thead>
-<tr>
-<th>1</th>
-<th>2</th>
-<th>3</th>
-<th>4</th>
-<th>5</th>
-<th>6</th>
-<th>7</th>
-<th>8</th>
-<th>9</th>
-</tr>
-</thead>
-</table></div>
-<p>Now apply normal binary search and get the result. Not necessary store the 1D in new array you can create it virtually by converting row, col value to 1D index vice-versa 1D to row, col value.</p>
+<p><strong>When a single binary search works</strong></p>
+<p>The next example needs a stronger ordering rule. Each new row must start above the previous row’s last value. Only then does reading the grid row by row give a sorted sequence. For the grid above, the jump from <code>9</code> to <code>3</code> breaks that rule, so use the first approach there.</p>
+<p>For a grid with <code>n</code> columns, a virtual index <code>i</code> maps to row <code>i / n</code> and column <code>i % n</code>. This lets you search a fully ordered grid without allocating a second array.</p>
 <div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-comment">// Approch 2: by converring it into 1D matrix.</span>
 <span class="tok-comment">// TC: O(log N*M)</span>
 <span class="tok-comment">// SC: O(1)</span>
@@ -125,12 +86,12 @@ Output: true</code></pre></div>
 <div class="info"><div class="row"><span class="tag t-Algorithms">Binary Search</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 4 min read</span></div>
 <h3><a href="../../articles/median-of-row-wise-sorted-matrix/index.html">Median of Row Wise Sorted Matrix</a></h3>
 <div class="date"><time datetime="2023-07-15">Jul 15, 2023</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div></div><button type="button" class="save" data-save="articles/median-of-row-wise-sorted-matrix" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></article><article class="card" data-id="articles/find-the-row-with-maximum-number-of-1s"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/search.svg"></div>
-<div class="info"><div class="row"><span class="tag t-Algorithms">Binary Search</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 2 min read</span></div>
+<div class="info"><div class="row"><span class="tag t-Algorithms">Binary Search</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 3 min read</span></div>
 <h3><a href="../../articles/find-the-row-with-maximum-number-of-1s/index.html">Find the row with maximum number of 1s</a></h3>
 <div class="date"><time datetime="2023-07-14">Jul 14, 2023</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div></div><button type="button" class="save" data-save="articles/find-the-row-with-maximum-number-of-1s" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></article></div></section></main>
 <footer class="wrap footer"><div><a class="brand" href="../../index.html"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 40 40" fill="#b22222">
   <path fill-rule="evenodd" d="M11 2h24a1 1 0 0 1 1 1v25a1 1 0 0 1-1 1H11a2.5 2.5 0 0 0 0 5h23a2 2 0 0 1 0 4H11a6.5 6.5 0 0 1-6.5-6.5V8.5A6.5 6.5 0 0 1 11 2Zm-1 22h21l-6.8-11.5-5.3 8-3.1-4.5Zm3-13a3.2 3.2 0 1 0 6.4 0 3.2 3.2 0 1 0-6.4 0Z"/>
-</svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../about-us/index.html">About</a><a href="../../contact-us/index.html">Contact</a><a href="../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6H7m11 0v11"/></svg></a></nav>
-<small class="credits">JaneshSwift is an independent blog unaffiliated with Apple Inc. Swift, SwiftUI and Xcode are trademarks of Apple Inc.</small></footer>
+</svg><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../../about-us/index.html">About</a><a href="../../contact-us/index.html">Contact</a><a href="../../privacy-policy/index.html">Privacy</a><a href="../../terms-conditions/index.html">Terms &amp; credits</a><a href="../../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6H7m11 0v11"/></svg></a></nav>
+<small class="credits">JaneshSwift is an independent educational blog. Third-party material belongs to its respective owners.<br>JaneshSwift is unaffiliated with Apple Inc. Swift, SwiftUI and Xcode are trademarks of Apple Inc.</small></footer>
 <dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.25"/><path d="m15.5 15.5 5.25 5.25"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13M5.5 18.5l13-13"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
 <div role="status" id="toast"></div></body></html>

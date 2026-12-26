@@ -8,8 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/array/two-sum-problem/"
 ---
 
-[\[Question\] :](https://leetcode.com/problems/two-sum/) Given an array of integers `nums` and an integer `target`, find *indices of the two numbers* which addition equals to target.  
-Example: Input: nums = [2,7,11,15], target = 13 Output: [0,2] Explanation: Because nums[0] + nums[2] == 13, we return [0, 2].
+[\[Question\] :](https://leetcode.com/problems/two-sum/) Locate two different positions in `nums` whose values sum to `target`. Return the pair of indices. For `[8, 3, 11, 5]` and target `13`, the answer in the original array is `[0, 3]`.
+
+The first approach below sorts the array in place and reports positions in that sorted array. Use the dictionary approach when the caller needs the original indices.
 
 ## Approach #1 : Using Two pointers: -
 

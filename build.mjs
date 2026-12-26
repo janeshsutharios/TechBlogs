@@ -66,8 +66,8 @@ ${brand(root)}
 <button class="square mode" type="button" aria-label="Switch theme" title="Switch theme">${icon('moon')}${icon('sun')}</button>
 <button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav">${icon('menu')}</button></div></div></header>
 <main id="main">${body}</main>
-<footer class="wrap footer"><div>${brand(root)}<small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="${root}about-us/index.html">About</a><a href="${root}contact-us/index.html">Contact</a><a href="${root}sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub ${icon('up')}</a></nav>
-<small class="credits">JaneshSwift is an independent blog unaffiliated with Apple Inc. Swift, SwiftUI and Xcode are trademarks of Apple Inc.</small></footer>
+<footer class="wrap footer"><div>${brand(root)}<small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="${root}about-us/index.html">About</a><a href="${root}contact-us/index.html">Contact</a><a href="${root}privacy-policy/index.html">Privacy</a><a href="${root}terms-conditions/index.html">Terms &amp; credits</a><a href="${root}sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub ${icon('up')}</a></nav>
+<small class="credits">JaneshSwift is an independent educational blog. Third-party material belongs to its respective owners.<br>JaneshSwift is unaffiliated with Apple Inc. Swift, SwiftUI and Xcode are trademarks of Apple Inc.</small></footer>
 <dialog aria-label="Search articles" id="finder"><div class="field">${icon('search')}<input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close>${icon('close')}</button></div><div id="found" role="status"></div><div id="results"></div></dialog>
 <div role="status" id="toast"></div></body></html>`)
 }
@@ -153,8 +153,7 @@ for (const p of pages){
  } else if(p.name==='contact-us'){
   simple(p.route,'Contact','',`<div class="prose"><p>For questions about an article, feedback, or sponsorship inquiries, email <a href="mailto:janesh.stack@gmail.com">janesh.stack@gmail.com</a>.</p></div>`)
  } else {
-  p.body=p.body.replace(/^## .*\n/,'')
-  simple(p.route,p.title,'Archived WordPress page · '+fmt(p.date),'<div class="prose">'+render(p,'../',icon)+'</div>')
+  simple(p.route,p.title,'Updated '+fmt(p.date),'<div class="prose">'+render(p,'../',icon)+'</div>')
  }
 }
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Array.from(sitemap,s=>'<url><loc>'+esc(s)+'</loc></url>').join('\n')+'\n</urlset>')

@@ -8,20 +8,14 @@ status: "publish"
 permalink: "/ios/dsa/string/find-largest-odd-number-sequence-in-string/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/largest-odd-number-in-string/description/) In integer string Return *the **largest-valued odd** integer (as a string) that is a **non-empty substring** of* `num`*, or an empty string* `""` *if no odd integer exists*.
-
-A **substring** is a contiguous sequence of characters within a string.
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/largest-odd-number-in-string/description/) Keep a contiguous run of digits from `num` that represents the largest possible odd number. Return the digits as a string, or `""` if every digit is even.
 
 ```text
-Input: num = "52"
-Output: "5"
-Explanation: The only non-empty substrings are "5", "2", and "52". "5" is the only odd number
+num = "639820"    →    "639"
+num = "284"       →    ""
 ```
 
-input 25 - Op- 25.   
-input 4324 - Op- 43.
+The last odd digit in `639820` is `9`. Keeping every digit through that position gives the largest answer.
 
 ```swift
 // TC: O(N)

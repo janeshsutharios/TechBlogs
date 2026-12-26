@@ -8,23 +8,20 @@ status: "publish"
 permalink: "/ios/dsa/binary-search/find-kth-missing-positive-number/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/kth-missing-positive-number/description/) Given an array `arr` of positive integers sorted in a **strictly increasing order**, and an integer `k`. Return *the* `kth` ***positive** integer that is **missing** from this array.*
-
-**Example 1:**
+[\[Question\]:](https://leetcode.com/problems/kth-missing-positive-number/description/) Read the sorted, distinct values of `arr` alongside the counting numbers `1, 2, 3, …`. Each skipped positive number advances a separate counter. Which missing number brings that counter to `k`?
 
 ```text
-Input: arr = [2,3,4,7,11], k = 5
-Output: 9
-Explanation: The missing positive integers are [1,5,6,8,9,10,12,13,...]. The 5th missing positive integer is 9.
+arr = [1, 3, 6, 8], k = 3
+missing values begin with 2, 4, 5, 7
+answer = 5
 ```
-
-**Example 2:**
 
 ```text
-Input: arr = [1,2,3,4], k = 2
-Output: 6
-Explanation: The missing positive integers are [5,6,7,...]. The 2nd missing positive integer is 6.
+arr = [1, 2, 3], k = 2
+answer = 5
 ```
+
+The second example runs past the end of the array before the first gap.
 
 ```swift
 // TC: O(Nlog(N))

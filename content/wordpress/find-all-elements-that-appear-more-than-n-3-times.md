@@ -8,8 +8,9 @@ status: "publish"
 permalink: "/ios/dsa/array/find-all-elements-that-appear-more-than-n-3-times/"
 ---
 
-[\[Question\]:](https://leetcode.com/problems/majority-element-ii/description/) Given an integer array of size `n`, find all elements that appear more than `⌊ n/3 ⌋` times.  
-Example: Input = [11, 33, 33, 11, 33, 11]; Output:--// [11,33]
+[\[Question\]:](https://leetcode.com/problems/majority-element-ii/description/) Which distinct values occupy more than one third of the positions in `nums`? A value that appears exactly a third of the time falls short.
+
+In `[4, 4, 1, 4, 1, 6]`, only `4` qualifies. It appears three times, while `1` appears exactly twice.
 
 ## Approach: By using dictionary
 
