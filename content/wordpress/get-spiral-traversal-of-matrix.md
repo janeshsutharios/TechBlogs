@@ -12,7 +12,9 @@ permalink: "/ios/dsa/array/get-spiral-traversal-of-matrix/"
 **Input:** matrix = [[1,2,3],[4,5,6],[7,8,9]]   
 **Output:** [1,2,3,6,9,8,7,4,5]
 
-![Get Spiral Traversal of Matrix](../../docs/assets/media/2023/07/spiral1.jpg)
+![Follow the outer cells clockwise from 1 through 2, 3, 6, 9, 8, 7 and 4, then visit the center 5.](../../docs/assets/media/figures/spiral-traversal.svg)
+
+*Example 1 from [LeetCode 54, Spiral Matrix](https://leetcode.com/problems/spiral-matrix/description/).*
 
 ```swift
 // TC: O(MxN)

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 160" fill="none">
+    <style>
+      svg{--paper:#f8f5f0;--ink:#262528;--red:#cf3830}
+      @media(prefers-color-scheme:dark){svg{--paper:#292728;--ink:#f4ede3;--red:#f66b5d}}
+      .fine{stroke-width:1.3}
+    </style>
+    <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="var(--paper)"/>
+      <path d="M-1 1 1-1M-1 6 6-1M4 6 6 4" stroke="var(--ink)" stroke-width="1.2"/>
+    </pattern></defs>
+    <g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="225" cy="64" r="35" fill="var(--red)" stroke="none"/>
+    <path d="M94 118h195M115 65h27m-8-7h19m90-9h21m6 0h7m-149 76h66m16 0h15" class="fine"/>
+    <path d="m150 118 73-57 52 57Z" fill="var(--paper)"/>
+    <path d="m223 61 52 57h-21l-11-27-4 5Z" fill="url(#hatch)"/>
+    <path d="m110 118 70-84 67 84Z" fill="var(--paper)"/>
+    <path d="m180 34 67 84h-42l-19-46-9 12 9-26Z" fill="url(#hatch)"/>
+    <path d="m147 74 19-11-13 29 24-27m-45 45 10-13m12 9 12-15" class="fine"/></g>
+  </svg>

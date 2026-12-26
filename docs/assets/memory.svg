@@ -1,3 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 160" fill="none">
-  <defs><linearGradient id="fill" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fc888c"/><stop offset="1" stop-color="#e1536a"/></linearGradient><linearGradient id="top"><stop stop-color="white"/><stop offset="1" stop-color="#fc888c"/></linearGradient><pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".85" fill="#e1536a" opacity=".28"/></pattern></defs>
-  <rect width="384" height="160" fill="#ffe2e2"/><rect width="384" height="160" fill="url(#dot)"/><path d="M0 80H90C140 80 113 38 151 38S230 121 253 121C302 121 302 42 254 42S168 121 134 121Q111 121 93 80M292 80H384" fill="none" stroke="#e1536a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="80" r="6" fill="white" stroke="#e1536a" stroke-width="3"/><circle cx="292" cy="80" r="6" fill="white" stroke="#e1536a" stroke-width="3"/></svg>
+    <style>
+      svg{--paper:#f8f5f0;--ink:#262528;--red:#cf3830}
+      @media(prefers-color-scheme:dark){svg{--paper:#292728;--ink:#f4ede3;--red:#f66b5d}}
+      .fine{stroke-width:1.3}
+    </style>
+    <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="var(--paper)"/>
+      <path d="M-1 1 1-1M-1 6 6-1M4 6 6 4" stroke="var(--ink)" stroke-width="1.2"/>
+    </pattern></defs>
+    <g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="rotate(0 192 80)" d="M168 26v22m12-22v22m12-22v22m12-22v22m12-22v22" stroke-width="5"/><path transform="rotate(90 192 80)" d="M168 26v22m12-22v22m12-22v22m12-22v22m12-22v22" stroke-width="5"/><path transform="rotate(180 192 80)" d="M168 26v22m12-22v22m12-22v22m12-22v22m12-22v22" stroke-width="5"/><path transform="rotate(270 192 80)" d="M168 26v22m12-22v22m12-22v22m12-22v22m12-22v22" stroke-width="5"/>
+    <rect x="151" y="39" width="82" height="82" rx="5" fill="url(#hatch)"/>
+    <rect x="164" y="52" width="56" height="56" fill="var(--red)"/>
+    <path stroke="var(--paper)" d="M173 75h38m-38 10h38M186 64v32m12-32v32"/>
+    <path d="M122 59h-15m15 10H94m169 27h21m-21 11h11"/></g>
+  </svg>

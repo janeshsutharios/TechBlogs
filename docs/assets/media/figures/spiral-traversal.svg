@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="346" viewBox="0 0 680 346" role="img" aria-labelledby="title desc">
+  <title id="title">Clockwise spiral traversal</title>
+  <desc id="desc">Start at 1, move right through 2 and 3, down through 6 and 9, left through 8 and 7, up to 4, then inward to 5.</desc>
+  <style>
+    .paper { fill:#f8f5f0 }
+    text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; fill:#282528; font-weight:600 }
+    .route { stroke:#b22222; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; fill:none }
+    .cells { fill:#fff; stroke:#282528; stroke-width:2.5 }
+    .matrix { font-size:34px; text-anchor:middle }
+    .key { font-size:23px }
+    .values { font-size:26px; text-anchor:middle }
+    .rule { stroke:#d6cdc3; stroke-width:1.5 }
+    .first { fill:#b22222 }
+    .last { fill:#17695e }
+    .solid { fill:#fff }
+    .dot { fill:#d6cdc3 }
+    .inward { stroke:#17695e }
+    @media (prefers-color-scheme:dark) {
+      .paper { fill:#292728 }
+      text { fill:#f8f3ed }
+      .route { stroke:#ff8176 }
+      .cells { fill:#363334; stroke:#f8f3ed }
+      .rule { stroke:#514c4b }
+      .dot { fill:#514c4b }
+      .first { fill:#ff8176 }
+      .last { fill:#80dac9 }
+      .inward { stroke:#80dac9 }
+      .solid { fill:#211f20 }
+    }
+  </style>
+  <defs>
+    <path id="tip" d="M-6-8 3 0-6 8"/>
+    <path id="arrow" d="M-13 0H12M4-8 12 0 4 8"/>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.25" class="dot"/>
+    </pattern>
+  </defs>
+  <rect width="680" height="346" rx="16" class="paper"/>
+  <rect x="22" y="22" width="302" height="302" fill="url(#dots)"/>
+  <path class="rule" d="M345 29V317M375 67H650M375 119H650M375 171H650M375 223H650M375 275H650"/>
+  <g class="route">
+    <path d="M65 65H281V281H65V173"/>
+    <use href="#tip" transform="translate(119 65)"/>
+    <use href="#tip" transform="translate(227 65)"/>
+    <use href="#tip" transform="translate(281 119) rotate(90)"/>
+    <use href="#tip" transform="translate(281 227) rotate(90)"/>
+    <use href="#tip" transform="translate(227 281) rotate(180)"/>
+    <use href="#tip" transform="translate(119 281) rotate(180)"/>
+    <use href="#tip" transform="translate(65 227) rotate(-90)"/>
+    <g class="inward">
+      <path d="M65 173H173"/>
+      <use href="#tip" transform="translate(119 173)"/>
+    </g>
+  </g>
+  <g class="cells">
+    <circle cx="65" cy="65" r="32" class="first" stroke="none"/>
+    <circle cx="173" cy="65" r="31"/>
+    <circle cx="281" cy="65" r="31"/>
+    <circle cx="65" cy="173" r="31"/>
+    <circle cx="173" cy="173" r="32" class="last" stroke="none"/>
+    <circle cx="281" cy="173" r="31"/>
+    <circle cx="65" cy="281" r="31"/>
+    <circle cx="173" cy="281" r="31"/>
+    <circle cx="281" cy="281" r="31"/>
+  </g>
+  <g class="matrix">
+    <text x="65" y="77" class="solid">1</text><text x="173" y="77">2</text><text x="281" y="77">3</text>
+    <text x="65" y="185">4</text><text x="173" y="185" class="solid">5</text><text x="281" y="185">6</text>
+    <text x="65" y="293">7</text><text x="173" y="293">8</text><text x="281" y="293">9</text>
+  </g>
+  <text x="375" y="48" font-size="28">Visit order</text>
+  <g class="route">
+    <use href="#arrow" transform="translate(391 93)"/>
+    <use href="#arrow" transform="translate(391 145) rotate(90)"/>
+    <use href="#arrow" transform="translate(391 197) rotate(180)"/>
+    <use href="#arrow" transform="translate(391 249) rotate(-90)"/>
+    <use href="#arrow" transform="translate(391 301)" class="inward"/>
+  </g>
+  <g class="key">
+    <text x="424" y="101">Right</text><text x="424" y="153">Down</text>
+    <text x="424" y="205">Left</text><text x="424" y="257">Up</text>
+    <text x="424" y="309" class="last">Inward</text>
+  </g>
+  <g class="values">
+    <text x="550" y="102" class="first">1</text><text x="592" y="102">2</text><text x="634" y="102">3</text>
+    <text x="550" y="154">6</text><text x="592" y="154">9</text>
+    <text x="550" y="206">8</text><text x="592" y="206">7</text>
+    <text x="550" y="258">4</text>
+    <text x="550" y="310" class="last">5</text>
+  </g>
+</svg>

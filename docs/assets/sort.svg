@@ -1,3 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 160" fill="none">
-  <defs><linearGradient id="fill" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#59b6ea"/><stop offset="1" stop-color="#217ed2"/></linearGradient><linearGradient id="top"><stop stop-color="white"/><stop offset="1" stop-color="#59b6ea"/></linearGradient><pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".85" fill="#217ed2" opacity=".28"/></pattern></defs>
-  <rect width="384" height="160" fill="#d8f0fc"/><rect width="384" height="160" fill="url(#dot)"/><rect x="103" y="97" width="19" height="37" rx="5" fill="url(#fill)"/><rect x="129" y="64" width="19" height="70" rx="5" fill="url(#fill)"/><rect x="155" y="93" width="19" height="41" rx="5" fill="url(#fill)"/><rect x="181" y="43" width="19" height="91" rx="5" fill="url(#fill)"/><rect x="207" y="76" width="19" height="58" rx="5" fill="url(#fill)"/><rect x="233" y="22" width="19" height="112" rx="5" fill="url(#fill)"/><rect x="259" y="57" width="19" height="77" rx="5" fill="url(#fill)"/></svg>
+    <style>
+      svg{--paper:#f8f5f0;--ink:#262528;--red:#cf3830}
+      @media(prefers-color-scheme:dark){svg{--paper:#292728;--ink:#f4ede3;--red:#f66b5d}}
+      .fine{stroke-width:1.3}
+    </style>
+    <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="var(--paper)"/>
+      <path d="M-1 1 1-1M-1 6 6-1M4 6 6 4" stroke="var(--ink)" stroke-width="1.2"/>
+    </pattern></defs>
+    <g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M103 124h178m-159-40 73-46m-24-2 24 2-8 23"/>
+    <rect x="119" y="99" width="20" height="25" fill="var(--paper)"/><rect x="151" y="82" width="20" height="42" fill="url(#hatch)"/><rect x="183" y="66" width="20" height="58" fill="var(--paper)"/><rect x="215" y="48" width="20" height="76" fill="url(#hatch)"/><rect x="247" y="27" width="20" height="97" fill="var(--red)"/>
+    <path class="fine" d="M125 130h28m10 0h4m25 0h55"/></g>
+  </svg>

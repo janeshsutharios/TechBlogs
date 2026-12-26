@@ -1,3 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 160" fill="none">
-  <defs><linearGradient id="fill" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#709fff"/><stop offset="1" stop-color="#2357df"/></linearGradient><linearGradient id="top"><stop stop-color="white"/><stop offset="1" stop-color="#709fff"/></linearGradient><pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".85" fill="#2357df" opacity=".28"/></pattern></defs>
-  <rect width="384" height="160" fill="#dce9ff"/><rect width="384" height="160" fill="url(#dot)"/><g opacity=".48" stroke-dasharray="4 4"><path d="M-5 96L220 -19M140 171L392 39M-9 20L263 161M185 -6L393 100M67 161L363 6M-6 61L209 172" fill="none" stroke="#709fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(163 79) scale(0.84)" stroke="#173ea4" stroke-width="1.2" stroke-linejoin="round"><path fill="url(#top)" d="M-32 0L0 -17L32 0L0 17Z"/><path fill="url(#fill)" d="M-32 0L0 17V53L-32 36Z"/><path fill="#2357df" d="M32 0L0 17V53L32 36Z"/><path stroke="white" opacity=".68" d="M-32 0L0 17L32 0M0 17V53"/></g><g transform="translate(222 79) scale(0.84)" stroke="#173ea4" stroke-width="1.2" stroke-linejoin="round"><path fill="url(#top)" d="M-32 0L0 -17L32 0L0 17Z"/><path fill="url(#fill)" d="M-32 0L0 17V53L-32 36Z"/><path fill="#2357df" d="M32 0L0 17V53L32 36Z"/><path stroke="white" opacity=".68" d="M-32 0L0 17L32 0M0 17V53"/></g><g transform="translate(192 97) scale(0.84)" stroke="#173ea4" stroke-width="1.2" stroke-linejoin="round"><path fill="url(#top)" d="M-32 0L0 -17L32 0L0 17Z"/><path fill="url(#fill)" d="M-32 0L0 17V53L-32 36Z"/><path fill="#2357df" d="M32 0L0 17V53L32 36Z"/><path stroke="white" opacity=".68" d="M-32 0L0 17L32 0M0 17V53"/></g><g transform="translate(192 32) scale(0.84)" stroke="#173ea4" stroke-width="1.2" stroke-linejoin="round"><path fill="url(#top)" d="M-32 0L0 -17L32 0L0 17Z"/><path fill="url(#fill)" d="M-32 0L0 17V53L-32 36Z"/><path fill="#2357df" d="M32 0L0 17V53L32 36Z"/><path stroke="white" opacity=".68" d="M-32 0L0 17L32 0M0 17V53"/></g><path transform="translate(265 54) scale(0.82)" fill="#2357df" d="M0 -12Q1 -1 11 0Q1 1 0 12Q-1 1 -11 0Q-1 -1 0 -12"/><path transform="translate(113 97) scale(0.66)" fill="#2357df" d="M0 -12Q1 -1 11 0Q1 1 0 12Q-1 1 -11 0Q-1 -1 0 -12"/></svg>
+    <style>
+      svg{--paper:#f8f5f0;--ink:#262528;--red:#cf3830}
+      @media(prefers-color-scheme:dark){svg{--paper:#292728;--ink:#f4ede3;--red:#f66b5d}}
+      .fine{stroke-width:1.3}
+    </style>
+    <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="var(--paper)"/>
+      <path d="M-1 1 1-1M-1 6 6-1M4 6 6 4" stroke="var(--ink)" stroke-width="1.2"/>
+    </pattern></defs>
+    <g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path class="fine" d="M69 117h238m-225 5h49m45 1h64m28 0h16M101 113l16-6m129 6 25-10"/>
+    <path fill="url(#hatch)" stroke="none" d="m79 116 40-14 161-2 24 16Z"/>
+    <path fill="var(--paper)" d="M83 106 120 38l33 68c-10 14-58 14-70 0Z"/>
+    <path fill="url(#hatch)" stroke="none" d="m120 40 32 66q-7 8-26 10Z"/>
+    <path class="fine" d="m91 102 22-38m-19 38 8-14"/>
+    <g transform="translate(250 78) scale(1.15)"><g transform="translate(0 0)">
+  <path fill="var(--paper)" d="M-29-15 0-30 29-15V17L0 33-29 17Z"/>
+  <path fill="url(#hatch)" d="M0 1 29-15V17L0 33Z"/><path d="M-29-15 0 1v32M0 1l29-16"/>
+</g></g>
+    <circle fill="var(--red)" cx="182" cy="78" r="39"/>
+    <path fill="url(#hatch)" stroke="none" d="M204 46a38 38 0 0 1-54 53c39 18 69-20 54-53Z"/>
+    <path d="M153 70q4-16 21-21m-22 28v1" stroke="var(--paper)" stroke-width="3"/></g>
+  </svg>

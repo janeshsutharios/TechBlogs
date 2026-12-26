@@ -23,6 +23,24 @@ export const originals = github.map(([file,title,topic,date,art,summary])=>{
  const raw=fs.readFileSync('content/github/'+route+'.md','utf8')
  return {route,title,topic,date,art,summary,categories:[topic],tags:[],body:raw.replace(/^# [^\n]*\n/,'').replace(/^\*\*SOLID principles with Swift\*\*/,'').trim()}
 })
+// Prefer the operation an article demonstrates to generic category artwork.
+const subjectArt={LinkedList:'links',Recursion:'graph',BinarySearch:'search','Array-Strings':'array',String:'text',Math:'math',Sorting:'sort',StacksQueues:'layers',DynamicProgramming:'boxes'}
+const operations=[
+ [/peak|highest|lowest|min-max/,'peak'],
+ [/matrix|grid|triangle/,'matrix'],
+ [/reverse|rotat|rearrange|permutation|swap/,'swap'],
+ [/stack/,'layers'],
+ [/prime|divisor|gcd|sqrt|nth-root|armstrong|fibonacci|logarithm/,'math'],
+ [/sum|add-.*number|product|frequency|count-|digits/,'sum'],
+ [/sort-|sort$|stock/,'sort'],
+ [/substring|characters|anagram|parenthes/,'text'],
+ [/duplicate|missing|search-an-element|first-and-last/,'search'],
+ [/subarray|sliding-window|position|subset/,'array'],
+ [/pointer|node|hashset/,'graph']
+]
+function algorithmCover(name,categories){
+ return operations.find(([pattern])=>pattern.test(name))?.[1] || categories.map(c=>subjectArt[c]).find(Boolean) || 'type'
+}
 export function read(folder) {
  return fs.readdirSync('content/'+folder).filter(f=>f.endsWith('.md')).map(f=>{
   const [,front,body]=fs.readFileSync('content/'+folder+'/'+f,'utf8').match(/^---\n(.*?)\n---\n(.*)$/s)
@@ -34,12 +52,16 @@ export function read(folder) {
   let topic='Swift', art='type'
   if(data.permalink.includes('/dsa/')){
    topic='Algorithms'
-   const cat=data.categories.join(' ')
-   art=cat.includes('LinkedList')?'links':cat.includes('Recursion')?'graph':cat.includes('BinarySearch')?'flow':cat.includes('String')?'type':'sort'
-  } else if(/kotlin/.test(name)){topic='Kotlin';art='layers'}
+   art=algorithmCover(name,data.categories)
+  } else if(/kotlin/.test(name)){topic='Kotlin';art='type'}
   else if(/uikit|uiscrollview|scrollview-constraints|uitableview/.test(name)){topic='UIKit';art='app'}
-  else if(/swiftui|hide-tabbar/.test(name)){topic='SwiftUI';art=['app','layers','boxes','cubes'][data.wordpress_id%4]}
+  else if(/swiftui|hide-tabbar/.test(name)){topic='SwiftUI';art=/text|font/.test(name)?'text':/list|stack|tabview/.test(name)?'layers':/check|radio/.test(name)?'check':'app'}
   else if(/solid-principles/.test(name)){topic='Architecture';art='cubes'}
+  else if(/execution-time|datatask/.test(name)) art='flow'
+  else if(/string|text|documentation/.test(name)) art='text'
+  else if(/power-of-integer/.test(name)) art='math'
+  else if(/save-struct|stored-properties/.test(name)) art='memory'
+  else if(/network-api/.test(name)) art='links'
   return {...data,body,name,topic,art,route:folder==='pages'?name:'articles/'+name}
  }).filter(p=>p.status==='publish')
 }

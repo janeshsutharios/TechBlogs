@@ -12,7 +12,9 @@ permalink: "/ios/dsa/array/rotate-array-matrix-by-90-degree/"
 Input: - [[1, 2, 3], [4, 5, 6], [7, 8, 9]]  
 Output - [[7, 4, 1], [8, 5, 2], [9, 6, 3]]
 
-![Rotate array matrix by 90 degree](../../docs/assets/media/2023/07/matrix.jpeg)
+![After a clockwise quarter turn, the row 1, 2, 3 becomes the rightmost column from top to bottom.](../../docs/assets/media/figures/clockwise-rotation.svg)
+
+*Example 1 from [LeetCode 48, Rotate Image](https://leetcode.com/problems/rotate-image/description/).*
 
 ```swift
 func rotateMatrix(_ matrix: inout [[Int]]) {

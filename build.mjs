@@ -2,8 +2,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import { originals,read,render,esc,plain } from './tools/content.mjs'
-import { mark,icon } from './tools/icons.mjs'
-import { colors,cover } from './tools/art.mjs'
+import { icon } from './tools/icons.mjs'
+import { artwork,cover } from './tools/art.mjs'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const origin='https://janeshsutharios.github.io/TechBlogs/'
 const published=read('wordpress'), pages=read('pages')
@@ -27,7 +27,8 @@ function write(file,content){
  fs.writeFileSync(output,content)
 }
 for(const name of ['style.css','site.js','stack.svg'])write('assets/'+name,fs.readFileSync('theme/'+name))
-for(const id of Object.keys(colors))write('assets/'+id+'.svg',cover(id))
+for(const id of Object.keys(artwork))write('assets/'+id+'.svg',cover(id))
+const mark=fs.readFileSync('theme/mark.svg','utf8').trim()
 write('assets/mark.svg',mark)
 write('.nojekyll','')
 const fmt=d=>new Intl.DateTimeFormat('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(d))
@@ -49,7 +50,7 @@ function shell(route,title,body,{tab='Articles',description=homeDesc,article=nul
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${fullTitle}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}"><meta property="og:title" content="${fullTitle}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${article?'article':'website'}"><meta property="og:url" content="${canonical}">
-<link rel="icon" href="${root}assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="${root}assets/mark.svg?v=notes-1" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
 <link rel="stylesheet" href="${root}assets/style.css">
 ${schema?'<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>':''}
@@ -65,7 +66,8 @@ ${brand(root)}
 <button class="square mode" type="button" aria-label="Switch theme" title="Switch theme">${icon('moon')}${icon('sun')}</button>
 <button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav">${icon('menu')}</button></div></div></header>
 <main id="main">${body}</main>
-<footer class="wrap footer"><div>${brand(root)}<small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="${root}about-us/index.html">About</a><a href="${root}contact-us/index.html">Contact</a><a href="${root}sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub ${icon('up')}</a></nav></footer>
+<footer class="wrap footer"><div>${brand(root)}<small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="${root}about-us/index.html">About</a><a href="${root}contact-us/index.html">Contact</a><a href="${root}sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub ${icon('up')}</a></nav>
+<small class="credits">JaneshSwift is an independent blog unaffiliated with Apple Inc. Swift, SwiftUI and Xcode are trademarks of Apple Inc.</small></footer>
 <dialog aria-label="Search articles" id="finder"><div class="field">${icon('search')}<input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close>${icon('close')}</button></div><div id="found" role="status"></div><div id="results"></div></dialog>
 <div role="status" id="toast"></div></body></html>`)
 }
@@ -124,7 +126,7 @@ function home(){
  shell('',pageTitle,`<section class="wrap hero">
  <div><div class="eyebrow">By Janesh Suthar</div><h1>Swift &amp; iOS<br><em>Field Notes.</em></h1>
  <p>Hands-on tutorials, design patterns, and algorithms for iOS developers.</p></div>
- <img class="diagram" src="assets/stack.svg" width="590" height="370" alt="An exploded view of the layers of a Swift app"></section>
+ <img class="diagram" src="assets/stack.svg?v=lake-1" width="620" height="330" alt="A sailboat on an alpine lake at sunset"></section>
  <section class="wrap archive" id="articles">
  <div class="toolbar"><h2><span id="heading">All articles</span> <span id="count" aria-live="polite">${articles.length}</span></h2>
  <div class="controls"><label class="sort">${icon('sort')}<select id="order" aria-label="Sort articles"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="short">Shortest first</option><option value="az">Title A–Z</option></select>${icon('down')}</label>
@@ -140,8 +142,9 @@ home()
 function simple(route,title,lead,body,tab=''){
  shell(route,title,`<section class="wrap simple"><div class="eyebrow">JaneshSwift</div><h1>${esc(title)}</h1>${lead?'<p class="lead">'+lead+'</p>':''}${body}</section>`,{tab})
 }
+const topicCovers={Swift:'six',SwiftUI:'app',UIKit:'layers',Concurrency:'flow',Architecture:'cubes',Algorithms:'graph',Testing:'check',Kotlin:'type'}
 const lists=topics.map(t=>({t,items:articles.filter(a=>a.topic===t)}))
-simple('topics','Topics','Browse the collection by subject.',`<div class="topics">${lists.map(({t,items})=>`<a href="${listurl('../',t)}"><img alt="" width="134" height="86" src="../assets/${items[0].art}.svg"><span>${t}<small>${items.length} article${items.length!==1?'s':''}</small></span>${icon('arrow')}</a>`).join('')}</div>`,'Topics')
+simple('topics','Topics','Browse the collection by subject.',`<div class="topics">${lists.map(({t,items})=>`<a href="${listurl('../',t)}"><img alt="" width="134" height="86" src="../assets/${topicCovers[t]}.svg"><span>${t}<small>${items.length} article${items.length!==1?'s':''}</small></span>${icon('arrow')}</a>`).join('')}</div>`,'Topics')
 simple('sitemap','Sitemap','',lists.map(({t,items})=>`<details class="map" open><summary>${t} (${items.length})</summary>${items.map(a=>`<a href="${link('../',a)}">${esc(a.title)}</a>`).join('')}</details>`).join(''))
 for (const p of pages){
  if(['1158-2','sitemap'].includes(p.name))continue

@@ -40,10 +40,22 @@ files={p.relative_to(docs).as_posix() for p in docs.rglob('*') if p.is_file()}
 pages={p:Page(docs/p) for p in files if p.endswith('.html')}
 errors=[]
 stats=collections.Counter()
+mark=(project/'theme/mark.svg').read_text().strip()
+assert mark and (docs/'assets/mark.svg').read_text().strip()==mark, 'Stale favicon'
+media={f for f in files if f.startswith('assets/media/')}
+used_media=set()
 for f in files:
     assert Path(f).suffix.lower() in {'.html','.js','.css','.png','.jpeg','.jpg','.svg','.xml','.webp','.gif'} or f=='.nojekyll', f
     if f.endswith(('.svg','.xml')):ElementTree.parse(docs/f)
 for p,page in pages.items():
+    html=(docs/p).read_text()
+    if html.count(mark)!=2 or not re.search(r'<link rel="icon" href="(?:\.\./)*assets/mark\.svg(?:\?[^"]*)?"', html):
+        errors.append((p,'stale header, footer or favicon'))
+    for src in page.images:
+        if urlsplit(src).scheme or urlsplit(src).netloc:
+            errors.append((p,'unexpected external image',src))
+            continue
+        used_media.add(unquote(urlsplit(urljoin('/'+p,src)).path).lstrip('/'))
     canonical_path=p.removesuffix('index.html') if p.endswith('/index.html') or p=='index.html' else p.removesuffix('.html')+'/'
     assert page.title and page.canonical=='https://janeshsutharios.github.io/TechBlogs/'+canonical_path,p
     if len(page.ids)!=len(set(page.ids)):errors.append((p,'duplicate id'))
@@ -60,6 +72,8 @@ for p,page in pages.items():
         elif link.fragment and local in pages and unquote(link.fragment) not in pages[local].ids:errors.append((p,s,'missing section'))
         stats['internal references']+=1
     stats['code samples']+=len(page.code)
+for unused in sorted(media-used_media):
+    errors.append((unused,'unreferenced file in public article media'))
 xml=ElementTree.parse(docs/'sitemap.xml')
 assert {i.text for i in xml.findall('.//{*}loc')}=={p.canonical for p in pages.values()}
 index=json.loads((docs/'assets/catalog.js').read_text().removeprefix('window.articles=').rstrip(';\n'))
