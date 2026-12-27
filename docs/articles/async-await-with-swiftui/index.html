@@ -70,7 +70,7 @@
 
     <span class="tok-comment">// Asynchronously fetch hotels from a JSON endpoint</span>
     <span class="tok-key">func</span> <span class="tok-function">fetchHotels</span>() <span class="tok-key">async</span> <span class="tok-key">throws</span> -&gt; [<span class="tok-type">Hotel</span>] {
-        <span class="tok-key">let</span> url = <span class="tok-type">URL</span>(string: <span class="tok-string">&quot;https://raw.githubusercontent.com/janeshsutharios/REST_GET_API/main/HotelsList.json&quot;</span>)!
+        <span class="tok-key">let</span> url = <span class="tok-type">URL</span>(string: <span class="tok-string">&quot;https://raw.githubusercontent.com/janeshsutharios/iOS-Playground/main/REST_GET_API/HotelsList.json&quot;</span>)!
         <span class="tok-key">let</span> (data, _) = <span class="tok-key">try</span> <span class="tok-key">await</span> <span class="tok-type">URLSession</span>.shared.<span class="tok-function">data</span>(from: url)
         <span class="tok-key">do</span>  {
             <span class="tok-key">let</span> results = <span class="tok-key">try</span> <span class="tok-type">JSONDecoder</span>().<span class="tok-function">decode</span>([<span class="tok-type">Hotel</span>].<span class="tok-key">self</span>, from: data)
@@ -83,7 +83,7 @@
 
     <span class="tok-comment">// Asynchronously fetch additional information from another JSON endpoint</span>
     <span class="tok-key">func</span> <span class="tok-function">fetchAdditionalInfo</span>() <span class="tok-key">async</span> <span class="tok-key">throws</span> -&gt; [<span class="tok-type">AdditionalInfo</span>] {
-        <span class="tok-key">let</span> url = <span class="tok-type">URL</span>(string: <span class="tok-string">&quot;https://raw.githubusercontent.com/janeshsutharios/REST_GET_API/main/get.json&quot;</span>)!
+        <span class="tok-key">let</span> url = <span class="tok-type">URL</span>(string: <span class="tok-string">&quot;https://raw.githubusercontent.com/janeshsutharios/iOS-Playground/main/REST_GET_API/get.json&quot;</span>)!
         <span class="tok-key">let</span> (data, _) = <span class="tok-key">try</span> <span class="tok-key">await</span> <span class="tok-type">URLSession</span>.shared.<span class="tok-function">data</span>(from: url)
         <span class="tok-key">do</span> {
             <span class="tok-key">return</span> <span class="tok-key">try</span> <span class="tok-type">JSONDecoder</span>().<span class="tok-function">decode</span>([<span class="tok-type">AdditionalInfo</span>].<span class="tok-key">self</span>, from: data)

@@ -68,7 +68,7 @@ class NetworkService {
 
     // Asynchronously fetch hotels from a JSON endpoint
     func fetchHotels() async throws -> [Hotel] {
-        let url = URL(string: "https://raw.githubusercontent.com/janeshsutharios/REST_GET_API/main/HotelsList.json")!
+        let url = URL(string: "https://raw.githubusercontent.com/janeshsutharios/iOS-Playground/main/REST_GET_API/HotelsList.json")!
         let (data, _) = try await URLSession.shared.data(from: url)
         do  {
             let results = try JSONDecoder().decode([Hotel].self, from: data)
@@ -81,7 +81,7 @@ class NetworkService {
 
     // Asynchronously fetch additional information from another JSON endpoint
     func fetchAdditionalInfo() async throws -> [AdditionalInfo] {
-        let url = URL(string: "https://raw.githubusercontent.com/janeshsutharios/REST_GET_API/main/get.json")!
+        let url = URL(string: "https://raw.githubusercontent.com/janeshsutharios/iOS-Playground/main/REST_GET_API/get.json")!
         let (data, _) = try await URLSession.shared.data(from: url)
         do {
             return try JSONDecoder().decode([AdditionalInfo].self, from: data)
