@@ -36,4 +36,4 @@ if let url = Bundle.main.url(forResource: "demoJSONFile", withExtension: "json")
 }
 ```
 
-The [Source code is here ..](https://github.com/janeshsutharios/iOS_Tutorials/tree/main/ReadingJSONInSwift) That's All 😊
+The [Source code is here ..](https://github.com/janeshsutharios/iOS-Playground/tree/main/iOS_Tutorials/ReadingJSONInSwift) That's All 😊

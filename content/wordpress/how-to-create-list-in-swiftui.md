@@ -100,6 +100,6 @@ List {
 }
 ```
 
-Download Code Example for [SwiftUI here](https://github.com/janeshsutharios/iOS_Tutorials/tree/main/SideBar_SwiftUI) -
+Download Code Example for [SwiftUI here](https://github.com/janeshsutharios/iOS-Playground/tree/main/iOS_Tutorials/SideBar_SwiftUI) -
 
 That's all :)

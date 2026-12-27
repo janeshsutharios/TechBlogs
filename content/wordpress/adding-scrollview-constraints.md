@@ -16,7 +16,7 @@ permalink: "/ios/swift/adding-scrollview-constraints/"
 6. Add objects to the *scrollContainerView* - i have added two button make sure *leading trailing top & bottom* is set with respect to the *scrollContainerView*
 7. Make sure the to add last item(*UIButton*) constraint to bottom of the *scrollContainerView*
 
-> The [Source code is here](https://github.com/janeshsutharios/iOS_Tutorials/tree/main/UIScrollView_iOS_Demo)
+> The [Source code is here](https://github.com/janeshsutharios/iOS-Playground/tree/main/iOS_Tutorials/UIScrollView_iOS_Demo)
 > 
 >  
 > 

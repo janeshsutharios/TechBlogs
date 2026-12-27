@@ -56,4 +56,4 @@ DispatchQueue.main.async {
 }
 ```
 
-You can Test on [This ScrollView project:](https://github.com/janeshsutharios/iOS_Tutorials/tree/main/UIScrollView_iOS_Demo)
+You can Test on [This ScrollView project:](https://github.com/janeshsutharios/iOS-Playground/tree/main/iOS_Tutorials/UIScrollView_iOS_Demo)

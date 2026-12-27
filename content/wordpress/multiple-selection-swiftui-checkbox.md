@@ -191,4 +191,4 @@ struct MoviesView_Previews: PreviewProvider {
 // Note: Pass data as --@State var movies: [MovieEntity] = MockDataJSON.movies
 ```
 
-Final [code is here](https://github.com/janeshsutharios/iOS_Tutorials/tree/main/Checkbox-SwiftUI)
+Final [code is here](https://github.com/janeshsutharios/iOS-Playground/tree/main/iOS_Tutorials/Checkbox-SwiftUI)

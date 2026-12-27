@@ -359,4 +359,4 @@ struct Dashboard_Previews: PreviewProvider {
 
 That's all :)
 
-Complete Source code [available here](https://github.com/janeshsutharios/iOS_Tutorials/tree/main/SwiftUI_LayoutBuilding)
+Complete Source code [available here](https://github.com/janeshsutharios/iOS-Playground/tree/main/iOS_Tutorials/SwiftUI_LayoutBuilding)

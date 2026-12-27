@@ -123,6 +123,6 @@ struct ContentView: View {
 ```
 
 Now launch the application & click the button the response will get printed. :)  
-The Xcode project file can be [download from here](https://github.com/janeshsutharios/iOS_Tutorials/tree/main/Combine_Example_SwiftUI)   
+The Xcode project file can be [download from here](https://github.com/janeshsutharios/iOS-Playground/tree/main/iOS_Tutorials/Combine_Example_SwiftUI)   
 Hope the article was easy to understand.. Thanks.  
 That's all :)

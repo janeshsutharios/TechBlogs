@@ -95,4 +95,4 @@ extension ViewController: UITableViewDelegate {
 
 Here is [Apple reference](https://developer.apple.com/documentation/uikit/uitableview)
 
-A complete [Source code is Here](https://github.com/janeshsutharios/iOS_Tutorials/tree/main/UITableView_Example_Swift) : )
+A complete [Source code is Here](https://github.com/janeshsutharios/iOS-Playground/tree/main/iOS_Tutorials/UITableView_Example_Swift) : )

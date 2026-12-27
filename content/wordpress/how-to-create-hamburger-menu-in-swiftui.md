@@ -176,4 +176,4 @@ struct SideBarView:View {
 4. `.zIndex(1)` for managing item at top of hierarchy
 5. That's All :)
 
-Final Code is [Available here](https://github.com/janeshsutharios/iOS_Tutorials/tree/main/SideBar_SwiftUI)
+Final Code is [Available here](https://github.com/janeshsutharios/iOS-Playground/tree/main/iOS_Tutorials/SideBar_SwiftUI)
