@@ -9,7 +9,9 @@ const origin='https://janeshsutharios.github.io/TechBlogs/'
 const published=read('wordpress'), pages=read('pages')
 const solid=published.find(a=>a.name==='solid-principles-in-swift')
 const articles=[...originals,...published.filter(a=>a!==solid)].sort((a,b)=>b.date.localeCompare(a.date))
-const topics=['Swift','SwiftUI','UIKit','Concurrency','Architecture','Algorithms','Testing','Kotlin']
+const topics=['Algorithms','Swift','SwiftUI','UIKit','Concurrency','Architecture','Testing','Kotlin']
+// Keep the topic key stable for bookmarked links.
+const topicLabel=t=>t==='Algorithms'?'DSA':t
 const subjects={'Array-Strings':'Arrays','BinarySearch':'Binary Search','DynamicProgramming':'Dynamic Programming','LinkedList':'Linked Lists','StacksQueues':'Stacks & Queues','String':'Strings','Sorting':'Sorting','Math':'Math','Recursion':'Recursion'}
 for (const a of articles){
  a.subjects=a.topic==='Algorithms'?a.categories.map(c=>subjects[c]).filter(Boolean):[]
@@ -90,7 +92,7 @@ for (const a of [...articles,solid].reverse()) {
  a.minutes=Math.max(1,Math.ceil(a.body.split(/\s+/).length/200+(a.body.match(/\n/g)||[]).length/50))
 }
 const catalog=articles.map(a=>({
- id:a.route,title:a.title,topic:a.topic,date:a.date,minutes:a.minutes,art:a.art,subjects:a.subjects,
+ id:a.route,title:a.title,topic:a.topic,topicLabel:topicLabel(a.topic),date:a.date,minutes:a.minutes,art:a.art,subjects:a.subjects,
  keywords:[...new Set([...a.tags,...a.categories,...a.subjects,a.topic==='Algorithms'?'DSA algorithms data structures':'',a.summary,...a.headings.map(h=>h.text),...(a.body.match(/\b(?:func|struct|class|protocol|enum|actor|extension)\s+\w+/g)||[]),...Array.from(a.body.matchAll(/`([^`\n]{2,36})`/g),m=>m[1]),...(a.body.match(/\b[a-zA-Z]+[A-Z][a-zA-Z0-9]+\b/g)||[])])].join(' ')
 }))
 write('assets/catalog.js','window.articles='+JSON.stringify(catalog).replaceAll('<','\\u003c')+';\n')
@@ -130,8 +132,8 @@ function home(){
  <div class="toolbar"><h2><span id="heading">All articles</span> <span id="count" aria-live="polite">${articles.length}</span></h2>
  <div class="controls"><label class="sort">${icon('sort')}<select id="order" aria-label="Sort articles"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="short">Shortest first</option><option value="az">Title A–Z</option></select>${icon('down')}</label>
  <div class="view"><button data-view="grid" title="Grid view" aria-label="Grid view" aria-pressed="true">${icon('grid')}</button><button data-view="list" title="List view" aria-label="List view" aria-pressed="false">${icon('list')}</button></div></div></div>
- <div class="filters" aria-label="Filter articles">${['All',...topics].map(t=>`<button type="button" data-topic="${t}" aria-pressed="${t==='All'}">${t}</button>`).join('')}</div>
- <label id="subject-filter" hidden>Filter by subject <select id="subject"><option value="">All algorithms</option>${subjectsInUse.map(s=>'<option>'+esc(s)+'</option>').join('')}</select></label>
+ <div class="filters" aria-label="Filter articles">${['All',...topics].map(t=>`<button type="button" data-topic="${t}" aria-pressed="${t==='All'}">${topicLabel(t)}</button>`).join('')}</div>
+ <label id="subject-filter" hidden>Filter by subject <select id="subject"><option value="">All DSA subjects</option>${subjectsInUse.map(s=>'<option>'+esc(s)+'</option>').join('')}</select></label>
  <div id="feed" class="cards">${articles.map((a,i)=>card(a,'',i>2)).join('')}</div>
  <div id="empty" hidden><h3>No saved articles here yet</h3><p>Use the bookmark on an article to find it here later.</p><a href="index.html#articles">Browse all articles</a></div>
  <div class="pager" id="pager" aria-label="Pagination"></div>
@@ -143,8 +145,8 @@ function simple(route,title,lead,body,tab=''){
 }
 const topicCovers={Swift:'six',SwiftUI:'app',UIKit:'layers',Concurrency:'flow',Architecture:'cubes',Algorithms:'graph',Testing:'check',Kotlin:'type'}
 const lists=topics.map(t=>({t,items:articles.filter(a=>a.topic===t)}))
-simple('topics','Topics','Browse the collection by subject.',`<div class="topics">${lists.map(({t,items})=>`<a href="${listurl('../',t)}"><img alt="" width="134" height="86" src="../assets/${topicCovers[t]}.svg"><span>${t}<small>${items.length} article${items.length!==1?'s':''}</small></span>${icon('arrow')}</a>`).join('')}</div>`,'Topics')
-simple('sitemap','Sitemap','',lists.map(({t,items})=>`<details class="map" open><summary>${t} (${items.length})</summary>${items.map(a=>`<a href="${link('../',a)}">${esc(a.title)}</a>`).join('')}</details>`).join(''))
+simple('topics','Topics','Browse the collection by subject.',`<div class="topics">${lists.map(({t,items})=>`<a href="${listurl('../',t)}"><img alt="" width="134" height="86" src="../assets/${topicCovers[t]}.svg"><span>${topicLabel(t)}<small>${items.length} article${items.length!==1?'s':''}</small></span>${icon('arrow')}</a>`).join('')}</div>`,'Topics')
+simple('sitemap','Sitemap','',lists.map(({t,items})=>`<details class="map" open><summary>${topicLabel(t)} (${items.length})</summary>${items.map(a=>`<a href="${link('../',a)}">${esc(a.title)}</a>`).join('')}</details>`).join(''))
 for (const p of pages){
  if(['1158-2','sitemap'].includes(p.name))continue
  if(p.name==='about-us'){

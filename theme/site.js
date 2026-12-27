@@ -58,7 +58,7 @@
       const img=document.createElement('img')
       img.alt='';img.src=root+'assets/'+a.art+'.svg'
       const text=document.createElement('span'),meta=document.createElement('small')
-      text.textContent=a.title;meta.textContent=a.topic+' · '+a.minutes+' min read'
+      text.textContent=a.title;meta.textContent=(a.topicLabel||a.topic)+' · '+a.minutes+' min read'
       text.append(meta);link.append(img,text);results.append(link)
     }
     results.scrollTop=0
