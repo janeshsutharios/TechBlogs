@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-root="../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Composition vs Inheritance in Swift — JaneshSwift</title><meta name="description" content="Compare delivery policies in FoodCart and reusable loading indicators in UIKit to decide when to subclass and when to compose.">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/iOS/Composition-vs-Inheritance/"><meta property="og:title" content="Composition vs Inheritance in Swift — JaneshSwift"><meta property="og:description" content="Compare delivery policies in FoodCart and reusable loading indicators in UIKit to decide when to subclass and when to compose."><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/iOS/Composition-vs-Inheritance/">
+<link rel="icon" href="../assets/hammer.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/hammer.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Composition vs Inheritance in Swift","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2026-12-28","url":"https://janeshsutharios.github.io/TechBlogs/iOS/Composition-vs-Inheritance/","description":"Compare delivery policies in FoodCart and reusable loading indicators in UIKit to decide when to subclass and when to compose."}</script>
+<script src="../assets/catalog.js" defer></script><script src="../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../index.html"><img src="../assets/hammer.png" alt="" width="37" height="37"><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../index.html#articles">Articles</a><a href="../topics/index.html">Topics</a><a href="../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.25"/><path d="m15.5 15.5 5.25 5.25"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 14.35A9.2 9.2 0 0 1 9.66 3.1a9.05 9.05 0 1 0 11.24 11.25Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.6m0 16.8V22M2 12h1.6m16.8 0H22M5 5l1.2 1.2m11.6 11.6L19 19M5 19l1.2-1.2M17.8 6.2 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All articles</a>
+ <div class="meta"><a href="../index.html?topic=Architecture#articles"><span class="tag t-Architecture">Architecture</span></a><time datetime="2026-12-28">Dec 28, 2026</time><span class="sep">·</span><span>9 min read</span><button type="button" class="save" data-save="iOS/Composition-vs-Inheritance" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></div>
+ <h1>Composition vs Inheritance in Swift</h1><div class="prose"><p>A customer upgrades to premium while their cart is open. Delivery drops from ₹40 to ₹0. What changed about the customer?</p>
+<p>Their account ID and cart are the same. Only the delivery rule changed. That’s a useful clue when choosing between inheritance and composition.</p>
+<h2 id="the-difference-at-a-glance">The difference at a glance</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>Inheritance</th>
+<th>Composition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Relationship</td>
+<td><strong>Is a</strong> kind of something</td>
+<td><strong>Has a</strong> component or policy</td>
+</tr>
+<tr>
+<td>Swift example</td>
+<td>A profile screen is a <code>UIViewController</code>.</td>
+<td>A profile screen has a loading indicator.</td>
+</tr>
+<tr>
+<td>How it works</td>
+<td>A subclass inherits or overrides behavior.</td>
+<td>A type delegates work to a component it holds.</td>
+</tr>
+<tr>
+<td>What can change?</td>
+<td>A class has one direct superclass, fixed in its declaration.</td>
+<td>A type can combine several components and replace them if its design allows it.</td>
+</tr>
+<tr>
+<td>Swift types</td>
+<td>Classes can inherit from classes.</td>
+<td>Structs, classes and actors can all hold components.</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-foodcart-delivery-fees">1. FoodCart delivery fees</h2>
+<h3 id="inheritance">Inheritance</h3>
+<p>Suppose standard delivery costs ₹40 and premium members get free delivery. The amounts below are in whole rupees.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Customer</span> {
+    <span class="tok-key">func</span> <span class="tok-function">deliveryFee</span>() -&gt; <span class="tok-type">Int</span> { <span class="tok-number">40</span> }
+}
+
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">PremiumCustomer</span>: <span class="tok-type">Customer</span> {
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">deliveryFee</span>() -&gt; <span class="tok-type">Int</span> { <span class="tok-number">0</span> }
+}
+
+<span class="tok-key">let</span> customer = <span class="tok-type">PremiumCustomer</span>()
+<span class="tok-function">print</span>(customer.<span class="tok-function">deliveryFee</span>()) <span class="tok-comment">// 0</span></code></pre></div>
+<p>This works when we create the customer. Now consider an upgrade. An existing <code>Customer</code> instance can’t change its class to <code>PremiumCustomer</code>. Replacing the instance means deciding what happens to its cart and to any screen still holding the original instance.</p>
+<h3 id="composition">Composition</h3>
+<p>Give the customer a delivery policy. Checkout can ask for the fee without knowing which membership the customer has.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">DeliveryPolicy</span> {
+    <span class="tok-key">func</span> <span class="tok-function">fee</span>() -&gt; <span class="tok-type">Int</span>
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">StandardDelivery</span>: <span class="tok-type">DeliveryPolicy</span> {
+    <span class="tok-key">func</span> <span class="tok-function">fee</span>() -&gt; <span class="tok-type">Int</span> { <span class="tok-number">40</span> }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">FreeDelivery</span>: <span class="tok-type">DeliveryPolicy</span> {
+    <span class="tok-key">func</span> <span class="tok-function">fee</span>() -&gt; <span class="tok-type">Int</span> { <span class="tok-number">0</span> }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">Customer</span> {
+    <span class="tok-key">let</span> id: <span class="tok-type">Int</span>
+    <span class="tok-key">var</span> delivery: <span class="tok-key">any</span> <span class="tok-type">DeliveryPolicy</span>
+
+    <span class="tok-key">func</span> <span class="tok-function">deliveryFee</span>() -&gt; <span class="tok-type">Int</span> {
+        delivery.<span class="tok-function">fee</span>()
+    }
+}
+
+<span class="tok-key">var</span> customer = <span class="tok-type">Customer</span>(id: <span class="tok-number">42</span>, delivery: <span class="tok-type">StandardDelivery</span>())
+<span class="tok-function">print</span>(customer.<span class="tok-function">deliveryFee</span>()) <span class="tok-comment">// 40</span>
+
+<span class="tok-comment">// The customer upgrades with the cart still open.</span>
+customer.delivery = <span class="tok-type">FreeDelivery</span>()
+<span class="tok-function">print</span>(customer.<span class="tok-function">deliveryFee</span>()) <span class="tok-comment">// 0</span>
+<span class="tok-function">print</span>(customer.id)            <span class="tok-comment">// 42</span></code></pre></div>
+<p>Run the two examples separately. Each defines its own <code>Customer</code>.</p>
+<p>Try changing the policy back to <code>StandardDelivery()</code>. The same call to <code>deliveryFee()</code> returns 40 again. The <code>var</code> lets us replace the policy, and <code>any DeliveryPolicy</code> lets us use either implementation.</p>
+<p>If the app only needs two fixed fees, a membership enum with a computed fee may be simpler. Separate policies help when the calculations vary independently.</p>
+<h2 id="2-a-loading-indicator-in-uikit">2. A loading indicator in UIKit</h2>
+<h3 id="sharing-behavior-through-a-base-class">Sharing behavior through a base class</h3>
+<p>A profile screen needs a spinner while it loads. One option is to give every screen that needs a spinner the same superclass.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">UIKit</span>
+
+<span class="tok-key">class</span> <span class="tok-type">BaseViewController</span>: <span class="tok-type">UIViewController</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> spinner = <span class="tok-type">UIActivityIndicatorView</span>(style: .medium)
+
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">viewDidLoad</span>() {
+        <span class="tok-key">super</span>.<span class="tok-function">viewDidLoad</span>()
+        navigationItem.rightBarButtonItem =
+            <span class="tok-type">UIBarButtonItem</span>(customView: spinner)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">setLoading</span>(_ active: <span class="tok-type">Bool</span>) {
+        <span class="tok-key">if</span> active {
+            spinner.<span class="tok-function">startAnimating</span>()
+        } <span class="tok-key">else</span> {
+            spinner.<span class="tok-function">stopAnimating</span>()
+        }
+    }
+}
+
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">ProfileViewController</span>: <span class="tok-type">BaseViewController</span> {}</code></pre></div>
+<p>Now the orders screen needs the same behavior. It already inherits from <code>UITableViewController</code>. Swift allows only one direct superclass, so it can’t also inherit from <code>BaseViewController</code>.</p>
+<h3 id="sharing-behavior-through-a-component">Sharing behavior through a component</h3>
+<p>Extract the spinner and its behavior. Each screen keeps its own UIKit superclass and supplies its own navigation item.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">import</span> <span class="tok-type">UIKit</span>
+
+<span class="tok-attribute">@MainActor</span>
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">LoadingIndicator</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> spinner = <span class="tok-type">UIActivityIndicatorView</span>(style: .medium)
+
+    <span class="tok-key">func</span> <span class="tok-function">install</span>(on item: <span class="tok-type">UINavigationItem</span>) {
+        item.rightBarButtonItem = <span class="tok-type">UIBarButtonItem</span>(customView: spinner)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">setLoading</span>(_ active: <span class="tok-type">Bool</span>) {
+        <span class="tok-key">if</span> active {
+            spinner.<span class="tok-function">startAnimating</span>()
+        } <span class="tok-key">else</span> {
+            spinner.<span class="tok-function">stopAnimating</span>()
+        }
+    }
+}
+
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">ProfileViewController</span>: <span class="tok-type">UIViewController</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> loader = <span class="tok-type">LoadingIndicator</span>()
+
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">viewDidLoad</span>() {
+        <span class="tok-key">super</span>.<span class="tok-function">viewDidLoad</span>()
+        loader.<span class="tok-function">install</span>(on: navigationItem)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">refresh</span>(using load: () <span class="tok-key">async</span> <span class="tok-key">throws</span> -&gt; <span class="tok-type">Void</span>) <span class="tok-key">async</span> <span class="tok-key">throws</span> {
+        loader.<span class="tok-function">setLoading</span>(<span class="tok-key">true</span>)
+        <span class="tok-key">defer</span> { loader.<span class="tok-function">setLoading</span>(<span class="tok-key">false</span>) }
+        <span class="tok-key">try</span> <span class="tok-key">await</span> <span class="tok-function">load</span>()
+    }
+}
+
+<span class="tok-key">final</span> <span class="tok-key">class</span> <span class="tok-type">OrdersViewController</span>: <span class="tok-type">UITableViewController</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> loader = <span class="tok-type">LoadingIndicator</span>()
+
+    <span class="tok-key">override</span> <span class="tok-key">func</span> <span class="tok-function">viewDidLoad</span>() {
+        <span class="tok-key">super</span>.<span class="tok-function">viewDidLoad</span>()
+        loader.<span class="tok-function">install</span>(on: navigationItem)
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">setLoading</span>(_ active: <span class="tok-type">Bool</span>) {
+        loader.<span class="tok-function">setLoading</span>(active)
+    }
+}</code></pre></div>
+<p>Each screen owns its own spinner. In <code>refresh(using:)</code>, <code>defer</code> stops the spinner whether loading succeeds or throws. This example assumes one refresh at a time and a free slot on the right of the navigation bar.</p>
+<p>Notice that the second design uses <strong>both</strong> techniques. UIKit supplies the screen behavior through inheritance. The screen gets its loading behavior through composition. A concrete component is enough here, so we can skip the protocol.</p>
+<h2 id="where-each-fits-in-ios-architecture">Where each fits in iOS architecture</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Practical choice</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Clean Architecture</td>
+<td>Keep the delivery policy in the domain layer. Give the checkout use case the rules and repositories it needs.</td>
+</tr>
+<tr>
+<td>MVVM</td>
+<td>Give a cart view model a pricing component. A test can supply a fixed fee and check the displayed total.</td>
+</tr>
+<tr>
+<td>SwiftUI</td>
+<td>Compose a <code>CartView</code> from smaller views such as <code>CartRow</code> and <code>Bill</code>.</td>
+</tr>
+<tr>
+<td>UIKit</td>
+<td>Subclass the appropriate view controller and share optional behavior through components.</td>
+</tr>
+</tbody></table></div>
+<h2 id="which-should-i-choose">Which should I choose?</h2>
+<p>Ask two questions during code review.</p>
+<ol>
+<li><strong>Can I use this subtype everywhere the parent is expected?</strong> A subclass should keep the parent’s promises. That’s the <a href="../iOS/SOLID-Swift/index.html#3-liskov-substitution-principle">Liskov Substitution Principle</a>.</li>
+<li><strong>Could this behavior change independently or be useful to unrelated types?</strong> A replaceable delivery policy and a reusable loading indicator are both good candidates for composition.</li>
+</ol>
+<p><strong>Memory trick</strong> — Inheritance describes what something <strong>is</strong>. Composition describes what it <strong>has</strong>.</p>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#the-difference-at-a-glance">The difference at a glance</a><a href="#1-foodcart-delivery-fees">1. FoodCart delivery fees</a><a href="#inheritance">Inheritance</a><a href="#composition">Composition</a><a href="#2-a-loading-indicator-in-uikit">2. A loading indicator in UIKit</a><a href="#sharing-behavior-through-a-base-class">Sharing behavior through a base class</a><a href="#sharing-behavior-through-a-component">Sharing behavior through a component</a><a href="#where-each-fits-in-ios-architecture">Where each fits in iOS architecture</a><a href="#which-should-i-choose">Which should I choose?</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="iOS/Design-Patterns-In-Swift"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../assets/layers.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 2 min read</span></div>
+<h3><a href="../iOS/Design-Patterns-In-Swift/index.html">Design Patterns in Swift</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div></div><button type="button" class="save" data-save="iOS/Design-Patterns-In-Swift" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></article><article class="card" data-id="iOS/Design-Patterns-In-Swift/Creational-Patterns"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../assets/boxes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 26 min read</span></div>
+<h3><a href="../iOS/Design-Patterns-In-Swift/Creational-Patterns/index.html">Creational Design Patterns</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div></div><button type="button" class="save" data-save="iOS/Design-Patterns-In-Swift/Creational-Patterns" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></article><article class="card" data-id="iOS/Design-Patterns-In-Swift/Structural-Patterns"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../assets/graph.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 36 min read</span></div>
+<h3><a href="../iOS/Design-Patterns-In-Swift/Structural-Patterns/index.html">Structural Design Patterns</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div></div><button type="button" class="save" data-save="iOS/Design-Patterns-In-Swift/Structural-Patterns" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../index.html"><img src="../assets/hammer.png" alt="" width="37" height="37"><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../about-us/index.html">About</a><a href="../contact-us/index.html">Contact</a><a href="../privacy-policy/index.html">Privacy</a><a href="../terms-conditions/index.html">Terms &amp; credits</a><a href="../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6H7m11 0v11"/></svg></a></nav>
+<small class="credits">JaneshSwift is an independent educational blog. Third-party material belongs to its respective owners.<br>JaneshSwift is unaffiliated with Apple Inc. Swift, SwiftUI and Xcode are trademarks of Apple Inc.</small></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.25"/><path d="m15.5 15.5 5.25 5.25"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13M5.5 18.5l13-13"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>

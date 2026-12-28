@@ -5,6 +5,7 @@ export const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
 export const plain = html => html.replace(/<[^>]*>/g,'').replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').trim()
 const slug = s => s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const github = [
+ ['Composition-vs-Inheritance','Composition vs Inheritance in Swift','Architecture','2026-12-28','graph','Compare delivery policies in FoodCart and reusable loading indicators in UIKit to decide when to subclass and when to compose.'],
  ['Concurrency/ClassActorStruct','Actor vs Class vs Struct in Swift','Concurrency','2026-09-30','cubes','Compare value semantics, isolation, and ownership to choose the right type for your model.'],
  ['Concurrency/Concurrency','Swift Concurrency: From Callbacks to Async/Await','Concurrency','2026-01-24','flow','Bridge an escaping callback to async code with a checked continuation, and handle failure safely.'],
  ['Migration/swift6-migration','Migrating to Swift 6','Swift','2025-09-12','six','A practical guide to strict concurrency, typed throws, ownership, and the compiler errors to look out for.'],
