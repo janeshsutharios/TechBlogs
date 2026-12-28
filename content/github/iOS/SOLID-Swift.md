@@ -246,3 +246,43 @@ userManagerWithSMS.notifyUser(message: "Your code is 1234", user: "+123456789")
 ```
 
 ---
+
+## Swift and iOS design principles cheat sheet
+
+| Principle | Meaning | Swift example | Memory trick |
+| --- | --- | --- | --- |
+| **S** · Single Responsibility | Give a type one reason to change. | `UserProfileRepository` loads profiles. `ProfileValidator` checks the fields. | One role, one reason to change. |
+| **O** · Open/Closed | Allow new behavior without changing stable logic. | Add `PromotionalOrder` alongside `BulkOrder`. Checkout still calls `calculateDiscount()`. | Where can I plug in a new rule? |
+| **L** · Liskov Substitution | Every implementation must honor the contract the caller relies on. | `printInterest(account:)` works for both current and savings accounts. Zero is a valid interest amount. | Swap without surprises. |
+| **I** · Interface Segregation | Give clients only the operations they need. | A light needs `Switchable`. A security camera can also adopt `VideoCapable`. | Take only what you need. |
+| **D** · Dependency Inversion | Business logic and technical details depend on a shared abstraction. | `UserNotificationManager` uses `NotificationService`. Email and SMS adapters implement it. | Depend on a contract. |
+| **DRY** · Don’t Repeat Yourself | Keep one source of truth for each rule. | Login and registration share an `EmailValidator` when both use the same acceptance rules. | One rule, one place. |
+| **KISS** · Keep It Simple, Stupid | Choose the simplest correct solution. | Use `transactions.filter { $0.isDebit }` to find debit transactions. | Can I make this easier to read? |
+| **YAGNI** · You Aren’t Gonna Need It | Build what the current requirement calls for. | Ship PDF statements. Add CSV export when customers need it. | Do we need this today? |
+| **SoC** · Separation of Concerns | Give each concern a clear home. | A SwiftUI view renders the bill, a view model prepares the text, and a pricing rule calculates the total. | What belongs where? |
+
+### What to look for in a code review
+
+| If you see this in a pull request… | Consider |
+| --- | --- |
+| One class changes whenever either the delivery fee or the receipt wording changes. | **SRP** |
+| Every payment provider requires another case in the same checkout switch. | **OCP** |
+| A subtype calls `fatalError("Not supported")` for an operation its parent promises. | **LSP** |
+| A kitchen printer implements an empty `refund()` just to satisfy a protocol. | **ISP** |
+| A checkout use case creates a concrete Firebase client directly. | **DIP** |
+| A change to one delivery rule requires edits in five screens. | **DRY** |
+| A simple calculation takes five layers of calls to follow. | **KISS** |
+| A PDF-only feature includes unused Excel and CSV exporters. | **YAGNI** |
+| A SwiftUI view sends network requests, queries the database and calculates prices. | **SoC** |
+
+### Common interview questions
+
+| Principles | How do they differ? |
+| --- | --- |
+| **SRP vs SoC** | SRP asks why a type changes. SoC asks where each concern belongs. |
+| **OCP vs LSP** | OCP asks whether you can add a discount. LSP asks whether every discount returns what checkout expects. |
+| **ISP vs DIP** | ISP asks which operations a client needs. DIP asks which direction the dependencies point. |
+| **KISS vs YAGNI** | KISS asks whether the solution could be simpler. YAGNI asks whether the feature is needed today. |
+| **DRY vs SRP** | DRY keeps one rule in one place. SRP separates rules that change for independent reasons. |
+
+**Review tip** — Ask what the next change would require. If a new abstraction makes that change harder to understand or test, keep the simpler design.

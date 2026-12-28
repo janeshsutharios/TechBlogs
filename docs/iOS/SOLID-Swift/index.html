@@ -21,7 +21,7 @@
 <button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
 <main id="main"><div class="reading "><article>
  <a class="back" href="../../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All articles</a>
- <div class="meta"><a href="../../index.html?topic=Architecture#articles"><span class="tag t-Architecture">Architecture</span></a><time datetime="2025-08-19">Aug 19, 2025</time><span class="sep">·</span><span>9 min read</span><button type="button" class="save" data-save="iOS/SOLID-Swift" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></div>
+ <div class="meta"><a href="../../index.html?topic=Architecture#articles"><span class="tag t-Architecture">Architecture</span></a><time datetime="2025-08-19">Aug 19, 2025</time><span class="sep">·</span><span>13 min read</span><button type="button" class="save" data-save="iOS/SOLID-Swift" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></div>
  <h1>SOLID Principles in Swift</h1><div class="prose"><p>SOLID represents 5 five design principles intended to make <a href="https://en.wikipedia.org/wiki/Object-oriented">object-oriented</a> designs more understandable, flexible, and <a href="https://en.wikipedia.org/wiki/Software_maintenance">maintainable</a>.  </p>
 <ol>
 <li><strong>S</strong>ingle Responsibility Principle  </li>
@@ -212,6 +212,146 @@ userManagerWithEmail.<span class="tok-function">notifyUser</span>(message: <span
 <span class="tok-key">let</span> userManagerWithSMS = <span class="tok-type">UserNotificationManager</span>(notificationService: smsService)
 userManagerWithSMS.<span class="tok-function">notifyUser</span>(message: <span class="tok-string">&quot;Your code is 1234&quot;</span>, user: <span class="tok-string">&quot;+123456789&quot;</span>)</code></pre></div>
 <hr>
+<h2 id="swift-and-ios-design-principles-cheat-sheet">Swift and iOS design principles cheat sheet</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Meaning</th>
+<th>Swift example</th>
+<th>Memory trick</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>S</strong> · Single Responsibility</td>
+<td>Give a type one reason to change.</td>
+<td><code>UserProfileRepository</code> loads profiles. <code>ProfileValidator</code> checks the fields.</td>
+<td>One role, one reason to change.</td>
+</tr>
+<tr>
+<td><strong>O</strong> · Open/Closed</td>
+<td>Allow new behavior without changing stable logic.</td>
+<td>Add <code>PromotionalOrder</code> alongside <code>BulkOrder</code>. Checkout still calls <code>calculateDiscount()</code>.</td>
+<td>Where can I plug in a new rule?</td>
+</tr>
+<tr>
+<td><strong>L</strong> · Liskov Substitution</td>
+<td>Every implementation must honor the contract the caller relies on.</td>
+<td><code>printInterest(account:)</code> works for both current and savings accounts. Zero is a valid interest amount.</td>
+<td>Swap without surprises.</td>
+</tr>
+<tr>
+<td><strong>I</strong> · Interface Segregation</td>
+<td>Give clients only the operations they need.</td>
+<td>A light needs <code>Switchable</code>. A security camera can also adopt <code>VideoCapable</code>.</td>
+<td>Take only what you need.</td>
+</tr>
+<tr>
+<td><strong>D</strong> · Dependency Inversion</td>
+<td>Business logic and technical details depend on a shared abstraction.</td>
+<td><code>UserNotificationManager</code> uses <code>NotificationService</code>. Email and SMS adapters implement it.</td>
+<td>Depend on a contract.</td>
+</tr>
+<tr>
+<td><strong>DRY</strong> · Don’t Repeat Yourself</td>
+<td>Keep one source of truth for each rule.</td>
+<td>Login and registration share an <code>EmailValidator</code> when both use the same acceptance rules.</td>
+<td>One rule, one place.</td>
+</tr>
+<tr>
+<td><strong>KISS</strong> · Keep It Simple, Stupid</td>
+<td>Choose the simplest correct solution.</td>
+<td>Use <code>transactions.filter { $0.isDebit }</code> to find debit transactions.</td>
+<td>Can I make this easier to read?</td>
+</tr>
+<tr>
+<td><strong>YAGNI</strong> · You Aren’t Gonna Need It</td>
+<td>Build what the current requirement calls for.</td>
+<td>Ship PDF statements. Add CSV export when customers need it.</td>
+<td>Do we need this today?</td>
+</tr>
+<tr>
+<td><strong>SoC</strong> · Separation of Concerns</td>
+<td>Give each concern a clear home.</td>
+<td>A SwiftUI view renders the bill, a view model prepares the text, and a pricing rule calculates the total.</td>
+<td>What belongs where?</td>
+</tr>
+</tbody></table></div>
+<h3 id="what-to-look-for-in-a-code-review">What to look for in a code review</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>If you see this in a pull request…</th>
+<th>Consider</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>One class changes whenever either the delivery fee or the receipt wording changes.</td>
+<td><strong>SRP</strong></td>
+</tr>
+<tr>
+<td>Every payment provider requires another case in the same checkout switch.</td>
+<td><strong>OCP</strong></td>
+</tr>
+<tr>
+<td>A subtype calls <code>fatalError(&quot;Not supported&quot;)</code> for an operation its parent promises.</td>
+<td><strong>LSP</strong></td>
+</tr>
+<tr>
+<td>A kitchen printer implements an empty <code>refund()</code> just to satisfy a protocol.</td>
+<td><strong>ISP</strong></td>
+</tr>
+<tr>
+<td>A checkout use case creates a concrete Firebase client directly.</td>
+<td><strong>DIP</strong></td>
+</tr>
+<tr>
+<td>A change to one delivery rule requires edits in five screens.</td>
+<td><strong>DRY</strong></td>
+</tr>
+<tr>
+<td>A simple calculation takes five layers of calls to follow.</td>
+<td><strong>KISS</strong></td>
+</tr>
+<tr>
+<td>A PDF-only feature includes unused Excel and CSV exporters.</td>
+<td><strong>YAGNI</strong></td>
+</tr>
+<tr>
+<td>A SwiftUI view sends network requests, queries the database and calculates prices.</td>
+<td><strong>SoC</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="common-interview-questions">Common interview questions</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Principles</th>
+<th>How do they differ?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SRP vs SoC</strong></td>
+<td>SRP asks why a type changes. SoC asks where each concern belongs.</td>
+</tr>
+<tr>
+<td><strong>OCP vs LSP</strong></td>
+<td>OCP asks whether you can add a discount. LSP asks whether every discount returns what checkout expects.</td>
+</tr>
+<tr>
+<td><strong>ISP vs DIP</strong></td>
+<td>ISP asks which operations a client needs. DIP asks which direction the dependencies point.</td>
+</tr>
+<tr>
+<td><strong>KISS vs YAGNI</strong></td>
+<td>KISS asks whether the solution could be simpler. YAGNI asks whether the feature is needed today.</td>
+</tr>
+<tr>
+<td><strong>DRY vs SRP</strong></td>
+<td>DRY keeps one rule in one place. SRP separates rules that change for independent reasons.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Review tip</strong> — Ask what the next change would require. If a new abstraction makes that change harder to understand or test, keep the simpler design.</p>
 <details class="original" id="original"><summary>Earlier version · Mar 31, 2024</summary><p>SOLID represents 5 five design principles intended to make <a href="https://en.wikipedia.org/wiki/Object-oriented">object-oriented</a> designs more understandable, flexible, and <a href="https://en.wikipedia.org/wiki/Software_maintenance">maintainable</a>.</p>
 <ol>
 <li><strong>S</strong>ingle Responsibility Principle</li>
@@ -433,7 +573,7 @@ userManagerWithEmail.<span class="tok-function">notifyUser</span>(message: <span
 <span class="tok-key">let</span> userManagerWithSMS = <span class="tok-type">UserNotificationManager</span>(notificationService: smsService)
 userManagerWithSMS.<span class="tok-function">notifyUser</span>(message: <span class="tok-string">&quot;Your code is 1234&quot;</span>, user: <span class="tok-string">&quot;+123456789&quot;</span>)</code></pre></div>
 </details></div>
- </article><div class="side"><h2>On this page</h2><a href="#1-single-responsibility-principle">1. Single Responsibility Principle</a><a href="#2-open-closed-principle">2. Open/Closed Principle</a><a href="#3-liskov-substitution-principle">3. Liskov Substitution Principle</a><a href="#4-interface-segregation-principle-isp">4. Interface Segregation Principle (ISP)</a><a href="#5-dependency-inversion-principle">5. Dependency Inversion Principle</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ </article><div class="side"><h2>On this page</h2><a href="#1-single-responsibility-principle">1. Single Responsibility Principle</a><a href="#2-open-closed-principle">2. Open/Closed Principle</a><a href="#3-liskov-substitution-principle">3. Liskov Substitution Principle</a><a href="#4-interface-segregation-principle-isp">4. Interface Segregation Principle (ISP)</a><a href="#5-dependency-inversion-principle">5. Dependency Inversion Principle</a><a href="#swift-and-ios-design-principles-cheat-sheet">Swift and iOS design principles cheat sheet</a><a href="#what-to-look-for-in-a-code-review">What to look for in a code review</a><a href="#common-interview-questions">Common interview questions</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
  <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="iOS/Design-Patterns-In-Swift"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../../assets/layers.svg"></div>
 <div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 2 min read</span></div>
 <h3><a href="../../iOS/Design-Patterns-In-Swift/index.html">Design Patterns in Swift</a></h3>
