@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-root="../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dependency Injection vs Dependency Inversion in Swift — JaneshSwift</title><meta name="description" content="See how checkout switches between Razorpay, Stripe and PayPal with dependency injection and a PaymentGateway protocol.">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/iOS/DI-vs-DIP/"><meta property="og:title" content="Dependency Injection vs Dependency Inversion in Swift — JaneshSwift"><meta property="og:description" content="See how checkout switches between Razorpay, Stripe and PayPal with dependency injection and a PaymentGateway protocol."><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/iOS/DI-vs-DIP/">
+<link rel="icon" href="../assets/hammer.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/hammer.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Dependency Injection vs Dependency Inversion in Swift","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2026-12-29","url":"https://janeshsutharios.github.io/TechBlogs/iOS/DI-vs-DIP/","description":"See how checkout switches between Razorpay, Stripe and PayPal with dependency injection and a PaymentGateway protocol."}</script>
+<script src="../assets/catalog.js" defer></script><script src="../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../index.html"><img src="../assets/hammer.png" alt="" width="37" height="37"><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../index.html#articles">Articles</a><a href="../topics/index.html">Topics</a><a href="../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.25"/><path d="m15.5 15.5 5.25 5.25"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 14.35A9.2 9.2 0 0 1 9.66 3.1a9.05 9.05 0 1 0 11.24 11.25Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.6m0 16.8V22M2 12h1.6m16.8 0H22M5 5l1.2 1.2m11.6 11.6L19 19M5 19l1.2-1.2M17.8 6.2 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All articles</a>
+ <div class="meta"><a href="../index.html?topic=Architecture#articles"><span class="tag t-Architecture">Architecture</span></a><time datetime="2026-12-29">Dec 29, 2026</time><span class="sep">·</span><span>5 min read</span><button type="button" class="save" data-save="iOS/DI-vs-DIP" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></div>
+ <h1>Dependency Injection vs Dependency Inversion in Swift</h1><div class="prose"><div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th>Dependency Injection (DI)</th>
+<th>Dependency Inversion (DIP)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Definition</td>
+<td>Supply dependencies from outside.</td>
+<td>Make business logic depend on abstractions.</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Design technique</td>
+<td>SOLID principle</td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>How a dependency is provided</td>
+<td>What the code depends on</td>
+</tr>
+</tbody></table></div>
+<h2 id="payment-gateway-example">Payment gateway example</h2>
+<h3 id="1-without-di-or-dip">1. Without DI or DIP</h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">Razorpay</span> {
+    <span class="tok-key">func</span> <span class="tok-function">pay</span>(amount: <span class="tok-type">Int</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Paid ₹\(amount) using Razorpay&quot;</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">CheckoutService</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> gateway = <span class="tok-type">Razorpay</span>()
+
+    <span class="tok-key">func</span> <span class="tok-function">checkout</span>(amount: <span class="tok-type">Int</span>) {
+        gateway.<span class="tok-function">pay</span>(amount: amount)
+    }
+}</code></pre></div>
+<p><code>CheckoutService</code> creates its own gateway and depends directly on Razorpay.</p>
+<h3 id="2-with-di-only">2. With DI only</h3>
+<p>Keep <code>Razorpay</code> and replace <code>CheckoutService</code>.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">class</span> <span class="tok-type">CheckoutService</span> {
+    <span class="tok-key">private</span> <span class="tok-key">let</span> gateway: <span class="tok-type">Razorpay</span>
+
+    <span class="tok-key">init</span>(gateway: <span class="tok-type">Razorpay</span>) { <span class="tok-comment">// DI</span>
+        <span class="tok-key">self</span>.gateway = gateway
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">checkout</span>(amount: <span class="tok-type">Int</span>) {
+        gateway.<span class="tok-function">pay</span>(amount: amount)
+    }
+}</code></pre></div>
+<p>The caller supplies the gateway, but switching to Stripe still requires editing <code>CheckoutService</code>.</p>
+<h3 id="3-with-di-and-dip">3. With DI and DIP</h3>
+<p>Run this version on its own. The gateways simulate payments by printing messages.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-key">func</span> <span class="tok-function">pay</span>(amount: <span class="tok-type">Int</span>)
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">Razorpay</span>: <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-key">func</span> <span class="tok-function">pay</span>(amount: <span class="tok-type">Int</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Paid ₹\(amount) using Razorpay&quot;</span>)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">Stripe</span>: <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-key">func</span> <span class="tok-function">pay</span>(amount: <span class="tok-type">Int</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Paid ₹\(amount) using Stripe&quot;</span>)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">PayPal</span>: <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-key">func</span> <span class="tok-function">pay</span>(amount: <span class="tok-type">Int</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Paid ₹\(amount) using PayPal&quot;</span>)
+    }
+}
+
+<span class="tok-key">class</span> <span class="tok-type">CheckoutService</span> {
+    <span class="tok-comment">// DIP — Checkout depends on a protocol.</span>
+    <span class="tok-key">private</span> <span class="tok-key">let</span> gateway: <span class="tok-type">PaymentGateway</span>
+
+    <span class="tok-comment">// DI — The caller supplies the gateway.</span>
+    <span class="tok-key">init</span>(gateway: <span class="tok-type">PaymentGateway</span>) {
+        <span class="tok-key">self</span>.gateway = gateway
+    }
+
+    <span class="tok-key">func</span> <span class="tok-function">checkout</span>(amount: <span class="tok-type">Int</span>) {
+        gateway.<span class="tok-function">pay</span>(amount: amount)
+    }
+}</code></pre></div>
+<p><strong>Usage</strong></p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> service = <span class="tok-type">CheckoutService</span>(gateway: <span class="tok-type">Stripe</span>())
+service.<span class="tok-function">checkout</span>(amount: <span class="tok-number">500</span>)
+<span class="tok-comment">// Paid ₹500 using Stripe</span>
+
+<span class="tok-key">let</span> paypal = <span class="tok-type">CheckoutService</span>(gateway: <span class="tok-type">PayPal</span>())
+paypal.<span class="tok-function">checkout</span>(amount: <span class="tok-number">500</span>)
+<span class="tok-comment">// Paid ₹500 using PayPal</span></code></pre></div>
+<p>Switch providers without modifying <code>CheckoutService</code>.</p>
+<h2 id="clean-architecture">Clean Architecture</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Component</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Domain</td>
+<td><code>PaymentGateway</code> and <code>CheckoutService</code></td>
+</tr>
+<tr>
+<td>Infrastructure</td>
+<td><code>Razorpay</code>, <code>Stripe</code> and <code>PayPal</code></td>
+</tr>
+<tr>
+<td>Presentation</td>
+<td><code>CheckoutViewModel</code></td>
+</tr>
+<tr>
+<td>AppContainer</td>
+<td>Selects and injects the gateway</td>
+</tr>
+</tbody></table></div>
+<h2 id="memory-trick">Memory trick</h2>
+<ul>
+<li><strong>DI</strong> — Who provides it?</li>
+<li><strong>DIP</strong> — What do I depend on?</li>
+</ul>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#payment-gateway-example">Payment gateway example</a><a href="#1-without-di-or-dip">1. Without DI or DIP</a><a href="#2-with-di-only">2. With DI only</a><a href="#3-with-di-and-dip">3. With DI and DIP</a><a href="#clean-architecture">Clean Architecture</a><a href="#memory-trick">Memory trick</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="iOS/POP-vs-OOP"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../assets/boxes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 10 min read</span></div>
+<h3><a href="../iOS/POP-vs-OOP/index.html">Protocol-Oriented Programming vs Object-Oriented Programming in Swift</a></h3>
+<div class="date"><time datetime="2026-12-28">Dec 28, 2026</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div></div><button type="button" class="save" data-save="iOS/POP-vs-OOP" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></article><article class="card" data-id="iOS/Composition-vs-Inheritance"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../assets/graph.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 9 min read</span></div>
+<h3><a href="../iOS/Composition-vs-Inheritance/index.html">Composition vs Inheritance in Swift</a></h3>
+<div class="date"><time datetime="2026-12-28">Dec 28, 2026</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div></div><button type="button" class="save" data-save="iOS/Composition-vs-Inheritance" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></article><article class="card" data-id="iOS/Design-Patterns-In-Swift"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../assets/layers.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Architecture">Architecture</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 2 min read</span></div>
+<h3><a href="../iOS/Design-Patterns-In-Swift/index.html">Design Patterns in Swift</a></h3>
+<div class="date"><time datetime="2025-08-19">Aug 19, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div></div><button type="button" class="save" data-save="iOS/Design-Patterns-In-Swift" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../index.html"><img src="../assets/hammer.png" alt="" width="37" height="37"><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../about-us/index.html">About</a><a href="../contact-us/index.html">Contact</a><a href="../privacy-policy/index.html">Privacy</a><a href="../terms-conditions/index.html">Terms &amp; credits</a><a href="../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6H7m11 0v11"/></svg></a></nav>
+<small class="credits">JaneshSwift is an independent educational blog. Third-party material belongs to its respective owners.<br>JaneshSwift is unaffiliated with Apple Inc. Swift, SwiftUI and Xcode are trademarks of Apple Inc.</small></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.25"/><path d="m15.5 15.5 5.25 5.25"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13M5.5 18.5l13-13"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>
