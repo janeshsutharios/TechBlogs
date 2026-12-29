@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{
   color-scheme:light;
-  --red:#b22222;--accent:var(--red);--on-accent:#fff;
+  --red:#192F50;--accent:var(--red);--on-accent:#fff;
   --paper:#fff;--ink:#202024;--copy:#373638;--muted:#636166;
   --subtle:#f7f6f5;--border:#e4e1df;--wash:#fff1ef;--cover:#f8f5f0;
   --shadow:0 6px 16px rgb(46 28 20 / 7%);
