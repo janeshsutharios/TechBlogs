@@ -5,6 +5,7 @@ export const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
 export const plain = html => html.replace(/<[^>]*>/g,'').replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').trim()
 const slug = s => s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const github = [
+ ['any-vs-some','any vs some in Swift — From Payment Gateways to SwiftUI','Swift','2026-12-29','type','Compare any and some in Swift payment gateways, generic parameters and collections. See why SwiftUI accepts some View and AnyView for body but rejects any View.'],
  ['DI-vs-DIP','Dependency Injection vs Dependency Inversion in Swift','Architecture','2026-12-29','flow','See how checkout switches between Razorpay, Stripe and PayPal with dependency injection and a PaymentGateway protocol.'],
  ['POP-vs-OOP','Protocol-Oriented Programming vs Object-Oriented Programming in Swift','Architecture','2026-12-28','boxes','Compare POP vs OOP with FoodCart payments, UIKit analytics and bank accounts. Learn when a superclass is the better fit.'],
  ['Composition-vs-Inheritance','Composition vs Inheritance in Swift','Architecture','2026-12-28','graph','Compare delivery policies in FoodCart and reusable loading indicators in UIKit to decide when to subclass and when to compose.'],

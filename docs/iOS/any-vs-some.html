@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-root="../"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>any vs some in Swift — From Payment Gateways to SwiftUI — JaneshSwift</title><meta name="description" content="Compare any and some in Swift payment gateways, generic parameters and collections. See why SwiftUI accepts some View and AnyView for body but rejects any View.">
+<link rel="canonical" href="https://janeshsutharios.github.io/TechBlogs/iOS/any-vs-some/"><meta property="og:title" content="any vs some in Swift — From Payment Gateways to SwiftUI — JaneshSwift"><meta property="og:description" content="Compare any and some in Swift payment gateways, generic parameters and collections. See why SwiftUI accepts some View and AnyView for body but rejects any View."><meta property="og:type" content="article"><meta property="og:url" content="https://janeshsutharios.github.io/TechBlogs/iOS/any-vs-some/">
+<link rel="icon" href="../assets/hammer.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/hammer.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('js-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"any vs some in Swift — From Payment Gateways to SwiftUI","author":{"@type":"Person","name":"Janesh Suthar"},"datePublished":"2026-12-29","url":"https://janeshsutharios.github.io/TechBlogs/iOS/any-vs-some/","description":"Compare any and some in Swift payment gateways, generic parameters and collections. See why SwiftUI accepts some View and AnyView for body but rejects any View."}</script>
+<script src="../assets/catalog.js" defer></script><script src="../assets/site.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap topbar">
+<a class="brand" href="../index.html"><img src="../assets/hammer.png" alt="" width="37" height="37"><span>Janesh<span>Swift</span></span></a>
+<nav id="nav" aria-label="Main"><a aria-current="page" href="../index.html#articles">Articles</a><a href="../topics/index.html">Topics</a><a href="../about-us/index.html">About</a></nav>
+<div class="actions">
+<button class="search" type="button" data-search aria-label="Search articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.25"/><path d="m15.5 15.5 5.25 5.25"/></svg><span>Search articles</span><kbd>⌘ K</kbd></button>
+<a class="square saved-nav" href="../index.html?saved=1#articles" aria-label="Saved articles" title="Saved articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></a>
+<button class="square mode" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 14.35A9.2 9.2 0 0 1 9.66 3.1a9.05 9.05 0 1 0 11.24 11.25Z"/></svg><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.6m0 16.8V22M2 12h1.6m16.8 0H22M5 5l1.2 1.2m11.6 11.6L19 19M5 19l1.2-1.2M17.8 6.2 19 5"/></svg></button>
+<button class="square mobile-menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main id="main"><div class="reading "><article>
+ <a class="back" href="../index.html#articles"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg> All articles</a>
+ <div class="meta"><a href="../index.html?topic=Swift#articles"><span class="tag t-Swift">Swift</span></a><time datetime="2026-12-29">Dec 29, 2026</time><span class="sep">·</span><span>10 min read</span><button type="button" class="save" data-save="iOS/any-vs-some" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></div>
+ <h1>any vs some in Swift — From Payment Gateways to SwiftUI</h1><div class="prose"><p>Both <code>any</code> and <code>some</code> allow us to work with protocols while hiding concrete implementation details.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>any</code></th>
+<th><code>some</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Technical name</td>
+<td>Existential type</td>
+<td>Opaque type</td>
+</tr>
+<tr>
+<td>Concrete type</td>
+<td>Can vary at runtime</td>
+<td>Type identity is preserved</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>May introduce runtime overhead</td>
+<td>Generally easier to optimize</td>
+</tr>
+<tr>
+<td>Common usage</td>
+<td>Dependency injection, collections</td>
+<td>SwiftUI, generics</td>
+</tr>
+</tbody></table></div>
+<h2 id="example-payment-gateway">Example — Payment Gateway</h2>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">protocol</span> <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-key">func</span> <span class="tok-function">pay</span>(amount: <span class="tok-type">Int</span>)
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">Stripe</span>: <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-key">func</span> <span class="tok-function">pay</span>(amount: <span class="tok-type">Int</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Paid ₹\(amount) using Stripe&quot;</span>)
+    }
+}
+
+<span class="tok-key">struct</span> <span class="tok-type">PayPal</span>: <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-key">func</span> <span class="tok-function">pay</span>(amount: <span class="tok-type">Int</span>) {
+        <span class="tok-function">print</span>(<span class="tok-string">&quot;Paid ₹\(amount) using PayPal&quot;</span>)
+    }
+}</code></pre></div>
+<h2 id="1-using-any">1. Using <code>any</code></h2>
+<p>Allows returning different conforming types at runtime.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> <span class="tok-function">gateway</span>(usePayPal: <span class="tok-type">Bool</span>) -&gt; <span class="tok-key">any</span> <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-key">if</span> usePayPal {
+        <span class="tok-key">return</span> <span class="tok-type">PayPal</span>()
+    }
+    <span class="tok-key">return</span> <span class="tok-type">Stripe</span>()
+}</code></pre></div>
+<p><strong>Usage</strong></p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-function">gateway</span>(usePayPal: <span class="tok-key">true</span>).<span class="tok-function">pay</span>(amount: <span class="tok-number">500</span>)
+<span class="tok-comment">// Paid ₹500 using PayPal</span>
+
+<span class="tok-function">gateway</span>(usePayPal: <span class="tok-key">false</span>).<span class="tok-function">pay</span>(amount: <span class="tok-number">500</span>)
+<span class="tok-comment">// Paid ₹500 using Stripe</span></code></pre></div>
+<h2 id="2-using-some">2. Using <code>some</code></h2>
+<p>The function must return a consistent underlying concrete type.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> <span class="tok-function">gateway</span>() -&gt; <span class="tok-key">some</span> <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-type">Stripe</span>()
+}</code></pre></div>
+<p>The following example won&#39;t compile.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> <span class="tok-function">gateway</span>(usePayPal: <span class="tok-type">Bool</span>) -&gt; <span class="tok-key">some</span> <span class="tok-type">PaymentGateway</span> {
+    <span class="tok-key">if</span> usePayPal {
+        <span class="tok-key">return</span> <span class="tok-type">PayPal</span>()
+    }
+    <span class="tok-key">return</span> <span class="tok-type">Stripe</span>() <span class="tok-comment">// ❌ Different underlying type</span>
+}</code></pre></div>
+<p><strong>Why?</strong> An opaque return type requires the same underlying concrete type across all return paths for a given generic specialization.</p>
+<h2 id="3-using-some-as-a-function-parameter">3. Using <code>some</code> as a function parameter</h2>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> <span class="tok-function">checkout</span>(using gateway: <span class="tok-key">some</span> <span class="tok-type">PaymentGateway</span>) {
+    gateway.<span class="tok-function">pay</span>(amount: <span class="tok-number">500</span>)
+}</code></pre></div>
+<p>This is equivalent to a generic function.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">func</span> checkout&lt;<span class="tok-type">T</span>: <span class="tok-type">PaymentGateway</span>&gt;(using gateway: <span class="tok-type">T</span>) {
+    gateway.<span class="tok-function">pay</span>(amount: <span class="tok-number">500</span>)
+}</code></pre></div>
+<p>Both calls are valid.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-function">checkout</span>(using: <span class="tok-type">Stripe</span>())
+<span class="tok-function">checkout</span>(using: <span class="tok-type">PayPal</span>())</code></pre></div>
+<p>Each function call can use a different concrete type.</p>
+<h2 id="4-using-any-in-collections">4. Using <code>any</code> in collections</h2>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">let</span> gateways: [<span class="tok-key">any</span> <span class="tok-type">PaymentGateway</span>] = [
+    <span class="tok-type">Stripe</span>(),
+    <span class="tok-type">PayPal</span>()
+]
+
+<span class="tok-key">for</span> gateway <span class="tok-key">in</span> gateways {
+    gateway.<span class="tok-function">pay</span>(amount: <span class="tok-number">500</span>)
+}
+
+<span class="tok-comment">// Paid ₹500 using Stripe</span>
+<span class="tok-comment">// Paid ₹500 using PayPal</span></code></pre></div>
+<p>Different conforming types can coexist in the same collection.</p>
+<h2 id="5-swiftui-some-view-vs-any-view-vs-anyview">5. SwiftUI — <code>some View</code> vs <code>any View</code> vs <code>AnyView</code></h2>
+<p>Let&#39;s understand how SwiftUI defines the <code>View</code> protocol.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-comment">// Simplified declaration</span>
+<span class="tok-key">protocol</span> <span class="tok-type">View</span> {
+    <span class="tok-key">associatedtype</span> <span class="tok-type">Body</span>: <span class="tok-type">View</span>
+
+    <span class="tok-key">var</span> body: <span class="tok-type">Body</span> { <span class="tok-key">get</span> }
+}</code></pre></div>
+<p>Notice <code>associatedtype Body: View</code>.</p>
+<p>SwiftUI requires <code>Body</code> to be a specific type that conforms to <code>View</code>.</p>
+<h3 id="using-text">✅ Using <code>Text</code></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">struct</span> <span class="tok-type">HomeView</span>: <span class="tok-type">View</span> {
+    <span class="tok-key">var</span> body: <span class="tok-type">Text</span> {
+        <span class="tok-type">Text</span>(<span class="tok-string">&quot;Hello&quot;</span>)
+    }
+}</code></pre></div>
+<p>This works because <code>Text</code> conforms to <code>View</code>.</p>
+<h3 id="using-some-view">✅ Using <code>some View</code></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">struct</span> <span class="tok-type">HomeView</span>: <span class="tok-type">View</span> {
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">Text</span>(<span class="tok-string">&quot;Hello&quot;</span>)
+    }
+}</code></pre></div>
+<p>The compiler infers <code>Text</code> as the underlying type.</p>
+<p>Now imagine a more complex UI.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">struct</span> <span class="tok-type">HomeView</span>: <span class="tok-type">View</span> {
+    <span class="tok-key">var</span> body: <span class="tok-key">some</span> <span class="tok-type">View</span> {
+        <span class="tok-type">VStack</span> {
+            <span class="tok-type">Text</span>(<span class="tok-string">&quot;Hello&quot;</span>)
+            <span class="tok-type">Image</span>(systemName: <span class="tok-string">&quot;star&quot;</span>)
+        }
+    }
+}</code></pre></div>
+<p>The underlying type could look something like this.</p>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-type">VStack</span>&lt;<span class="tok-type">TupleView</span>&lt;(<span class="tok-type">Text</span>, <span class="tok-type">Image</span>)&gt;&gt;</code></pre></div>
+<p>Imagine writing that manually every time your UI changes!</p>
+<p><code>some View</code> allows the compiler to infer and preserve the underlying type.</p>
+<h3 id="using-any-view">❌ Using <code>any View</code></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">struct</span> <span class="tok-type">HomeView</span>: <span class="tok-type">View</span> {
+    <span class="tok-key">var</span> body: <span class="tok-key">any</span> <span class="tok-type">View</span> {
+        <span class="tok-type">Text</span>(<span class="tok-string">&quot;Hello&quot;</span>)
+    }
+}</code></pre></div>
+<p><strong>Compiler error</strong></p>
+<div class="snippet"><div><span>Example</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-text">Type 'HomeView' does not conform to protocol 'View'</code></pre></div>
+<p>Why?</p>
+<p><code>any View</code> is an existential container that can hold values conforming to <code>View</code>.</p>
+<p>However, <strong><code>any View</code> itself does not conform to <code>View</code></strong>, so it cannot satisfy the <code>Body</code> associated type requirement.</p>
+<h3 id="using-anyview">✅ Using <code>AnyView</code></h3>
+<div class="snippet"><div><span>Swift</span><button type="button" data-copy><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy</span></button></div><pre tabindex="0"><code class="language-swift"><span class="tok-key">struct</span> <span class="tok-type">HomeView</span>: <span class="tok-type">View</span> {
+    <span class="tok-key">var</span> body: <span class="tok-type">AnyView</span> {
+        <span class="tok-type">AnyView</span>(<span class="tok-type">Text</span>(<span class="tok-string">&quot;Hello&quot;</span>))
+    }
+}</code></pre></div>
+<p>This works because <code>AnyView</code> is a concrete SwiftUI struct that conforms to <code>View</code> and provides type erasure.</p>
+<h3 id="comparison">Comparison</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Declaration</th>
+<th>Type</th>
+<th>Valid for <code>body</code>?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Text</code></td>
+<td>Concrete type</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>Image</code></td>
+<td>Concrete type</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>some View</code></td>
+<td>Opaque type</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>any View</code></td>
+<td>Existential type</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>AnyView</code></td>
+<td>Type-erasing wrapper</td>
+<td>✅</td>
+</tr>
+</tbody></table></div>
+<p><strong>Key takeaway:</strong> SwiftUI requires a <code>Body</code> type that itself conforms to <code>View</code>. Simply holding a value that conforms to <code>View</code> isn&#39;t sufficient.</p>
+<h2 id="6-when-to-use-which">6. When to use which?</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Prefer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SwiftUI body</td>
+<td><code>some View</code></td>
+</tr>
+<tr>
+<td>Runtime dependency selection</td>
+<td><code>any PaymentGateway</code></td>
+</tr>
+<tr>
+<td>Heterogeneous collection</td>
+<td><code>[any PaymentGateway]</code></td>
+</tr>
+<tr>
+<td>Generic function parameter</td>
+<td><code>some PaymentGateway</code></td>
+</tr>
+<tr>
+<td>Fixed but hidden return type</td>
+<td><code>some PaymentGateway</code></td>
+</tr>
+<tr>
+<td>Explicit SwiftUI type erasure</td>
+<td><code>AnyView</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="7-common-interview-question">7. Common interview question</h2>
+<p><strong>Who decides the concrete type?</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Declaration</th>
+<th>Who decides?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>func make() -&gt; some PaymentGateway</code></td>
+<td>Function implementation</td>
+</tr>
+<tr>
+<td><code>func pay(using gateway: some PaymentGateway)</code></td>
+<td>Caller, per function call</td>
+</tr>
+<tr>
+<td><code>func make() -&gt; any PaymentGateway</code></td>
+<td>Function implementation, potentially at runtime</td>
+</tr>
+</tbody></table></div>
+<h2 id="memory-trick">🧠 Memory trick</h2>
+<ul>
+<li><strong><code>any</code></strong> — I can hold different conforming types.</li>
+<li><strong><code>some</code></strong> — I preserve a specific type without spelling it out.</li>
+<li><strong><code>AnyView</code></strong> — I wrap and erase the underlying view type.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/opaquetypes/">Swift — Opaque and Boxed Protocol Types</a></li>
+<li><a href="https://developer.apple.com/documentation/swiftui/view">Apple — View</a></li>
+<li><a href="https://developer.apple.com/documentation/swiftui/anyview">Apple — AnyView</a></li>
+</ul>
+</div>
+ </article><div class="side"><h2>On this page</h2><a href="#example-payment-gateway">Example — Payment Gateway</a><a href="#1-using-any">1. Using any</a><a href="#2-using-some">2. Using some</a><a href="#3-using-some-as-a-function-parameter">3. Using some as a function parameter</a><a href="#4-using-any-in-collections">4. Using any in collections</a><a href="#5-swiftui-some-view-vs-any-view-vs-anyview">5. SwiftUI — some View vs any View vs AnyView</a><a href="#6-when-to-use-which">6. When to use which?</a><a href="#7-common-interview-question">7. Common interview question</a><a href="#memory-trick">Memory trick</a><a href="#references">References</a><a class="to-top" href="#main"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>Back to top</a></div></div>
+ <section class="wrap related"><h2>Keep reading</h2><div class="cards"><article class="card" data-id="iOS/Migration/swift6-migration"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../assets/six.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 11 min read</span></div>
+<h3><a href="../iOS/Migration/swift6-migration/index.html">Migrating to Swift 6</a></h3>
+<div class="date"><time datetime="2025-09-12">Sep 12, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div></div><button type="button" class="save" data-save="iOS/Migration/swift6-migration" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></article><article class="card" data-id="iOS/OOPS-Concepts/OOPS-Concepts"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../assets/boxes.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 26 min read</span></div>
+<h3><a href="../iOS/OOPS-Concepts/OOPS-Concepts/index.html">Object-Oriented Programming in Swift</a></h3>
+<div class="date"><time datetime="2025-09-05">Sep 5, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div></div><button type="button" class="save" data-save="iOS/OOPS-Concepts/OOPS-Concepts" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></article><article class="card" data-id="iOS/MemoryManagement/MemoryManagement"><div class="cover"><img alt="" width="384" height="160" loading="lazy" src="../assets/memory.svg"></div>
+<div class="info"><div class="row"><span class="tag t-Swift">Swift</span><span><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.75 2.25"/></svg> 6 min read</span></div>
+<h3><a href="../iOS/MemoryManagement/MemoryManagement/index.html">Strong vs. Weak References in Swift</a></h3>
+<div class="date"><time datetime="2025-08-27">Aug 27, 2025</time><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></div></div><button type="button" class="save" data-save="iOS/MemoryManagement/MemoryManagement" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.4 5.25 21Z"/></svg></button></article></div></section></main>
+<footer class="wrap footer"><div><a class="brand" href="../index.html"><img src="../assets/hammer.png" alt="" width="37" height="37"><span>Janesh<span>Swift</span></span></a><small>© Janesh Suthar</small></div><nav aria-label="Footer"><a href="../about-us/index.html">About</a><a href="../contact-us/index.html">Contact</a><a href="../privacy-policy/index.html">Privacy</a><a href="../terms-conditions/index.html">Terms &amp; credits</a><a href="../sitemap/index.html">Sitemap</a><a href="https://github.com/janeshsutharios/TechBlogs">GitHub <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6H7m11 0v11"/></svg></a></nav>
+<small class="credits">JaneshSwift is an independent educational blog. Third-party material belongs to its respective owners.<br>JaneshSwift is unaffiliated with Apple Inc. Swift, SwiftUI and Xcode are trademarks of Apple Inc.</small></footer>
+<dialog aria-label="Search articles" id="finder"><div class="field"><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.25"/><path d="m15.5 15.5 5.25 5.25"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" placeholder="Search titles, topics, and code…" aria-label="Search titles, topics, and code"><button type="button" aria-label="Close search" class="square" data-close><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13M5.5 18.5l13-13"/></svg></button></div><div id="found" role="status"></div><div id="results"></div></dialog>
+<div role="status" id="toast"></div></body></html>
