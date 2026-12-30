@@ -44,12 +44,16 @@ mark=(project/'theme/hammer.png').read_bytes()
 assert mark and (docs/'assets/hammer.png').read_bytes()==mark, 'Stale favicon'
 media={f for f in files if f.startswith('assets/media/')}
 used_media=set()
+tag_src='https://www.googletagmanager.com/gtm.js?id=GTM-K2PPKPT3'
 for f in files:
     assert Path(f).suffix.lower() in {'.html','.js','.css','.png','.jpeg','.jpg','.svg','.xml','.webp','.gif'} or f=='.nojekyll', f
     if f.endswith(('.svg','.xml')):ElementTree.parse(docs/f)
 for p,page in pages.items():
     html=(docs/p).read_text()
     redirect=p in ('Android/realme-3-adb/index.html','Android/realme-3-adb.html')
+    tags=[url for url in page.links if url.startswith('https://www.googletagmanager.com/')]
+    if tags != ([] if redirect else [tag_src]):
+        errors.append((p,'unexpected Google tag count or destination',tags))
     if redirect:
         assert 'http-equiv="refresh" content="0; url='+page.canonical+'"' in html,p
     elif len([src for src in page.images if src.endswith('assets/hammer.png')])!=2 or any(f'rel="{rel}" href="{("../"*p.count("/"))}assets/hammer.png"' not in html for rel in ('icon','apple-touch-icon')):

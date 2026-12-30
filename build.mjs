@@ -45,9 +45,16 @@ function shell(route,title,body,{tab='Articles',description=homeDesc,article=nul
  const fullTitle=esc(title+' — JaneshSwift')
  const nav=[['Articles','index.html#articles'],['Topics','topics/index.html'],['About','about-us/index.html']]
  const schema=article?{ '@context':'https://schema.org', '@type':'TechArticle', headline:article.title, author:{'@type':'Person',name:'Janesh Suthar'},datePublished:article.date, url:canonical, description }:null
+ // The shared Tag Manager container already includes GA4 destination G-06TGJC94W3.
  write((route?route+'/':'')+'index.html',`<!doctype html>
 <html lang="en" data-root="${root}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K2PPKPT3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <title>${fullTitle}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}"><meta property="og:title" content="${fullTitle}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${article?'article':'website'}"><meta property="og:url" content="${canonical}">
 <link rel="icon" href="${root}assets/hammer.png" type="image/png">

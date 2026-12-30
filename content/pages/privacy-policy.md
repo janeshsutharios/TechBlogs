@@ -1,6 +1,6 @@
 ---
 title: "Privacy policy"
-date: "2026-12-26"
+date: "2026-12-30"
 categories: []
 tags: []
 wordpress_id: 3
@@ -8,7 +8,13 @@ status: "publish"
 permalink: "/privacy-policy/"
 ---
 
-You can read JaneshSwift without an account. Article searches run in your browser. The blog uses no advertising scripts or analytics trackers and sets no tracking cookies.
+You can read JaneshSwift without an account. Article searches run in your browser.
+
+## Google Analytics
+
+I use Google Analytics through Google Tag Manager to see which articles people read and how they find the blog. When a page loads, your browser sends Google the page address and your IP address. Google Analytics may use cookies to distinguish visitors and visits.
+
+You can manage cookies in your browser settings. Read [how Google uses information from partner sites](https://policies.google.com/technologies/partner-sites) and [how Google Analytics uses cookies](https://support.google.com/analytics/answer/11397207).
 
 ## What your browser remembers
 
