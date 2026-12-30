@@ -93,7 +93,7 @@ for f in (project/'content/wordpress').glob('*.md'):
         if not any(s.endswith(image) for s in page.images):errors.append((f.name,'missing media',image))
         stats['verified article images']+=1
     stats['imported posts']+=1
-for f in (project/'content/github/iOS').rglob('*.md'):
+for f in (project/'content/github').glob('*/**/*.md'):
     route=f.relative_to(project/'content/github').with_suffix('').as_posix()
     assert route in routes, route
     original=pages[route+'/index.html']
