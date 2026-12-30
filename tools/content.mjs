@@ -5,7 +5,7 @@ export const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
 export const plain = html => html.replace(/<[^>]*>/g,'').replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').trim()
 const slug = s => s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const github = [
- ['debloat-android-adb','How to Debloat an Android Phone Using ADB Without Root','Android','2026-12-30','app','Find the right Android package, disable an unwanted app, and learn when you can uninstall or restore a preinstalled app using ADB.'],
+ ['debloat-android-adb','How to Remove Bloatware from Android Using ADB Without Root','Android','2026-12-30','app','Remove bloatware from Android without root. Find Google, Facebook and Realme packages and use ADB to disable, uninstall or restore preinstalled apps.'],
  ['any-vs-some','any vs some in Swift — From Payment Gateways to SwiftUI','Swift','2026-12-29','type','Compare any and some in Swift payment gateways, generic parameters and collections. See why SwiftUI accepts some View and AnyView for body but rejects any View.'],
  ['DI-vs-DIP','Dependency Injection vs Dependency Inversion in Swift','Architecture','2026-12-29','flow','See how checkout switches between Razorpay, Stripe and PayPal with dependency injection and a PaymentGateway protocol.'],
  ['POP-vs-OOP','Protocol-Oriented Programming vs Object-Oriented Programming in Swift','Architecture','2026-12-28','boxes','Compare POP vs OOP with FoodCart payments, UIKit analytics and bank accounts. Learn when a superclass is the better fit.'],
@@ -97,9 +97,11 @@ export function render(article,root,icon){
  const headings=[],seen=new Map()
  const renderer={
   code({text,lang}) {
-   const language=lang?.toLowerCase()||'text'
+   const app=lang?.startsWith('bash ')?lang.slice(5).trim():''
+   const pkg=app && text.match(/^pm (?:uninstall -k|disable-user) --user "\$user_id" (com\.[\w.]+)$/)?.[1]
+   const language=app?'bash':lang?.toLowerCase()||'text'
    const label=language==='swift'?'Swift':language==='kotlin'?'Kotlin':language==='bash'?'Shell':'Example'
-   return `<div class="snippet"><div><span>${label}</span><button type="button" data-copy>${icon('copy')}<span>Copy</span></button></div><pre tabindex="0"><code class="language-${esc(language)}">${highlight(text,language)}</code></pre></div>\n`
+   return `<div class="snippet"><div><span${pkg?` data-package="${esc(pkg)}"`:''}>${esc(app||label)}</span><button type="button" data-copy>${icon('copy')}<span>Copy</span></button></div><pre tabindex="0"><code class="language-${esc(language)}">${highlight(text,language)}</code></pre></div>\n`
   },
   heading({tokens,depth}) {
     const content=this.parser.parseInline(tokens)
@@ -119,6 +121,9 @@ export function render(article,root,icon){
     return `<img loading="lazy" src="${root+esc(href.slice(11))}" alt="${esc(plain(text))}">`
   },
   html({text}) {
+    const disclosure=text.trim().match(/^<details><summary>([^<>\n]+)<\/summary>$/)
+    if(disclosure)return `<details class="fold"><summary>${esc(disclosure[1])}</summary>\n`
+    if(text.trim()==='</details>')return '</details>\n'
     if(/^<\/?(?:sub|sup|br|kbd)>$/i.test(text)) return text
     if(text==='<a id="template-method">')return '<span class="legacy-anchor" id="template-method"></span>'
     if(/^<\/a>/i.test(text))return ''

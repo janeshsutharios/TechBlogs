@@ -185,6 +185,44 @@
     window.addEventListener('popstate',refresh)
     refresh()
   }
+  // The original snippets remain readable in Markdown and without JavaScript.
+  const packageActions={
+    'Check package':pkg=>`pm list packages -s --user "$user_id" | grep -Fx 'package:${pkg}'`,
+    Disable:pkg=>`pm disable-user --user "$user_id" ${pkg}`,
+    Enable:pkg=>`pm enable --user "$user_id" ${pkg}`,
+    Uninstall:pkg=>`pm uninstall -k --user "$user_id" ${pkg}`,
+    Restore:pkg=>`cmd package install-existing --user "$user_id" ${pkg}`
+  }
+  all('.prose .fold').forEach(group=>{
+    const apps=all('[data-package]',group)
+    if(!apps.length)return
+    const controls=document.createElement('div')
+    controls.className='package-controls'
+    function picker(title,options){
+      const label=document.createElement('label'),select=document.createElement('select')
+      label.append(title,select)
+      for(const value of options) select.add(new Option(value,value))
+      controls.append(label)
+      return select
+    }
+    const app=picker('App',apps.map(el=>el.textContent))
+    const action=picker('Action',Object.keys(packageActions))
+    const snippet=apps[0].closest('.snippet')
+    snippet.before(controls)
+    const packages=apps.map(el=>el.dataset.package)
+    apps[0].removeAttribute("data-package")
+    for(const el of apps.slice(1))el.closest('.snippet').remove()
+    const code=$('code',snippet)
+    code.setAttribute('aria-live','polite')
+    function updateCommand(){
+      apps[0].textContent=app.value
+      code.textContent=packageActions[action.value](packages[app.selectedIndex])
+      $('[data-copy] span',snippet).textContent='Copy'
+    }
+    app.onchange=()=>{action.selectedIndex=0;updateCommand()}
+    action.onchange=updateCommand
+    updateCommand()
+  })
   all('[data-copy]').forEach(btn=>btn.onclick=async()=>{
     const code=$('code',btn.closest('.snippet'))
     try{await navigator.clipboard.writeText(code.textContent)}

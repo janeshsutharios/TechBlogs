@@ -89,7 +89,9 @@ for (const a of [...articles,solid].reverse()) {
  a.html=render(a,root,icon)
  const clean=plain(a.html.replace(/<div class="snippet">.*?<\/pre><\/div>/gs,' ').replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ')
  a.summary ||= clean.length>55?clean.slice(0,155).replace(/\s+\S*$/,'')+(clean.length>155?'…':''):a.title+' — '+a.topic+' examples by Janesh Suthar.'
- a.minutes=Math.max(1,Math.ceil(a.body.split(/\s+/).length/200+(a.body.match(/\n/g)||[]).length/50))
+ // Estimate the main reading path without optional reference sections.
+ const readingText=a.body.replace(/<details><summary>[\s\S]*?<\/details>/g,'')
+ a.minutes=Math.max(1,Math.ceil(readingText.split(/\s+/).length/200+(readingText.match(/\n/g)||[]).length/50))
 }
 const catalog=articles.map(a=>({
  id:a.route,title:a.title,topic:a.topic,topicLabel:topicLabel(a.topic),date:a.date,minutes:a.minutes,art:a.art,subjects:a.subjects,

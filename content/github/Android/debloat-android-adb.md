@@ -1,159 +1,338 @@
-# How to Debloat an Android Phone Using ADB Without Root
+# How to Remove Bloatware from Android Using ADB Without Root
 
-If your phone came with two music players and you only use one, you can often disable the spare one without rooting your phone. Start in **Settings → Apps**. If the app has a **Disable** or **Uninstall** button, that’s the simplest option.
+To remove bloatware from Android, start in **Settings → Apps**. Select a preinstalled app you don’t use and look for **Uninstall** or **Disable**. If neither option is available, Android Debug Bridge (ADB) can often disable or remove the app for your profile without root.
 
-When Settings gives you fewer choices, Android Debug Bridge (ADB) can help you inspect packages and manage them for one Android user. This guide works through one app at a time. The commands available to you depend on your Android version, device manufacturer and administrator policies.
+You’ll find [commands for Google, Facebook and Realme apps](#package-commands) below. Package names and available commands vary by phone and Android version.
 
-> **Back up important data first.** Disabling the wrong package can break sign-in, calls or even startup. There is no universal list of safe packages to remove. If you cannot identify an app or explain what depends on it, leave it enabled.
+> **Back up important data first.** Change one app at a time. Disabling the wrong service can break calls, sign-in or startup. Leave work profiles and managed phones to their administrator.
 
-## 1. Connect your phone to a computer
+## Connect your phone
 
-Download [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) for macOS, Windows or Linux. Extract the folder and open a terminal there.
+<details><summary>First time using ADB? Set up USB debugging</summary>
 
-1. Find **Build number** in Settings, usually under **About phone** or **Software information**. Tap it seven times and enter your PIN if prompted.
-2. Search Settings for **Developer options** and enable **USB debugging**.
-3. Connect your unlocked phone with a USB data cable. Disconnect other Android devices and close any running emulators.
-4. Check the connection from the computer.
+1. Download and extract [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) on macOS, Windows or Linux.
+2. On your phone, search Settings for **Build number**. Tap it seven times and enter your PIN if prompted.
+3. Open **Developer options**, enable **USB debugging** and connect the unlocked phone with a USB data cable. Disconnect other Android devices and close any emulators.
+4. Open a terminal in the extracted folder. If `adb` is unavailable on your PATH, use `./adb` on macOS or Linux, or `.\adb.exe` in Windows PowerShell.
+
+</details>
+
+Run this on your computer. Approve the debugging prompt only if you trust the computer. If you see `unauthorized`, unlock the phone, approve the connection and try again.
 
 ```bash
 adb devices
 ```
 
-If your terminal cannot find `adb`, use `./adb` on macOS or Linux, or `.\adb.exe` in Windows PowerShell. Use that same prefix for the next command.
-
-Approve the debugging prompt only on a computer you trust. Run the check again. You should see one serial number followed by `device`. If you see `unauthorized`, unlock the phone and check the prompt.
+Once a single phone appears with the status `device`, open its shell.
 
 ```bash
 adb shell
 ```
 
-The prompt now belongs to your phone. Run the rest of the commands in this same shell session.
+## Check your Android user ID
 
-## 2. Check which Android user is active
-
-```bash
-am get-current-user
-```
-
-On many phones this returns `0`. A secondary user can have another ID. Confirm you are using your own personal profile before proceeding. Leave managed devices and work profiles to their administrator.
-
-The next command saves the current user ID so you can reuse it without hardcoding a number.
+Run these two lines inside the phone’s shell. The first saves the active user ID in `user_id`. The second prints it. Confirm that the number belongs to your personal profile. It’s often `0`, but other users can have different IDs.
 
 ```bash
 user_id=$(am get-current-user)
 echo "$user_id"
 ```
 
-Check that the number matches the previous result. If you reconnect, reboot or switch users, repeat this step and set the package name again.
+Repeat this step after reconnecting, restarting or switching users. If the result is blank or unexpected, stop here.
 
-## 3. Find the exact app package
+## Package commands
 
-Android uses package identifiers internally. Two phones can both have an app called Music but use completely different identifiers. Start with a read-only search for enabled apps.
+First, [set `user_id`](#check-your-android-user-id) in the current Android shell. Open a group, select an app and choose **Check package**. Click **Copy** and run the command in that shell.
 
-```bash
-pm list packages -e --user "$user_id" | grep -iE 'music|weather|radio|compass|video'
+A result like `package:com.google.android.youtube` confirms a system app is installed for this user. If nothing appears, use Settings to check the app before making changes. For an app you’ve already removed, see [how to restore it](#uninstall-or-restore-an-app).
+
+Try **Disable** first and test the phone. If that solves the problem, you can leave the app disabled. Read the [recovery steps](#uninstall-or-restore-an-app) before using **Uninstall**.
+
+<details><summary>Google apps and services · 12</summary>
+
+Back up local files, photos and notes first. Removing Android Auto affects car displays. Some apps depend on Google Play Services for AR.
+
+```bash YouTube
+pm uninstall -k --user "$user_id" com.google.android.youtube
 ```
 
-Change the search words to suit the app. If you get no results, list all enabled packages and look for the developer’s name.
-
-```bash
-pm list packages -e --user "$user_id" | sort
+```bash YouTube Music
+pm uninstall -k --user "$user_id" com.google.android.apps.youtube.music
 ```
 
-A result such as `package:com.example.music` has two parts. Ignore the `package:` prefix. Check the remaining identifier against the app’s details in Settings or the ID in its official store listing.
-
-**Replace the fictional example below** with the exact identifier you verified. Keep the quotes.
-
-```bash
-pkg='com.example.music'
-echo "$pkg"
-pm list packages -s --user "$user_id" | grep -Fx "package:$pkg"
+```bash Google Maps
+pm uninstall -k --user "$user_id" com.google.android.apps.maps
 ```
 
-The last command checks for a system app. A match confirms its classification only. If it prints nothing, skip the system-app removal steps and manage the app through Settings instead.
-
-## 4. Disable the app first
-
-For an optional app you have identified, try disabling it for your profile.
-
-```bash
-pm disable-user --user "$user_id" "$pkg"
+```bash Gmail
+pm uninstall -k --user "$user_id" com.google.android.gm
 ```
 
-Check whether it now appears in the disabled list.
-
-```bash
-pm list packages -d --user "$user_id" | grep -Fx "package:$pkg"
+```bash Google Drive
+pm uninstall -k --user "$user_id" com.google.android.apps.docs
 ```
 
-Use the phone normally before changing anything else. For a music player, try opening an audio file, picking a ringtone and using Bluetooth playback controls. If a feature stops working, enable the app again.
-
-```bash
-pm enable --user "$user_id" "$pkg"
+```bash Google Photos
+pm uninstall -k --user "$user_id" com.google.android.apps.photos
 ```
 
-If disabling the app solves the problem, you can stop here. A disabled system app still occupies storage, but you can usually bring it back with one command.
+```bash Google Keep
+pm uninstall -k --user "$user_id" com.google.android.keep
+```
 
-## 5. Uninstall for one user if necessary
+```bash Google Calendar
+pm uninstall -k --user "$user_id" com.google.android.calendar
+```
 
-First save the package name and user ID somewhere outside the shell. Check that your Android build supports the recovery command described below.
+```bash Android Auto
+pm uninstall -k --user "$user_id" com.google.android.projection.gearhead
+```
+
+```bash Google Play Services for AR
+pm uninstall -k --user "$user_id" com.google.ar.core
+```
+
+```bash Google Feedback
+pm uninstall -k --user "$user_id" com.google.android.feedback
+```
+
+```bash Digital Wellbeing
+pm uninstall -k --user "$user_id" com.google.android.apps.wellbeing
+```
+
+</details>
+
+<details><summary>Chrome and Google Search · 2</summary>
+
+If Chrome is your only browser or supplies WebView, keep it enabled. You can check **Developer options → WebView implementation** on supported devices. The Google app can power voice search, Assistant and home screen widgets.
+
+```bash Chrome
+pm uninstall -k --user "$user_id" com.android.chrome
+```
+
+```bash Google Search and Assistant
+pm uninstall -k --user "$user_id" com.google.android.googlequicksearchbox
+```
+
+</details>
+
+<details><summary>Facebook and Meta · 4</summary>
+
+The Facebook app and its preinstalled helpers have different package names. The helpers may manage app installation and updates. Change one at a time and check the Meta apps you still use.
+
+```bash Facebook
+pm uninstall -k --user "$user_id" com.facebook.katana
+```
+
+```bash Facebook App Manager
+pm uninstall -k --user "$user_id" com.facebook.appmanager
+```
+
+```bash Facebook Services
+pm uninstall -k --user "$user_id" com.facebook.services
+```
+
+```bash Facebook System
+pm uninstall -k --user "$user_id" com.facebook.system
+```
+
+</details>
+
+<details><summary>Realme and ColorOS utilities · 7</summary>
+
+These names vary by phone and firmware. Export saved recordings before removing Sound Recorder. Weather widgets may stop working if you remove their service.
+
+```bash Music
+pm uninstall -k --user "$user_id" com.oppo.music
+```
+
+```bash Video
+pm uninstall -k --user "$user_id" com.coloros.video
+```
+
+```bash FM Radio
+pm uninstall -k --user "$user_id" com.android.fmradio
+```
+
+```bash Sound Recorder
+pm uninstall -k --user "$user_id" com.coloros.soundrecorder
+```
+
+```bash User manual
+pm uninstall -k --user "$user_id" com.oppo.operationManual
+```
+
+```bash Weather widget
+pm uninstall -k --user "$user_id" com.coloros.widget.smallweather
+```
+
+```bash Weather service
+pm uninstall -k --user "$user_id" com.coloros.weather.service
+```
+
+</details>
+
+<details><summary>Realme assistants and sharing · 9</summary>
+
+Check which home screen gestures, search features and sharing shortcuts you use. Keep any assistant you rely on for accessibility or driving. Start with Disable and test the feature.
+
+```bash Assistant screen
+pm disable-user --user "$user_id" com.coloros.assistantscreen
+```
+
+```bash Quick Search
+pm disable-user --user "$user_id" com.oppo.quicksearchbox
+```
+
+```bash Floating assistant
+pm disable-user --user "$user_id" com.coloros.floatassistant
+```
+
+```bash Smart Driving
+pm disable-user --user "$user_id" com.coloros.smartdrive
+```
+
+```bash Focus Mode
+pm disable-user --user "$user_id" com.coloros.focusmode
+```
+
+```bash OPPO Share
+pm disable-user --user "$user_id" com.coloros.oshare
+```
+
+```bash Translation engine
+pm disable-user --user "$user_id" com.coloros.translate.engine
+```
+
+```bash Context service
+pm disable-user --user "$user_id" com.coloros.sceneservice
+```
+
+```bash DeepThinker
+pm disable-user --user "$user_id" com.coloros.deepthinker
+```
+
+</details>
+
+<details><summary>Realme Compass, Weather and games · 4</summary>
+
+Game Space and Game Center are separate apps. If the phone refuses to disable an app, leave the package in place.
+
+```bash Compass
+pm disable-user --user "$user_id" com.coloros.compass2
+```
+
+```bash Weather
+pm disable-user --user "$user_id" com.coloros.weather2
+```
+
+```bash Game Space
+pm disable-user --user "$user_id" com.coloros.gamespace
+```
+
+```bash Game Center
+pm disable-user --user "$user_id" com.nearme.gamecenter
+```
+
+</details>
+
+<details><summary>Find other apps by package name</summary>
+
+List enabled packages on this profile. Replace the search terms with part of the developer or app name.
+
+```bash
+pm list packages -e --user "$user_id" | grep -iE 'google|facebook|heytap|nearme|coloros|oppo|redteamobile'
+```
+
+For the full list, omit the search filter.
+
+```bash
+pm list packages --user "$user_id" | sort
+```
+
+Match the identifier after `package:` with the app’s details in Settings or its official store listing. A familiar name alone does not establish that an app is safe to remove.
+
+</details>
+
+## What to leave enabled
+
+Keep your launcher, keyboard, System UI, phone and SIM services, accessibility tools, active WebView, security components, updates and backups. The lists below identify packages you might encounter. Treat them as references, especially when a device shares services across apps.
+
+<details><summary>Google and Android system components</summary>
+
+- **Google Play services and Google Services Framework** — `com.google.android.gms`, `com.google.android.gsf`
+- **TalkBack and Android Accessibility Suite** — `com.google.android.marvin.talkback`
+- **Bookmark providers** — `com.android.bookmarkprovider`, `com.android.providers.partnerbookmarks`
+- **Android Easter egg** — `com.android.egg`. Removing it is unlikely to free meaningful space.
+
+</details>
+
+<details><summary>Realme, ColorOS and HeyTap services</summary>
+
+These identifiers come from specific firmware builds. If you cannot confirm a service’s role, leave it alone.
+
+- **Backup and migration** — `com.coloros.backuprestore`, `com.coloros.backuprestore.remoteservice`, `com.heytap.datamigration`
+- **Account and notification services** — `com.heytap.usercenter`, `com.heytap.mcs`, `com.heytap.openid`
+- **Other vendor services** — `com.heytap.colorfulengine`, `com.heytap.habit.analysis`, `com.nearme.atlas`
+- **Roaming** — `com.redteamobile.roaming`, `com.redteamobile.roaming.deamon`
+- **Security, payments and parental controls** — `com.coloros.safecenter`, `com.coloros.securitypermission`, `com.coloros.securitykeyboard`, `com.coloros.securepay`, `com.tencent.soter.soterserver`, `com.coloros.childrenspace`
+- **Startup and launcher** — `com.oppo.launcher`, `com.coloros.activation`, `com.coloros.bootreg`, `com.coloros.exsystemservice`, `com.coloros.exserviceui`
+- **System and power management** — `com.coloros.athena`, `com.coloros.oppoguardelf`, `com.oppo.oppopowermonitor`
+- **Updates** — `com.coloros.sauhelper`, `com.nearme.romupdate`
+- **Diagnostics and support** — `com.coloros.healthcheck`, `com.coloros.healthservice`, `com.oppo.criticallog`, `com.oppo.logkit`, `com.debug.loggerui`, `com.mediatek.gnssdebugreport`, `com.oppoex.afterservice`
+
+</details>
+
+## Uninstall or restore an app
+
+Before uninstalling, save the exact package name and user ID. Check that your phone supports reinstalling an existing package.
 
 ```bash
 cmd package help | grep install-existing
 ```
 
-If that command is unavailable, stick with disabling. Otherwise, when you are ready to remove the preinstalled app from your profile, run this command.
+If you don’t see `install-existing` in the output, stick with disabling. **Uninstall** uses `--user` to limit removal to your profile. The `-k` flag asks Android to keep data and cache. You still need a backup. The original system copy usually stays on the device, so you may recover little storage.
+
+To undo a change, return to [Package commands](#package-commands) and select the same app. Choose **Enable** for a disabled app or **Restore** for a preinstalled app you uninstalled. If the restored app is still disabled, run **Enable** too.
+
+<details><summary>Example walkthrough with YouTube</summary>
+
+First check for a preinstalled copy. Continue only if the exact package appears.
 
 ```bash
-pm uninstall -k --user "$user_id" "$pkg"
+pm list packages -s --user "$user_id" | grep -Fx 'package:com.google.android.youtube'
 ```
 
-The `--user` option limits the change to the selected user. The `-k` flag asks Android to retain the app’s data and cache. It does not create a backup. The system copy usually remains on the phone, so you may recover very little storage.
-
-## 6. Restore an app
-
-If you uninstalled a preloaded app and Android still knows about its package, try registering it again for the same user. If you opened a new shell, set `user_id` and `pkg` again using your saved values.
+To try disabling YouTube, run this command.
 
 ```bash
-cmd package install-existing --user "$user_id" "$pkg"
+pm disable-user --user "$user_id" com.google.android.youtube
 ```
 
-If the app was disabled too, enable it.
+Open a video link and check how your phone handles it. To bring the app back after disabling it, run this command.
 
 ```bash
-pm enable --user "$user_id" "$pkg"
+pm enable --user "$user_id" com.google.android.youtube
 ```
 
-Confirm that it appears in the enabled list, then open the app and check its data.
+If you previously uninstalled YouTube for this user, try restoring the existing system copy before enabling it.
 
 ```bash
-pm list packages -e --user "$user_id" | grep -Fx "package:$pkg"
+cmd package install-existing --user "$user_id" com.google.android.youtube
 ```
 
-If Android reports an unknown package, check the spelling and user ID. You may need to reinstall the app from its official store or ask the phone manufacturer for help. Reinstalling cannot guarantee recovery of deleted data.
+</details>
 
-## What if Android blocks a change?
+<details><summary>What if a command fails?</summary>
 
-Errors such as `DELETE_FAILED_INTERNAL_ERROR` or `SecurityException` can have several causes. Check your package name, selected user and the commands supported by `pm help`. If the system protects an app, leave it in place.
+- **Unknown package** — Recheck the package name and user ID. If the system copy is gone, you may need the official app store or manufacturer support. Reinstalling may not recover deleted data.
+- **DELETE_FAILED_INTERNAL_ERROR or SecurityException** — Check `pm help` for supported options. If your device protects the app, leave it installed. You can often turn off notifications instead.
+- **Missing user ID** — Run the user ID step again in the current Android shell. Never drop the `--user` option to work around an error.
 
-If the app is simply distracting, turn off its notifications or hide its launcher icon if your launcher supports that. For excessive battery use, check the app’s battery settings. Restricting background work can delay messages and sync.
+Avoid `pm clear` as a workaround. It deletes the app’s local data, including potentially unsynced files and settings.
 
-Avoid using `pm clear` as a workaround. It deletes the app’s local data, including settings and potentially unsynced content.
+</details>
 
-## Apps to leave alone
+When you’re done, type `exit`, disconnect the cable and turn off USB debugging. Revoke debugging authorizations if you used a shared computer.
 
-- **Startup and navigation** — System UI, the active launcher, keyboard and setup components.
-- **Calls and connectivity** — Phone, SIM, emergency calling, Bluetooth and network services.
-- **Security and updates** — Permission management, package installation, authentication and system updates.
-- **Shared services** — WebView, media and contacts providers, Google Play services where installed, and manufacturer hardware services.
-- **Accessibility and recovery** — Screen readers, accessibility tools, backup and restore services you rely on.
-
-## Finish the session
-
-```bash
-exit
-```
-
-Unplug the phone and turn off USB debugging. If you used a shared computer, revoke USB debugging authorizations in Developer options.
-
-For more detail, see the [Android Debug Bridge command reference](https://developer.android.com/tools/adb) and [Android’s guide to user IDs in ADB](https://source.android.com/docs/devices/admin/multi-user-testing).
+[Android Debug Bridge reference](https://developer.android.com/tools/adb) · [How Android handles user IDs](https://source.android.com/docs/devices/admin/multi-user-testing)

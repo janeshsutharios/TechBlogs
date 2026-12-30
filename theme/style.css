@@ -192,6 +192,19 @@ table{border-collapse:collapse;font-size:15px;width:100%;line-height:1.55;text-a
 th,td{padding:13px 15px;border-bottom:1px solid var(--border);vertical-align:top}
 th{background:var(--subtle);white-space:nowrap}
 tr:last-child td{border:0}
+/* Collapsible article sections and the per-app ADB command picker. */
+.prose .fold{margin:10px 0;padding:0 16px;border:1px solid var(--border);border-radius:12px}
+.fold summary{display:flex;align-items:center;justify-content:space-between;gap:15px;list-style:none;margin:0 -16px;padding:15px 18px;border-radius:11px;font:600 17px/1.4 var(--sans);letter-spacing:-.015em;color:var(--ink)}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"";width:8px;height:8px;flex:none;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.fold[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.fold summary:hover,.fold[open] summary{background:var(--subtle)}
+.fold[open] summary{border-radius:11px 11px 0 0}
+.fold .snippet pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.package-controls{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.package-controls label{min-width:0;color:var(--muted);font:600 14px/1.5 var(--sans)}
+.package-controls select{display:block;width:100%;padding:10px 12px;margin-top:5px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink);font:500 16px/1.4 var(--sans)}
+@media(max-width:600px){.package-controls{grid-template-columns:minmax(0,1fr)}}
 .snippet{max-width:100%;background:#222226;color:#f7f4ef;border-radius:14px;overflow:hidden;margin:24px 0;letter-spacing:0}
 .snippet>div{display:flex;align-items:center;justify-content:space-between;color:#d7d2cf;border-bottom:1px solid #424146;padding:10px 18px 10px 22px;font:500 13px var(--mono)}
 .snippet button{font:500 13px var(--sans);padding:5px}
