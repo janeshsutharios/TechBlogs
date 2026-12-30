@@ -9,7 +9,7 @@ const origin='https://janeshsutharios.github.io/TechBlogs/'
 const published=read('wordpress'), pages=read('pages')
 const solid=published.find(a=>a.name==='solid-principles-in-swift')
 const articles=[...originals,...published.filter(a=>a!==solid)].sort((a,b)=>b.date.localeCompare(a.date))
-const topics=['Algorithms','Swift','SwiftUI','UIKit','Concurrency','Architecture','Testing','Kotlin','Android']
+const topics=['Algorithms','Swift','SwiftUI','UIKit','Concurrency','Architecture','Testing','Kotlin']
 // Keep the topic key stable for bookmarked links.
 const topicLabel=t=>t==='Algorithms'?'DSA':t
 const subjects={'Array-Strings':'Arrays','BinarySearch':'Binary Search','DynamicProgramming':'Dynamic Programming','LinkedList':'Linked Lists','StacksQueues':'Stacks & Queues','String':'Strings','Sorting':'Sorting','Math':'Math','Recursion':'Recursion'}
@@ -143,7 +143,7 @@ home()
 function simple(route,title,lead,body,tab=''){
  shell(route,title,`<section class="wrap simple"><div class="eyebrow">JaneshSwift</div><h1>${esc(title)}</h1>${lead?'<p class="lead">'+lead+'</p>':''}${body}</section>`,{tab})
 }
-const topicCovers={Swift:'six',SwiftUI:'app',UIKit:'layers',Concurrency:'flow',Architecture:'cubes',Algorithms:'graph',Testing:'check',Kotlin:'type',Android:'app'}
+const topicCovers={Swift:'six',SwiftUI:'app',UIKit:'layers',Concurrency:'flow',Architecture:'cubes',Algorithms:'graph',Testing:'check',Kotlin:'type'}
 const lists=topics.map(t=>({t,items:articles.filter(a=>a.topic===t)}))
 simple('topics','Topics','Browse the collection by subject.',`<div class="topics">${lists.map(({t,items})=>`<a href="${listurl('../',t)}"><img alt="" width="134" height="86" src="../assets/${topicCovers[t]}.svg"><span>${topicLabel(t)}<small>${items.length} article${items.length!==1?'s':''}</small></span>${icon('arrow')}</a>`).join('')}</div>`,'Topics')
 simple('sitemap','Sitemap','',lists.map(({t,items})=>`<details class="map" open><summary>${topicLabel(t)} (${items.length})</summary>${items.map(a=>`<a href="${link('../',a)}">${esc(a.title)}</a>`).join('')}</details>`).join(''))
