@@ -5,6 +5,7 @@ export const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
 export const plain = html => html.replace(/<[^>]*>/g,'').replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').trim()
 const slug = s => s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const github = [
+ ['debloat-android-adb','How to Debloat an Android Phone Using ADB Without Root','Android','2026-12-30','app','Find the right Android package, disable an unwanted app, and learn when you can uninstall or restore a preinstalled app using ADB.'],
  ['any-vs-some','any vs some in Swift — From Payment Gateways to SwiftUI','Swift','2026-12-29','type','Compare any and some in Swift payment gateways, generic parameters and collections. See why SwiftUI accepts some View and AnyView for body but rejects any View.'],
  ['DI-vs-DIP','Dependency Injection vs Dependency Inversion in Swift','Architecture','2026-12-29','flow','See how checkout switches between Razorpay, Stripe and PayPal with dependency injection and a PaymentGateway protocol.'],
  ['POP-vs-OOP','Protocol-Oriented Programming vs Object-Oriented Programming in Swift','Architecture','2026-12-28','boxes','Compare POP vs OOP with FoodCart payments, UIKit analytics and bank accounts. Learn when a superclass is the better fit.'],
@@ -23,7 +24,7 @@ const github = [
  ['OOPS-Concepts/POP-Conccepts','Protocol-Oriented Programming in Swift','Swift','2025-08-19','type','Use protocols, composition, and extensions to share behavior across Swift types.']
 ]
 export const originals = github.map(([file,title,topic,date,art,summary])=>{
- const route='iOS/'+file
+ const route=(topic==='Android'?'Android/':'iOS/')+file
  const raw=fs.readFileSync('content/github/'+route+'.md','utf8')
  return {route,title,topic,date,art,summary,categories:[topic],tags:[],body:raw.replace(/^# [^\n]*\n/,'').replace(/^\*\*SOLID principles with Swift\*\*/,'').trim()}
 })
@@ -72,7 +73,7 @@ export function read(folder) {
 
 const keywords = new Set('func if case switch for where guard while in var let return import struct class public internal final static enum actor private fileprivate open override mutating nonmutating typealias init deinit async await try catch do throw throws rethrows default else true false break continue repeat nil get set protocol extension as is some any weak unowned self Self associatedtype defer lazy inout required convenience super nonisolated isolated consuming borrowing fun val when package interface suspend object'.split(' '))
 function highlight(s,lang) {
- if(lang==='text') return esc(s)
+ if(lang==='text'||lang==='bash') return esc(s)
  const regex=/\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|@\w+|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*/g
  let html='',end=0
  for (const m of s.matchAll(regex)){
@@ -97,7 +98,7 @@ export function render(article,root,icon){
  const renderer={
   code({text,lang}) {
    const language=lang?.toLowerCase()||'text'
-   const label=language==='swift'?'Swift':language==='kotlin'?'Kotlin':'Example'
+   const label=language==='swift'?'Swift':language==='kotlin'?'Kotlin':language==='bash'?'Shell':'Example'
    return `<div class="snippet"><div><span>${label}</span><button type="button" data-copy>${icon('copy')}<span>Copy</span></button></div><pre tabindex="0"><code class="language-${esc(language)}">${highlight(text,language)}</code></pre></div>\n`
   },
   heading({tokens,depth}) {

@@ -49,7 +49,10 @@ for f in files:
     if f.endswith(('.svg','.xml')):ElementTree.parse(docs/f)
 for p,page in pages.items():
     html=(docs/p).read_text()
-    if len([src for src in page.images if src.endswith('assets/hammer.png')])!=2 or any(f'rel="{rel}" href="{("../"*p.count("/"))}assets/hammer.png"' not in html for rel in ('icon','apple-touch-icon')):
+    redirect=p in ('Android/realme-3-adb/index.html','Android/realme-3-adb.html')
+    if redirect:
+        assert 'http-equiv="refresh" content="0; url='+page.canonical+'"' in html,p
+    elif len([src for src in page.images if src.endswith('assets/hammer.png')])!=2 or any(f'rel="{rel}" href="{("../"*p.count("/"))}assets/hammer.png"' not in html for rel in ('icon','apple-touch-icon')):
         errors.append((p,'stale header, footer or favicon'))
     for src in page.images:
         if urlsplit(src).scheme or urlsplit(src).netloc:
@@ -57,6 +60,7 @@ for p,page in pages.items():
             continue
         used_media.add(unquote(urlsplit(urljoin('/'+p,src)).path).lstrip('/'))
     canonical_path=p.removesuffix('index.html') if p.endswith('/index.html') or p=='index.html' else p.removesuffix('.html')+'/'
+    if redirect:canonical_path="Android/debloat-android-adb/"
     assert page.title and page.canonical=='https://janeshsutharios.github.io/TechBlogs/'+canonical_path,p
     if len(page.ids)!=len(set(page.ids)):errors.append((p,'duplicate id'))
     for s in page.links:
@@ -93,7 +97,7 @@ for f in (project/'content/wordpress').glob('*.md'):
         if not any(s.endswith(image) for s in page.images):errors.append((f.name,'missing media',image))
         stats['verified article images']+=1
     stats['imported posts']+=1
-for f in (project/'content/github/iOS').rglob('*.md'):
+for f in (project/'content/github').glob('*/**/*.md'):
     route=f.relative_to(project/'content/github').with_suffix('').as_posix()
     assert route in routes, route
     original=pages[route+'/index.html']
